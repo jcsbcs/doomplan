@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Habits</title>
-<meta name="description" content="An offline habit tracker with numbered daily and one-time habits, a stair-step progress picture, 7-day dots and a month calendar of full days.">
+<meta name="description" content="An offline tracker with numbered daily and one-time habits around a glowing progress ring, long-term goals with steps, and gift ideas by person.">
 <meta name="theme-color" content="#0A0304">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -17,15 +17,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0A0304;--ink:#FFE8EB;--mut:#FFE8EB99;--acc:#FF2E4A;--glow:#FF2E4A80;--soft:#FF2E4A2E;--line:#FF2E4A24;--panel:#1A070B;--on:#0A0304;--hud:"Chakra Petch",ui-rounded,system-ui,sans-serif}
+:root{color-scheme:dark;--bg:#0A0304;--ink:#FFE8EB;--mut:#FFE8EB99;--acc:#FF2E4A;--hot:#FF8A9A;--glow:#FF2E4A80;--soft:#FF2E4A2E;--line:#FF2E4A24;--panel:#1A070B;--on:#0A0304;--hud:"Chakra Petch",ui-rounded,system-ui,sans-serif;--cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 80% -10%,#5A0A16 0%,transparent 60%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 100%,var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 96px) calc(env(safe-area-inset-left) + 20px)}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 50% at 50% -8%,#5A0A16 0%,transparent 62%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 100%,var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 120px) calc(env(safe-area-inset-left) + 20px)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
-h2{font-size:20px;margin:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3,.label,.num,.pill,.go,.count,.pct,.price,.cal,summary,.tabs{font-family:var(--hud)}
+h1{font-size:40px;line-height:1.05;margin:0}
+h2{font-size:21px;font-weight:700;margin:0;flex:1}
+.label{margin:0;color:var(--acc);font-weight:600;font-size:16px}
+.sub{color:var(--mut);font-size:15px;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -33,73 +37,105 @@ h2{font-size:20px;margin:0}
 <main>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 44%;align-items:end;gap:12px;padding-bottom:22px}
-.label{margin:0;color:var(--mut);font-size:17px}
-.count{margin:2px 0 6px;font-size:56px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.line{margin:0;color:var(--mut);font-size:16px}
-.stairs{width:100%;height:150px;display:block}
+.hero{text-align:center;padding:4px 0 18px}
+.dial{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:0 auto}
+.dial svg{width:100%;height:100%;overflow:visible;display:block}
+.core{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.core p{margin:0}
+.count{font-size:64px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 26px var(--glow)}
+.count small{font-size:30px;color:var(--mut);text-shadow:none}
+.seg{fill:none;stroke:var(--soft);stroke-width:16;transition:stroke .3s}
+.seg.on{stroke:var(--acc);filter:drop-shadow(0 0 7px var(--glow))}
+.seg.flash{animation:flash .6s ease-out}
+.tickmarks{stroke:#FF2E4A55;stroke-width:1.5}
+.tickmarks .long{stroke:#FF2E4AAA;stroke-width:2}
+.spin{transform-origin:120px 120px;animation:spin 48s linear infinite}
+.spin.rev{animation-duration:30s;animation-direction:reverse}
+.hero.complete .seg.on{animation:pulse 1.8s ease-in-out infinite}
+.hero.complete .count{color:var(--acc)}
+.count.bump{animation:bump .4s cubic-bezier(.3,1.7,.5,1)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flash{0%{stroke-width:16;stroke:#fff}40%{stroke-width:24}100%{stroke-width:16}}
+@keyframes pulse{50%{filter:drop-shadow(0 0 16px var(--acc))}}
+@keyframes bump{40%{transform:scale(1.18)}}
+.line{margin:10px 0 0;color:var(--mut);font-size:16px}
 </style>
-<header class="hero">
-  <div>
-    <p class="label">Habits today</p>
-    <p class="count" id="count"></p>
-    <p class="line" id="line"></p>
-    <p class="line" id="streak"></p>
+<div class="view" id="v-habits">
+<header class="hero" id="hero">
+  <div class="dial">
+    <svg id="ring" viewBox="0 0 240 240" role="img" aria-label="Progress"></svg>
+    <div class="core"><p class="label">Today</p><p class="count" id="count"></p></div>
   </div>
-  <svg class="stairs" id="stairs" viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Progress"></svg>
+  <p class="line" id="line"></p>
+  <p class="line" id="streak"></p>
 </header>
 
 <style>
-section{padding:18px 0 6px;border-top:2px solid var(--soft)}
+section{padding:18px 0 6px;border-top:1px solid var(--soft)}
+section::before{content:"";display:block;width:56px;height:3px;background:var(--acc);margin:-19px 0 16px;box-shadow:0 0 10px var(--glow)}
 .head{display:flex;align-items:center;gap:10px;min-height:44px}
-.head h2{flex:1}
 .wk,.dots{display:grid;grid-template-columns:repeat(7,12px);gap:6px;flex:none}
 .wk span{font-size:13px;text-align:center;color:var(--mut)}
 .wk span:last-child{color:var(--ink);font-weight:700}
-.pill{border:1.5px solid var(--soft);background:none;border-radius:999px;min-height:44px;padding:0 16px;font-size:15px;font-weight:600}
+.pill{border:0;background:var(--panel);color:var(--acc);clip-path:var(--cut);min-height:44px;padding:0 16px;font-size:15px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--acc);color:var(--on)}
 ol{list-style:none;margin:0;padding:0}
-.row{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--soft)}
+.row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line)}
 .tick{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;min-height:52px;text-align:start}
 .num{width:1.5em;flex:none;color:var(--mut);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.ring{width:28px;height:28px;flex:none;border-radius:50%;border:2.5px solid var(--acc);display:grid;place-items:center;transition:background .15s}
-.ring svg{width:16px;height:16px;opacity:0}
-.tick[aria-pressed=true] .ring{background:var(--acc)}
+.ring{width:24px;height:24px;margin:2px;flex:none;border-radius:5px;border:2.5px solid var(--acc);display:grid;place-items:center;transform:rotate(45deg);transition:background .15s,box-shadow .15s}
+.ring svg{width:16px;height:16px;opacity:0;transform:rotate(-45deg)}
+.tick[aria-pressed=true] .ring{background:var(--acc);box-shadow:0 0 12px var(--glow)}
 .tick[aria-pressed=true] .ring svg{opacity:1}
-.nm{flex:1;font-weight:600;overflow-wrap:anywhere}
+.nm{flex:1;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
 .tick[aria-pressed=true] .nm{color:var(--mut)}
-.dots i{width:12px;height:12px;border-radius:50%;background:var(--soft)}
-.dots i.on{background:var(--acc)}
-.empty{color:var(--mut);padding:14px 0;border-bottom:1px solid var(--soft)}
-.ed input{flex:1;height:46px;border:0;border-radius:12px;background:var(--panel);padding:0 12px;font-size:17px}
-.sq{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:none;display:grid;place-items:center}
+.dots i{width:10px;height:10px;margin:1px;border-radius:2px;transform:rotate(45deg);background:var(--soft)}
+.dots i.on{background:var(--acc);box-shadow:0 0 8px var(--glow)}
+.pop .ring{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+.row.pop::before,.goal.pop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#FF2E4A66,transparent);animation:sweep .6s ease-out forwards;pointer-events:none}
+@keyframes pop{0%{transform:rotate(45deg) scale(.5)}55%{transform:rotate(45deg) scale(1.35)}100%{transform:rotate(45deg) scale(1)}}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;background:var(--hot);box-shadow:0 0 8px var(--acc);pointer-events:none;z-index:60;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.1);opacity:0}}
+.empty{color:var(--mut);padding:14px 0;border-bottom:1px solid var(--line)}
+.ed input{flex:1;height:46px;border:0;clip-path:var(--cut);background:var(--panel);padding:0 12px;font-size:17px}
+.ed .reprice{flex:0 0 5.5em}
+.sq{width:44px;height:44px;flex:none;border:0;background:none;color:var(--acc);display:grid;place-items:center}
 .sq svg{width:22px;height:22px}
 .sq:disabled{opacity:.3;cursor:default}
 .add{display:flex;gap:8px;padding:12px 0 8px}
-.add input{flex:1;height:50px;border:0;border-radius:14px;background:var(--panel);padding:0 14px;font-size:17px}
-.add input::placeholder{color:var(--mut)}
-.go{height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--on);padding:0 20px;font-weight:700}
+.field{flex:1;height:50px;border:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
+.field::placeholder{color:var(--mut)}
+.field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.go{height:50px;border:0;clip-path:var(--cut);background:var(--acc);color:var(--on);padding:0 20px;font-weight:700;flex:none}
 </style>
 <section aria-labelledby="h-daily">
-  <div class="head"><h2 id="h-daily">Daily</h2><div class="wk" id="wk" aria-hidden="true"></div><button class="pill" data-act="edit" data-s="daily" aria-pressed="false">Edit</button></div>
+  <div class="head"><h2 id="h-daily">Daily</h2><div class="wk" id="wk" aria-hidden="true"></div><button class="pill" data-act="edit" data-k="daily" aria-pressed="false">Edit</button></div>
   <ol id="list-daily"></ol>
-  <form class="add" data-s="daily"><input id="add-daily" maxlength="40" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
 </section>
 
 <section aria-labelledby="h-once">
-  <div class="head"><h2 id="h-once">One-time</h2><button class="pill" data-act="edit" data-s="once" aria-pressed="false">Edit</button></div>
+  <div class="head"><h2 id="h-once">One-time</h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false">Edit</button></div>
   <ol id="list-once"></ol>
-  <form class="add" data-s="once"><input id="add-once" maxlength="40" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
 </section>
 
 <style>
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 0 6px;text-align:center}
 .cal b{font-size:13px;font-weight:500;color:var(--mut);padding-bottom:4px}
-.cal span{aspect-ratio:1;max-width:44px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:50%;font-size:15px;font-variant-numeric:tabular-nums}
+.cal span{aspect-ratio:1;max-width:44px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .cal .part{background:var(--soft)}
-.cal .full{background:var(--acc);color:var(--on);font-weight:700}
-.cal .now{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700}
+.cal .full{background:var(--acc);color:var(--on);font-weight:700;box-shadow:0 0 12px var(--glow)}
+.cal .now{box-shadow:inset 0 0 0 2px var(--acc);font-weight:700}
 .cal .later{color:var(--mut)}
-.sub{color:var(--mut);font-size:15px}
+details{padding:14px 0;border-top:1px solid var(--soft);margin-top:12px}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details p{color:var(--mut);font-size:15px;margin:6px 0 10px}
+textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var(--panel);padding:10px;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.switch{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--acc)}
 </style>
 <section aria-labelledby="h-month">
   <div class="head"><h2 id="h-month"></h2><span class="sub" id="full"></span></div>
@@ -107,55 +143,96 @@ ol{list-style:none;margin:0;padding:0}
   <p class="sub">A filled day means every daily habit was done.</p>
 </section>
 
-<style>
-details{padding:14px 0;border-top:2px solid var(--soft);margin-top:12px}
-summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
-details p{color:var(--mut);font-size:15px;margin:6px 0 10px}
-textarea{width:100%;min-height:90px;border:0;border-radius:12px;background:var(--panel);padding:10px;font-size:16px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translate(-50%,140%);width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--on);border-radius:16px;padding:8px 8px 8px 16px;transition:transform .2s,visibility .2s;visibility:hidden}
-.toast.show{transform:translate(-50%,0);visibility:visible}
-.toast span{flex:1}
-.toast button{border:0;background:var(--on);color:var(--ink);border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
-</style>
 <details>
-  <summary>Backup</summary>
-  <p>Your habits are saved only on this phone. Copy a backup into Notes now and then; paste it here to bring everything back.</p>
+  <summary>Sound and backup</summary>
+  <label class="switch">Sound when checking off <input type="checkbox" id="sound"></label>
+  <p>Everything — habits, goals and gift ideas — is saved only on this phone. Copy a backup into Notes now and then; paste it here to bring it all back.</p>
   <div class="btns"><button class="pill" data-act="copy">Copy backup</button></div>
   <textarea id="restore" aria-label="Paste a backup" placeholder="Paste a backup here"></textarea>
   <div class="btns"><button class="pill" data-act="restore">Restore from backup</button></div>
 </details>
-</main>
+</div>
+
 <style>
-/* Futuristic red: angled corners, HUD type, a soft glow on what is done */
-h2,.count,.label,.num,.pill,.go,.cal b,summary{font-family:var(--hud)}
-h2{font-size:21px;font-weight:700;letter-spacing:.02em}
-.label{color:var(--acc);font-weight:600}
-.count{font-weight:700;letter-spacing:0;text-shadow:0 0 24px var(--glow)}
-.stairs{filter:drop-shadow(0 0 10px var(--glow))}
-section,details{border-top:1px solid var(--soft)}
-section::before{content:"";display:block;width:56px;height:3px;background:var(--acc);margin:-19px 0 16px;box-shadow:0 0 10px var(--glow)}
-.row{border-bottom-color:var(--line)}
-.ring{border-radius:5px;transform:rotate(45deg);width:24px;height:24px;margin:2px}
-.ring svg{transform:rotate(-45deg)}
-.tick[aria-pressed=true] .ring{box-shadow:0 0 12px var(--glow)}
-.dots i{border-radius:2px;transform:rotate(45deg);width:10px;height:10px;margin:1px}
-.dots i.on{box-shadow:0 0 8px var(--glow)}
-.pill,.go,.add input,.ed input,textarea,.toast,.toast button{border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.pill{border:0;background:var(--panel);color:var(--acc);font-weight:600}
-.pill[aria-pressed=true]{background:var(--acc);color:var(--on)}
-.go{background:var(--acc);color:var(--on);font-weight:700}
-.add input,.ed input,textarea{background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft)}
-.add input:focus,.ed input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.sq{color:var(--acc)}
-.cal span{border-radius:6px;font-family:var(--hud)}
-.cal .full{box-shadow:0 0 12px var(--glow)}
-.cal .now{box-shadow:inset 0 0 0 2px var(--acc)}
-.toast{background:var(--acc);color:var(--on);font-weight:600}
-.toast button{background:var(--on);color:var(--acc)}
-:focus-visible{outline-color:var(--acc)}
+.top{padding:10px 0 20px}
+.top .head{align-items:flex-end}
+.goal{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:4px 0 12px}
+.ghead{display:flex;align-items:center;gap:4px}
+.gt{flex:none;width:40px;justify-content:center;padding:0}
+.gopen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;min-height:52px;text-align:start;padding:0}
+.pct{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.chev{width:18px;height:18px;flex:none;color:var(--mut);transition:transform .2s}
+.open .chev{transform:rotate(180deg)}
+.bar{height:6px;background:var(--soft);margin:0 0 6px 44px}
+.bar i{display:block;height:100%;background:var(--acc);box-shadow:0 0 10px var(--glow);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.meta{margin:0 0 0 44px;font-size:14px;color:var(--mut)}
+.won .gopen .nm{color:var(--mut)}
+.gbody{margin-left:44px;padding-top:8px}
+.step{min-height:48px}
+.step .tick{min-height:46px;gap:10px}
+.step .ring{width:18px;height:18px}
+.step .ring svg{width:12px;height:12px}
+.due{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:15px;padding:6px 0}
+.due input{background:var(--panel);border:0;clip-path:var(--cut);color:var(--ink);height:44px;padding:0 10px;font-size:16px}
 </style>
+<div class="view" id="v-goals" hidden>
+  <header class="top">
+    <p class="label">Long-term</p>
+    <div class="head"><h1>Goals</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="goals" aria-pressed="false">Edit</button></div>
+    <p class="sub" id="goal-sum"></p>
+  </header>
+  <section aria-label="Goals">
+    <ol id="list-goals"></ol>
+    <form class="add" data-k="goals"><input class="field" id="add-goal" maxlength="60" placeholder="Add a goal" aria-label="New goal" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+    <p class="sub">Open a goal to break it into steps and set a target date.</p>
+  </section>
+</div>
+
+<style>
+.who h3{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;color:var(--acc);margin:16px 0 2px}
+.who h3 span{color:var(--mut);font-variant-numeric:tabular-nums}
+.who:first-child h3{margin-top:0}
+.price{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
+.giftform{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:8px;padding:12px 0 8px}
+.giftform .wide{grid-column:1/-1;display:flex;gap:8px}
+</style>
+<div class="view" id="v-gifts" hidden>
+  <header class="top">
+    <p class="label">Ideas</p>
+    <div class="head"><h1>Gifts</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="gifts" aria-pressed="false">Edit</button></div>
+    <p class="sub" id="gift-sum"></p>
+  </header>
+  <section aria-label="Gift ideas">
+    <ol id="list-gifts"></ol>
+    <form class="giftform" data-k="gifts">
+      <input class="field" id="gift-who" maxlength="30" placeholder="For whom" aria-label="For whom" list="people" autocomplete="off">
+      <input class="field" id="gift-price" inputmode="decimal" placeholder="Price" aria-label="Price, optional" autocomplete="off">
+      <div class="wide"><input class="field" id="gift-name" maxlength="60" placeholder="Gift idea" aria-label="Gift idea" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></div>
+    </form>
+    <datalist id="people"></datalist>
+    <p class="sub">Tick an idea once you've bought it.</p>
+  </section>
+</div>
+</main>
+
+<style>
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:#0A0304EE;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--soft);padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 8px)}
+.tabs button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:52px;font-size:13px;font-weight:600}
+.tabs svg{width:26px;height:26px}
+.tabs [aria-current=page]{color:var(--acc)}
+.tabs [aria-current=page] svg{filter:drop-shadow(0 0 6px var(--glow))}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);z-index:50;transform:translate(-50%,40px);opacity:0;visibility:hidden;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--acc);color:var(--on);font-weight:600;clip-path:var(--cut);padding:8px 8px 8px 16px;transition:transform .2s,opacity .2s,visibility .2s}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast span{flex:1}
+.toast button{border:0;background:var(--on);color:var(--acc);clip-path:var(--cut);min-height:44px;padding:0 16px;font-weight:700}
+</style>
+<nav class="tabs" aria-label="Sections">
+  <button data-act="tab" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.6L16 9.6"/></svg>Habits</button>
+  <button data-act="tab" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Goals</button>
+  <button data-act="tab" data-v="gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.6-3.2-5.5-4-5.5-1.4C6.5 8 9.5 8 12 8zm0 0c1.6-3.2 5.5-4 5.5-1.4C17.5 8 14.5 8 12 8z"/></svg>Gifts</button>
+</nav>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button data-act="undo" id="undo">Undo</button></div>
+<label id="hap" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
 
 <script>
 {
@@ -166,26 +243,27 @@ const keyOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, 
 const dateOf = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const shift = (k, n) => { const d = dateOf(k); d.setDate(d.getDate() + n); return keyOf(d); };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="var(--on)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const ICON = {
-  up: '<path d="M12 19V5M6 11l6-6 6 6"/>',
-  down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
-  del: '<path d="M6 6l12 12M18 6L6 18"/>'
-};
-const icon = n => '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + ICON[n] + '</svg>';
+const plural = (n, one, many = one + 's') => n + ' ' + (n === 1 ? one : many);
+const money = n => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+const priceOf = s => { const n = parseFloat(String(s ?? '').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : null; };
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PATHS = { up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M6 9l6 6 6-6"/>' };
+const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
+const VIEWS = ['habits', 'goals', 'gifts'];
 
-const SEED = { daily: [['Drink water'], ['Move 20 min'], ['Read 10 pages'], ['Tidy up']].map(([name], i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {} };
-let S, today = keyOf(new Date()), snap = null, toastTimer;
-const editing = { daily: false, once: false };
+const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up'].map((name, i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {}, goals: [], gifts: [], sound: true };
+let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
+const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
 
-function valid(x) { return x && Array.isArray(x.daily) && Array.isArray(x.once ?? []); }
+const valid = x => x && Array.isArray(x.daily);
+const fill = x => { x.once ??= []; x.log ??= {}; x.need ??= {}; x.goals ??= []; x.gifts ??= []; x.sound ??= true; x.goals.forEach(g => g.steps ??= []); return x; };
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
-  if (!valid(S)) S = structuredClone(SEED);
-  S.once ??= []; S.log ??= {}; S.need ??= {};
+  S = fill(valid(S) ? S : structuredClone(SEED));
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
+// Habits
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
 const stamp = () => { S.need[today] = S.daily.length; };
@@ -199,62 +277,164 @@ function streak() {
   while (n < 3660 && isFull(k)) { n++; k = shift(k, -1); }
   return n;
 }
+const goalOf = id => S.goals.find(g => g.id === id);
+const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
 
+// The ring: one glowing segment per daily habit, inside a slow HUD of tick marks.
+const P = (r, a) => [120 + r * Math.cos((a - 90) * Math.PI / 180), 120 + r * Math.sin((a - 90) * Math.PI / 180)];
+const arc = (r, a0, a1) => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+const MARKS = Array.from({ length: 72 }, (_, i) => { const long = i % 6 === 0, [x0, y0] = P(111, i * 5), [x1, y1] = P(long ? 119 : 115, i * 5); return `<line${long ? ' class="long"' : ''} x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`; }).join('');
+const DASH = Array.from({ length: 3 }, (_, i) => `<path d="${arc(76, i * 120 + 10, i * 120 + 70)}" fill="none" stroke="#FF2E4A66" stroke-width="2"/>`).join('');
+function ring() {
+  const N = S.daily.length, done = doneIds();
+  let segs = '';
+  if (N <= 1) segs = `<circle class="seg${N && done.length ? ' on' : ''}" ${N ? `data-seg="${esc(S.daily[0].id)}"` : ''} cx="120" cy="120" r="94"/>`;
+  else { const step = 360 / N, gap = Math.min(6, step / 4); S.daily.forEach((h, i) => { segs += `<path class="seg${done.includes(h.id) ? ' on' : ''}" data-seg="${esc(h.id)}" d="${arc(94, i * step + gap / 2, (i + 1) * step - gap / 2)}"/>`; }); }
+  $('ring').innerHTML = `<g class="tickmarks">${MARKS}</g><g class="spin"><circle cx="120" cy="120" r="84" fill="none" stroke="#FF2E4A40" stroke-width="1" stroke-dasharray="2 6"/></g><g class="spin rev">${DASH}</g>${segs}`;
+  $('ring').setAttribute('aria-label', done.length + ' of ' + N + ' daily habits done');
+}
 function hero() {
-  const N = S.daily.length, n = doneIds().length, done = doneIds();
-  $('count').textContent = n + ' of ' + N;
+  const N = S.daily.length, done = doneIds(), n = done.length;
+  ring();
+  $('count').innerHTML = `${n}<small>/${N}</small>`;
+  $('hero').classList.toggle('complete', N > 0 && n === N);
   const nextDaily = S.daily.find(h => !done.includes(h.id)), nextOnce = onceShown().find(h => !h.done), run = streak();
   $('line').textContent = !N && !S.once.length ? 'Add your first habit below' : nextDaily ? 'Next: ' + nextDaily.name : nextOnce ? 'Next: ' + nextOnce.name : 'All done today';
-  $('streak').textContent = run > 0 ? run + (run === 1 ? ' full day' : ' full days') + ' in a row' : '';
-  const steps = Math.max(N, 1), w = 100 / steps, climb = k => { let d = 'M0 100'; for (let i = 0; i < k; i++) d += ` L${i * w} ${100 - (i + 1) * w} L${(i + 1) * w} ${100 - (i + 1) * w}`; return d + ` L${k * w} 100 Z`; };
-  $('stairs').innerHTML = `<path d="${climb(steps)}" fill="var(--soft)"/>` + (n ? `<path d="${climb(n)}" fill="var(--acc)"/>` : '');
-  $('stairs').setAttribute('aria-label', n + ' of ' + N + ' daily habits done');
+  $('streak').textContent = run > 0 ? plural(run, 'full day') + ' in a row' : '';
 }
 
-function rows(section) {
-  const list = section === 'daily' ? S.daily : onceShown(), ed = editing[section], done = doneIds();
-  if (!list.length) return `<li class="empty">${section === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.'}</li>`;
+// Rows
+const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
+const num = i => `<span class="num">${i + 1}</span>`;
+const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
+const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
+const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
+  + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
+const empty = text => `<li class="empty">${text}</li>`;
+
+function habitRows(k) {
+  const list = k === 'daily' ? S.daily : onceShown(), done = doneIds();
+  if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
+  if (editing[k]) return list.map((h, i) => editRow(k, h, i, list.length)).join('');
   const days = Array.from({ length: 7 }, (_, i) => shift(today, i - 6));
   return list.map((h, i) => {
-    const num = `<span class="num">${i + 1}</span>`;
-    if (ed) return `<li class="row ed">${num}<input class="rename" data-s="${section}" data-id="${esc(h.id)}" value="${esc(h.name)}" maxlength="40" aria-label="Name of habit ${i + 1}">`
-      + `<button class="sq" data-act="up" data-s="${section}" data-id="${esc(h.id)}" aria-label="Move ${esc(h.name)} up" ${i ? '' : 'disabled'}>${icon('up')}</button>`
-      + `<button class="sq" data-act="down" data-s="${section}" data-id="${esc(h.id)}" aria-label="Move ${esc(h.name)} down" ${i < list.length - 1 ? '' : 'disabled'}>${icon('down')}</button>`
-      + `<button class="sq" data-act="del" data-s="${section}" data-id="${esc(h.id)}" aria-label="Remove ${esc(h.name)}">${icon('del')}</button></li>`;
-    const on = section === 'daily' ? done.includes(h.id) : !!h.done;
-    const dots = section === 'daily' ? `<span class="dots" aria-label="${days.filter(d => (d === today ? done : S.log[d] || []).includes(h.id)).length} of the last 7 days">`
-      + days.map(d => `<i class="${(d === today ? done : S.log[d] || []).includes(h.id) ? 'on' : ''}"></i>`).join('') + '</span>' : '';
-    return `<li class="row"><button class="tick" data-act="tick" data-s="${section}" data-id="${esc(h.id)}" aria-pressed="${on}">${num}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span></button>${dots}</li>`;
+    if (k === 'once') return tickRow(k, h, i, !!h.done);
+    const on = days.map(d => (d === today ? done : S.log[d] || []).includes(h.id));
+    return tickRow(k, h, i, done.includes(h.id), `<span class="dots" aria-label="${on.filter(Boolean).length} of the last 7 days">${on.map(v => `<i class="${v ? 'on' : ''}"></i>`).join('')}</span>`);
   }).join('');
 }
 
 function calendar() {
-  const now = dateOf(today), first = new Date(now.getFullYear(), now.getMonth(), 1), start = new Date(first);
-  start.setDate(1 - first.getDay());
+  const now = dateOf(today), first = new Date(now.getFullYear(), now.getMonth(), 1), d = new Date(first);
+  d.setDate(1 - first.getDay());
   $('h-month').textContent = now.toLocaleDateString(undefined, { month: 'long' });
-  const heads = Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(undefined, { weekday: 'narrow' }));
-  let html = heads.map(s => `<b>${esc(s)}</b>`).join(''), full = 0;
-  for (let d = new Date(start); d.getMonth() === now.getMonth() || d < first || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
+  let html = Array.from({ length: 7 }, (_, i) => `<b>${esc(new Date(2023, 0, 1 + i).toLocaleDateString(undefined, { weekday: 'narrow' }))}</b>`).join(''), full = 0;
+  for (; d.getMonth() === now.getMonth() || d < first || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
     if (d.getMonth() !== now.getMonth()) { html += '<span aria-hidden="true"></span>'; continue; }
     const k = keyOf(d), f = k <= today && isFull(k), part = !f && (k === today ? doneIds() : S.log[k] || []).length > 0;
     if (f) full++;
     html += `<span class="${[f ? 'full' : part ? 'part' : '', k === today ? 'now' : '', k > today ? 'later' : ''].join(' ')}">${d.getDate()}</span>`;
   }
   $('cal').innerHTML = html;
-  $('full').textContent = full ? full + (full === 1 ? ' full day' : ' full days') : '';
+  $('full').textContent = full ? plural(full, 'full day') : '';
+}
+
+// Goals
+const fmtDate = k => dateOf(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+function goalRows() {
+  const L = S.goals, won = L.filter(g => g.done).length;
+  $('goal-sum').textContent = L.length ? plural(L.length, 'goal') + (won ? ' · ' + won + ' reached' : '') : 'Big things you want to get to, one step at a time.';
+  if (!L.length) return empty('No goals yet. Add one below.');
+  if (editing.goals) return L.map((g, i) => editRow('goals', g, i, L.length)).join('');
+  return L.map((g, i) => {
+    const st = g.steps, d = st.filter(s => s.done).length, pct = g.done ? 100 : st.length ? Math.round(d / st.length * 100) : 0, open = opened.has(g.id);
+    const meta = [st.length ? d + ' of ' + plural(st.length, 'step') : '', g.due ? 'By ' + fmtDate(g.due) : ''].filter(Boolean).join(' · ');
+    return `<li class="goal${g.done ? ' won' : ''}${open ? ' open' : ''}">
+      <div class="ghead"><button class="tick gt" data-act="tick" ${attrs('goals', g)} aria-pressed="${!!g.done}" aria-label="Reached: ${esc(g.name)}"><span class="ring">${CHECK}</span></button>
+      <button class="gopen" data-act="open" ${attrs('goals', g)} aria-expanded="${open}">${num(i)}<span class="nm">${esc(g.name)}</span><span class="pct">${pct}%</span>${icon('chev', 'chev')}</button></div>
+      <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
+      ${open ? `<div class="gbody"><ol>${st.map(s => tickRow('steps', s, null, !!s.done, '', g.id).replace('</button></li>', '</button>' + sq('del', 'steps', s, 'Remove step', false, g.id) + '</li>').replace('class="row"', 'class="row step"')).join('')}</ol>
+        <form class="add" data-k="steps" data-g="${esc(g.id)}"><input class="field" id="add-step-${esc(g.id)}" maxlength="60" placeholder="Add a step" aria-label="New step for ${esc(g.name)}" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+        <label class="due">Target date <input type="date" class="duein" data-id="${esc(g.id)}" value="${esc(g.due || '')}"></label></div>` : ''}
+    </li>`;
+  }).join('');
+}
+
+// Gifts, grouped by person
+function giftRows() {
+  const L = S.gifts, people = [...new Set(L.map(x => x.who))], got = L.filter(x => x.got).length;
+  $('people').innerHTML = people.filter(Boolean).map(p => `<option value="${esc(p)}">`).join('');
+  $('gift-sum').textContent = L.length ? plural(L.length, 'idea') + (got ? ' · ' + got + ' bought' : '') : 'Jot down ideas the moment you think of them.';
+  if (!L.length) return empty('No gift ideas yet. Add one below.');
+  return people.map(p => {
+    const items = L.filter(x => x.who === p), total = items.reduce((a, x) => a + (x.price || 0), 0);
+    return `<li class="who"><h3>${esc(p || 'Anyone')}<span>${total ? money(total) : ''}</span></h3><ol>${items.map((x, j) => editing.gifts
+      ? editRow('gifts', x, j, items.length, `<input class="reprice" ${attrs('gifts', x)} inputmode="decimal" value="${x.price ?? ''}" placeholder="Price" aria-label="Price of ${esc(x.name)}">`)
+      : tickRow('gifts', x, j, !!x.got, x.price ? `<span class="price">${money(x.price)}</span>` : '')).join('')}</ol></li>`;
+  }).join('');
 }
 
 function render() {
   hero();
   $('wk').innerHTML = Array.from({ length: 7 }, (_, i) => `<span>${esc(dateOf(shift(today, i - 6)).toLocaleDateString(undefined, { weekday: 'narrow' }))}</span>`).join('');
   $('wk').style.visibility = editing.daily || !S.daily.length ? 'hidden' : '';
-  for (const s of ['daily', 'once']) {
-    $('list-' + s).innerHTML = rows(s);
-    const b = document.querySelector(`[data-act=edit][data-s=${s}]`);
-    b.textContent = editing[s] ? 'Done' : 'Edit';
-    b.setAttribute('aria-pressed', editing[s]);
-  }
+  $('list-daily').innerHTML = habitRows('daily');
+  $('list-once').innerHTML = habitRows('once');
   calendar();
+  $('list-goals').innerHTML = goalRows();
+  $('list-gifts').innerHTML = giftRows();
+  document.querySelectorAll('[data-act=edit]').forEach(b => { b.textContent = editing[b.dataset.k] ? 'Done' : 'Edit'; b.setAttribute('aria-pressed', editing[b.dataset.k]); });
+  VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; document.querySelector(`.tabs [data-v=${v}]`).toggleAttribute('aria-current', v === view); if (v === view) document.querySelector(`.tabs [data-v=${v}]`).setAttribute('aria-current', 'page'); });
+  $('sound').checked = S.sound;
+}
+
+// The satisfying part: a pop, a light sweep, sparks, a tap you can feel, and a short chime.
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+function burst(x, y, n = 14, reach = 56) {
+  if (still.matches) return;
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = reach * (0.5 + Math.random());
+    s.className = 'spark';
+    s.style.left = x + 'px'; s.style.top = y + 'px';
+    s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
+    s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+}
+const haptic = () => { try { $('hap').click(); } catch (e) {} };   // iPhone gives a light tap when a switch flips
+let audio;
+function chime(notes) {
+  if (!S.sound) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    const t = audio.currentTime;
+    notes.forEach((f, i) => {
+      const o = audio.createOscillator(), g = audio.createGain(), at = t + i * 0.07;
+      o.type = 'triangle'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.18, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
+      o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3);
+    });
+  } catch (e) {}
+}
+function celebrate(k, g, id) {
+  const el = document.querySelector(`[data-act=tick][data-k="${k}"][data-g="${CSS.escape(g || '')}"][data-id="${CSS.escape(id)}"]`);
+  if (el) {
+    el.classList.add('pop');
+    el.closest('.row, .goal')?.classList.add('pop');
+    const r = el.querySelector('.ring').getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2);
+  }
+  if (k === 'daily') {
+    document.querySelector(`[data-seg="${CSS.escape(id)}"]`)?.classList.add('flash');
+    $('count').classList.add('bump');
+  }
+  const ringDone = k === 'daily' && S.daily.length && doneIds().length === S.daily.length;
+  const centre = node => { const r = node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+  if (ringDone) { setTimeout(() => burst(...centre($('ring')), 40, 170), 150); chime([523, 659, 784, 1047]); toast('Every daily habit done today', false); }
+  else if (k === 'goals') { if (el) setTimeout(() => burst(...centre(el), 32, 140), 120); chime([392, 523, 659, 784, 1047]); toast('Goal reached', false); }
+  else if (k === 'steps' && goalOf(g)?.steps.every(s => s.done)) { chime([523, 659, 784]); toast('Every step done. Tick the goal when it’s reached.', false); }
+  else chime([660, 990]);
 }
 
 function toast(text, canUndo) {
@@ -262,40 +442,45 @@ function toast(text, canUndo) {
   $('undo').hidden = !canUndo;
   $('toast').classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 5000);
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), canUndo ? 5000 : 2600);
 }
-const remember = () => { snap = JSON.stringify(S); };
 
-function act(kind, section, id) {
-  const arr = section === 'once' ? S.once : S.daily, item = arr.find(h => h.id === id);
+function act(kind, k, g, id) {
+  const arr = listOf(k, g), item = arr.find(h => h.id === id);
   if (kind === 'tick' && item) {
-    if (section === 'daily') {
-      const ids = doneIds();
-      S.log[today] = ids.includes(id) ? ids.filter(x => x !== id) : [...ids, id];
-      stamp();
-    } else item.done = item.done ? null : today;
+    let on;
+    if (k === 'daily') { const ids = doneIds(); on = !ids.includes(id); S.log[today] = on ? [...ids, id] : ids.filter(x => x !== id); stamp(); }
+    else if (k === 'once') { on = !item.done; item.done = on ? today : null; }
+    else if (k === 'gifts') { on = !item.got; item.got = on; }
+    else { on = !item.done; item.done = on; }
+    save(); render(); haptic();
+    if (on) celebrate(k, g, id);
+    return;
   }
   if ((kind === 'up' || kind === 'down') && item) {
-    const vis = section === 'daily' ? S.daily : onceShown(), i = vis.indexOf(item), j = i + (kind === 'up' ? -1 : 1);
+    const vis = k === 'once' ? onceShown() : arr, i = vis.indexOf(item), j = i + (kind === 'up' ? -1 : 1);
     if (j < 0 || j >= vis.length) return;
     const a = arr.indexOf(vis[i]), b = arr.indexOf(vis[j]);
     [arr[a], arr[b]] = [arr[b], arr[a]];
   }
   if (kind === 'del' && item) {
-    remember();
+    snap = JSON.stringify(S);
     arr.splice(arr.indexOf(item), 1);
-    if (section === 'daily') { S.log[today] = doneIds(); stamp(); }
+    if (k === 'daily') { S.log[today] = doneIds(); stamp(); }
+    if (k === 'goals') opened.delete(id);
     toast('Removed “' + item.name + '”', true);
   }
+  if (kind === 'open') opened.has(id) ? opened.delete(id) : opened.add(id);
   save(); render();
 }
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
-  const { act: kind, s, id } = b.dataset;
-  if (kind === 'edit') { editing[s] = !editing[s]; render(); return; }
-  if (kind === 'undo') { if (snap) { S = JSON.parse(snap); snap = null; save(); render(); } $('toast').classList.remove('show'); return; }
+  const { act: kind, k, g, id, v } = b.dataset;
+  if (kind === 'tab') { view = v; history.replaceState(null, '', '#' + v); render(); scrollTo(0, 0); return; }
+  if (kind === 'edit') { editing[k] = !editing[k]; render(); return; }
+  if (kind === 'undo') { if (snap) { S = fill(JSON.parse(snap)); snap = null; save(); render(); } $('toast').classList.remove('show'); return; }
   if (kind === 'copy') {
     const text = JSON.stringify(S);
     (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => toast('Backup copied. Paste it into Notes.', false), () => { $('restore').value = text; $('restore').select(); toast('Select the text below and copy it.', false); });
@@ -304,31 +489,46 @@ document.addEventListener('click', e => {
   if (kind === 'restore') {
     let x; try { x = JSON.parse($('restore').value); } catch (err) { x = null; }
     if (!valid(x)) { toast('That doesn’t look like a backup.', false); return; }
-    remember(); S = x; S.once ??= []; S.log ??= {}; S.need ??= {};
-    $('restore').value = ''; save(); render(); toast('Backup restored.', true);
+    snap = JSON.stringify(S); S = fill(x); $('restore').value = ''; save(); render(); toast('Backup restored.', true);
     return;
   }
-  act(kind, s, id);
+  act(kind, k, g, id);
 });
 
 document.addEventListener('change', e => {
   const t = e.target;
-  if (!t.classList.contains('rename')) return;
-  const item = (t.dataset.s === 'once' ? S.once : S.daily).find(h => h.id === t.dataset.id), name = t.value.trim().slice(0, 40);
+  if (t.id === 'sound') { S.sound = t.checked; save(); if (S.sound) chime([660, 990]); return; }
+  if (t.classList.contains('duein')) { const goal = goalOf(t.dataset.id); if (goal) { goal.due = t.value || null; save(); render(); } return; }
+  const item = listOf(t.dataset.k, t.dataset.g).find(h => h.id === t.dataset.id);
   if (!item) return;
+  if (t.classList.contains('reprice')) { item.price = priceOf(t.value); save(); return; }
+  if (!t.classList.contains('rename')) return;
+  const name = t.value.trim().slice(0, 60);
   if (!name) { t.value = item.name; return; }
   item.name = name; save(); hero();
 });
 
 document.addEventListener('submit', e => {
   e.preventDefault();
-  const f = e.target, s = f.dataset.s, input = f.querySelector('input'), name = input.value.trim().slice(0, 40);
+  const f = e.target, k = f.dataset.k, g = f.dataset.g;
+  if (k === 'gifts') {
+    const name = $('gift-name').value.trim().slice(0, 60);
+    if (!name) { $('gift-name').focus(); return; }
+    S.gifts.push({ id: uid(), who: $('gift-who').value.trim().slice(0, 30), name, price: priceOf($('gift-price').value), got: false });
+    $('gift-name').value = ''; $('gift-price').value = '';   // keep "for whom" for the next idea
+    save(); render(); $('gift-name').focus();
+    return;
+  }
+  const input = f.querySelector('input'), id = input.id, name = input.value.trim().slice(0, 60);
   if (!name) { input.focus(); return; }
-  (s === 'once' ? S.once : S.daily).push(s === 'once' ? { id: uid(), name, done: null } : { id: uid(), name });
-  if (s === 'daily') stamp();
-  input.value = ''; save(); render(); input.focus();
+  if (k === 'goals') S.goals.push({ id: uid(), name, due: null, steps: [], done: false });
+  else if (k === 'steps') goalOf(g)?.steps.push({ id: uid(), name, done: false });
+  else if (k === 'once') S.once.push({ id: uid(), name, done: null });
+  else { S.daily.push({ id: uid(), name }); stamp(); }
+  input.value = ''; save(); render(); $(id)?.focus();
 });
 
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== view) { view = v; render(); } });
 const refresh = () => { const k = keyOf(new Date()); if (k !== today) { today = k; render(); } };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
 setInterval(refresh, 60000);
