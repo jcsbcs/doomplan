@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Habits</title>
-<meta name="description" content="An offline tracker with numbered daily and one-time habits around a progress ring that fills with silver, long-term goals with steps, and gift ideas by person.">
-<meta name="theme-color" content="#3A0A12">
+<meta name="description" content="An offline tracker with numbered daily and one-time habits beside a sword that is forged piece by piece as habits are done, long-term goals with steps, and gift ideas by person.">
+<meta name="theme-color" content="#13030A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Habits">
@@ -15,20 +15,20 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=UnifrakturMaguntia&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#3A0A12;--ink:#FBF1F3;--mut:#FBF1F3A6;--acc:#FF8C9C;--glow:#FFFFFF59;--soft:#FFFFFF24;--line:#FFFFFF17;--panel:#55131F;--on:#3A0A12;--silver:#D9DDE3;--metal:linear-gradient(145deg,#FFFFFF 0%,#C3C8D0 45%,#8E95A0 60%,#E6E9EE 100%);--hud:"Chakra Petch",ui-rounded,system-ui,sans-serif;--cut:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+:root{color-scheme:dark;--bg:#13030A;--ink:#EEE2CC;--mut:#EEE2CCA3;--acc:#D4AF5F;--blood:#B0142E;--glow:#B0142E99;--soft:#D4AF5F38;--line:#D4AF5F1F;--panel:#26090F;--on:#13030A;--silver:#D9DDE3;--metal:linear-gradient(145deg,#FFFFFF 0%,#C3C8D0 45%,#8E95A0 60%,#E6E9EE 100%);--gold:linear-gradient(160deg,#F3DC97 0%,#C9A24B 45%,#8C6A26 70%,#E2C474 100%);--hud:"Cinzel",Georgia,serif;--black:"UnifrakturMaguntia","Cinzel",Georgia,serif;--cut:inset(0 round 6px)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 55% at 50% -8%,#6E1422 0%,transparent 65%),linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/32px 100%,var(--bg);color:var(--ink);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 45% at 50% -6%,#5C0A18 0%,transparent 70%),radial-gradient(140% 70% at 50% 110%,#2A0610 0%,transparent 60%),var(--bg);color:var(--ink);font:18px/1.4 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 120px) calc(env(safe-area-inset-left) + 20px)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--silver);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 h1,h2,h3,.label,.num,.pill,.go,.count,.pct,.price,.cal,summary,.tabs{font-family:var(--hud)}
-h1{font-size:40px;line-height:1.05;margin:0}
-h2{font-size:21px;font-weight:700;margin:0;flex:1}
-.label{margin:0;color:var(--acc);font-weight:600;font-size:16px}
+h1{font:44px/1.05 var(--black);margin:0;color:var(--ink);text-shadow:0 2px 18px var(--glow)}
+h2{font-size:21px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
+.label{margin:0;color:var(--acc);font-weight:600;font-size:14px;letter-spacing:.06em}
 .sub{color:var(--mut);font-size:15px;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -37,63 +37,59 @@ h2{font-size:21px;font-weight:700;margin:0;flex:1}
 <main>
 
 <style>
-.hero{text-align:center;padding:4px 0 18px}
-.dial{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:0 auto}
-.dial svg{width:100%;height:100%;overflow:visible;display:block}
-.core{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
-.core p{margin:0}
-.date{margin:0 0 10px;font:600 22px var(--hud)}
-.count{font-size:64px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
-.count small{font-size:30px;color:var(--mut);text-shadow:none}
-.seg{fill:none;stroke:var(--soft);stroke-width:16;transition:stroke .3s}
-.seg.on{stroke:url(#silver);filter:drop-shadow(0 0 6px var(--glow))}
-.seg.flash{animation:flash .6s ease-out}
-.tickmarks{stroke:#FFFFFF33;stroke-width:1.5}
-.tickmarks .long{stroke:#FFFFFF80;stroke-width:2}
-.spin{transform-origin:120px 120px;animation:spin 48s linear infinite}
-.spin.rev{animation-duration:30s;animation-direction:reverse}
-.hero.complete .seg.on{animation:pulse 1.8s ease-in-out infinite}
-.hero.complete .count{color:var(--silver);text-shadow:0 0 22px var(--glow)}
+.hero{text-align:center;padding:6px 0 18px}
+.date{margin:0;font:34px/1.1 var(--black);text-shadow:0 2px 18px var(--glow)}
+.tally{display:flex;justify-content:center;align-items:baseline;gap:10px;margin:8px 0 4px}
+.count{font-size:26px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+.count small{font-size:18px;color:var(--mut)}
+.sword{display:block;width:100%;max-width:520px;height:auto;margin:6px auto 0;overflow:visible}
+.part{fill:#EEE2CC0D;stroke:#EEE2CC45;stroke-width:1.2;transition:fill .35s,stroke .35s,filter .35s}
+.part.on.steel{fill:url(#steel);stroke:#F4F6F9}
+.part.on.hilt{fill:url(#goldf);stroke:#F3DC97}
+.part.on{filter:drop-shadow(0 0 5px #FFFFFF55)}
+.part.flash{animation:forge .8s ease-out}
+.drip{fill:var(--blood);opacity:0;transform-origin:50% 0}
+.hero.complete .part.on.steel{animation:thirst 2.2s ease-in-out infinite}
+.hero.complete .drip{animation:drip 2.4s ease-in .3s infinite}
+.hero.complete .count{color:var(--acc)}
 .count.bump{animation:bump .4s cubic-bezier(.3,1.7,.5,1)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes flash{0%{stroke-width:16;stroke:#fff}40%{stroke-width:24}100%{stroke-width:16}}
-@keyframes pulse{50%{filter:drop-shadow(0 0 16px #FFFFFFAA)}}
-@keyframes bump{40%{transform:scale(1.18)}}
+@keyframes forge{0%{filter:brightness(2.6) drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 0 5px #FFFFFF55)}}
+@keyframes thirst{50%{filter:drop-shadow(0 0 12px var(--blood)) drop-shadow(0 0 4px #ff3355)}}
+@keyframes drip{0%{opacity:0;transform:translateY(-4px) scaleY(.4)}20%{opacity:1}80%{opacity:1;transform:translateY(14px) scaleY(1.1)}100%{opacity:0;transform:translateY(22px)}}
+@keyframes bump{40%{transform:scale(1.2)}}
 .line{margin:10px 0 0;color:var(--mut);font-size:16px}
 </style>
 <div class="view" id="v-habits">
 <header class="hero" id="hero">
   <p class="date" id="date"></p>
-  <div class="dial">
-    <svg id="ring" viewBox="0 0 240 240" role="img" aria-label="Progress"></svg>
-    <div class="core"><p class="label">Habits done</p><p class="count" id="count"></p></div>
-  </div>
+  <div class="tally"><span class="label">Habits done</span><span class="count" id="count"></span></div>
+  <svg class="sword" id="sword" viewBox="0 0 420 90" role="img" aria-label="Progress"></svg>
   <p class="line" id="line"></p>
   <p class="line" id="streak"></p>
 </header>
 
 <style>
 section{padding:18px 0 6px;border-top:1px solid var(--soft)}
-section::before{content:"";display:block;width:56px;height:3px;background:var(--metal);margin:-19px 0 16px}
+section::before{content:"";display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);margin:-19px auto 16px}
 .head{display:flex;align-items:center;gap:10px;min-height:44px}
 .hn{margin-left:8px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
-.pill{border:0;background:var(--panel);color:var(--ink);clip-path:var(--cut);min-height:44px;padding:0 16px;font-size:15px;font-weight:600}
-.pill[aria-pressed=true]{background:var(--metal);color:var(--on)}
+.pill{border:1px solid var(--soft);background:var(--panel);color:var(--acc);clip-path:var(--cut);min-height:44px;padding:0 16px;font-size:15px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--gold);color:var(--on)}
 ol{list-style:none;margin:0;padding:0}
 .row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line)}
 .tick{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;min-height:52px;text-align:start}
 .num{width:1.5em;flex:none;color:var(--mut);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.ring{width:26px;height:26px;flex:none;border-radius:50%;border:2.5px solid #FBF1F380;display:grid;place-items:center;transition:background .2s,border-color .2s,box-shadow .2s}
+.ring{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #D4AF5F99;display:grid;place-items:center;transition:background .2s,border-color .2s,box-shadow .2s}
 .ring svg{width:15px;height:15px;opacity:0}
 .tick[aria-pressed=true] .ring{background:var(--metal);border-color:#EEF0F3;box-shadow:0 0 12px var(--glow),inset 0 1px 0 #fff}
 .tick[aria-pressed=true] .ring svg{opacity:1}
 .nm{flex:1;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
 .tick[aria-pressed=true] .nm{color:var(--mut)}
 .pop .ring{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
-.row.pop::before,.goal.pop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#FFFFFF38,transparent);animation:sweep .6s ease-out forwards;pointer-events:none}
+.row.pop::before,.goal.pop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#B0142E55,transparent);animation:sweep .6s ease-out forwards;pointer-events:none}
 @keyframes pop{0%{transform:scale(.5)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;background:var(--metal);box-shadow:0 0 8px #fff;border-radius:50%;pointer-events:none;z-index:60;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
+.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;background:var(--c,var(--blood));box-shadow:0 0 8px var(--c,var(--blood));border-radius:50% 50% 50% 0;pointer-events:none;z-index:60;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.1);opacity:0}}
 .empty{color:var(--mut);padding:14px 0;border-bottom:1px solid var(--line)}
 .ed input{flex:1;height:46px;border:0;clip-path:var(--cut);background:var(--panel);padding:0 12px;font-size:17px}
@@ -104,8 +100,8 @@ ol{list-style:none;margin:0;padding:0}
 .add{display:flex;gap:8px;padding:12px 0 8px}
 .field{flex:1;height:50px;border:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
 .field::placeholder{color:var(--mut)}
-.field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
-.go{height:50px;border:0;clip-path:var(--cut);background:var(--metal);color:var(--on);padding:0 20px;font-weight:700;flex:none}
+.field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
+.go{height:50px;border:0;clip-path:var(--cut);background:var(--gold);color:var(--on);padding:0 20px;font-weight:700;flex:none}
 </style>
 <section aria-labelledby="h-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false">Edit</button></div>
@@ -124,8 +120,8 @@ ol{list-style:none;margin:0;padding:0}
 .cal b{font-size:13px;font-weight:500;color:var(--mut);padding-bottom:4px}
 .cal span{aspect-ratio:1;max-width:44px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums}
 .cal .part{background:var(--soft)}
-.cal .full{background:var(--metal);color:var(--on);font-weight:700;box-shadow:0 0 10px var(--glow)}
-.cal .now{box-shadow:inset 0 0 0 2px var(--silver);font-weight:700}
+.cal .full{background:var(--blood);color:var(--ink);font-weight:700;box-shadow:0 0 12px var(--glow);border-radius:50%}
+.cal .now{box-shadow:inset 0 0 0 2px var(--acc);font-weight:700;border-radius:50%}
 .cal .later{color:var(--mut)}
 details{padding:14px 0;border-top:1px solid var(--soft);margin-top:12px}
 summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
@@ -133,7 +129,7 @@ details p{color:var(--mut);font-size:15px;margin:6px 0 10px}
 textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var(--panel);padding:10px;font-size:16px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .switch{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
-.switch input{width:22px;height:22px;accent-color:var(--silver)}
+.switch input{width:22px;height:22px;accent-color:var(--blood)}
 </style>
 <section aria-labelledby="h-month">
   <div class="head"><h2 id="h-month"></h2><span class="sub" id="full"></span></div>
@@ -158,11 +154,11 @@ textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var
 .ghead{display:flex;align-items:center;gap:4px}
 .gt{flex:none;width:40px;justify-content:center;padding:0}
 .gopen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;min-height:52px;text-align:start;padding:0}
-.pct{color:var(--silver);font-weight:700;font-variant-numeric:tabular-nums}
+.pct{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
 .chev{width:18px;height:18px;flex:none;color:var(--mut);transition:transform .2s}
 .open .chev{transform:rotate(180deg)}
 .bar{height:6px;background:var(--soft);margin:0 0 6px 44px}
-.bar i{display:block;height:100%;background:var(--metal);box-shadow:0 0 10px var(--glow);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E0A1C,var(--blood));box-shadow:0 0 10px var(--glow);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
 .meta{margin:0 0 0 44px;font-size:14px;color:var(--mut)}
 .won .gopen .nm{color:var(--mut)}
 .gbody{margin-left:44px;padding-top:8px}
@@ -214,12 +210,12 @@ textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:#3A0A12F0;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--soft);padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 8px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:#13030AF2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--soft);padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 8px)}
 .tabs button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:52px;font-size:13px;font-weight:600}
 .tabs svg{width:26px;height:26px}
-.tabs [aria-current=page]{color:var(--silver)}
+.tabs [aria-current=page]{color:var(--acc)}
 .tabs [aria-current=page] svg{filter:drop-shadow(0 0 6px var(--glow))}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);z-index:50;transform:translate(-50%,40px);opacity:0;visibility:hidden;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--metal);color:var(--on);font-weight:600;clip-path:var(--cut);padding:8px 8px 8px 16px;transition:transform .2s,opacity .2s,visibility .2s}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);z-index:50;transform:translate(-50%,40px);opacity:0;visibility:hidden;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--on);font-weight:600;clip-path:var(--cut);padding:8px 8px 8px 16px;transition:transform .2s,opacity .2s,visibility .2s}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast span{flex:1}
 .toast button{border:0;background:var(--on);color:var(--ink);clip-path:var(--cut);min-height:44px;padding:0 16px;font-weight:700}
@@ -278,24 +274,31 @@ function streak() {
 const goalOf = id => S.goals.find(g => g.id === id);
 const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
 
-// The ring: one segment per habit shown today (daily, then one-time), silver once done.
-const P = (r, a) => [120 + r * Math.cos((a - 90) * Math.PI / 180), 120 + r * Math.sin((a - 90) * Math.PI / 180)];
-const arc = (r, a0, a1) => { const [x0, y0] = P(r, a0), [x1, y1] = P(r, a1); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
-const MARKS = Array.from({ length: 72 }, (_, i) => { const long = i % 6 === 0, [x0, y0] = P(111, i * 5), [x1, y1] = P(long ? 119 : 115, i * 5); return `<line${long ? ' class="long"' : ''} x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`; }).join('');
-const DASH = Array.from({ length: 3 }, (_, i) => `<path d="${arc(76, i * 120 + 10, i * 120 + 70)}" fill="none" stroke="#FFFFFF55" stroke-width="2"/>`).join('');
+// The sword: pommel, grip, crossguard and blade, one piece for each habit shown today. Each habit done forges the next piece.
+const BLADE = (x0, x1) => { const h = x => x <= 360 ? 11 : 11 * (412 - x) / 52, y = 45, pts = [[x0, y - h(x0)], [x1, y - h(x1)], [x1, y + h(x1)], [x0, y + h(x0)]]; if (x1 >= 412) pts.splice(1, 2, [412, y]); return `<polygon points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; };
+const POMMEL = '<path d="M8 45 L20 33 L32 45 L20 57 Z"/>';
+const GRIP = '<path d="M32 39 H84 V51 H32 Z"/>';
+const GUARD = '<path d="M84 41 Q92 20 84 6 Q100 14 100 41 V49 Q100 76 84 84 Q92 70 84 49 Z"/>';
+function swordParts(N) {
+  const blades = n => Array.from({ length: n }, (_, i) => BLADE(102 + i * 310 / n + (i ? 2 : 0), 102 + (i + 1) * 310 / n - (i < n - 1 ? 2 : 0)));
+  if (N >= 4) return [[POMMEL, 'hilt'], [GRIP, 'hilt'], [GUARD, 'hilt'], ...blades(N - 3).map(b => [b, 'steel'])];
+  if (N === 3) return [[POMMEL + GRIP, 'hilt'], [GUARD, 'hilt'], [blades(1)[0], 'steel']];
+  if (N === 2) return [[POMMEL + GRIP + GUARD, 'hilt'], [blades(1)[0], 'steel']];
+  return [[POMMEL + GRIP + GUARD + blades(1)[0], 'steel']];
+}
 const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceShown().map(h => ({ h, on: !!h.done }))]; };
-function ring() {
+function sword() {
   const all = todays(), N = all.length, n = all.filter(x => x.on).length;
-  let segs = '';
-  if (N <= 1) segs = `<circle class="seg${n ? ' on' : ''}" ${N ? `data-seg="${esc(all[0].h.id)}"` : ''} cx="120" cy="120" r="94"/>`;
-  else { const step = 360 / N, gap = Math.min(6, step / 4); all.forEach(({ h, on }, i) => { segs += `<path class="seg${on ? ' on' : ''}" data-seg="${esc(h.id)}" d="${arc(94, i * step + gap / 2, (i + 1) * step - gap / 2)}"/>`; }); }
-  const defs = '<defs><linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3C8D0"/><stop offset=".6" stop-color="#8E95A0"/><stop offset="1" stop-color="#E6E9EE"/></linearGradient></defs>';
-  $('ring').innerHTML = `${defs}<g class="tickmarks">${MARKS}</g><g class="spin"><circle cx="120" cy="120" r="84" fill="none" stroke="#FFFFFF30" stroke-width="1" stroke-dasharray="2 6"/></g><g class="spin rev">${DASH}</g>${segs}`;
-  $('ring').setAttribute('aria-label', n + ' of ' + N + ' habits done today');
+  const defs = '<defs><linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#C3C8D0"/><stop offset=".55" stop-color="#7E8590"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient>'
+    + '<linearGradient id="goldf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3DC97"/><stop offset=".5" stop-color="#C9A24B"/><stop offset="1" stop-color="#7A5A1E"/></linearGradient></defs>';
+  const parts = swordParts(N).map(([d, kind], i) => `<g class="part ${kind}${i < n ? ' on' : ''}">${d}</g>`).join('');   // forged in order, hilt first
+  const drips = '<path class="drip" d="M396 50 q4 9 0 12 q-4 -3 0 -12z"/><path class="drip" style="animation-delay:1.1s" d="M372 54 q3 7 0 9 q-3 -2 0 -9z"/>';
+  $('sword').innerHTML = defs + parts + '<path d="M106 45 H352" stroke="#00000033" stroke-width="2"/>' + drips;
+  $('sword').setAttribute('aria-label', n + ' of ' + N + ' sword pieces forged');
 }
 function hero() {
   const all = todays(), N = all.length, n = all.filter(x => x.on).length, done = doneIds(), once = onceShown();
-  ring();
+  sword();
   $('date').textContent = dateOf(today).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   $('count').innerHTML = `${n}<small>/${N}</small>`;
   $('hero').classList.toggle('complete', N > 0 && n === N);
@@ -390,7 +393,7 @@ function burst(x, y, n = 14, reach = 56) {
   if (still.matches) return;
   for (let i = 0; i < n; i++) {
     const s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = reach * (0.5 + Math.random());
-    s.className = 'spark';
+    s.className = 'spark'; s.style.setProperty('--c', i % 3 ? 'var(--blood)' : 'var(--silver)');
     s.style.left = x + 'px'; s.style.top = y + 'px';
     s.style.setProperty('--dx', (Math.cos(a) * d).toFixed(1) + 'px');
     s.style.setProperty('--dy', (Math.sin(a) * d).toFixed(1) + 'px');
@@ -407,7 +410,7 @@ function chime(notes) {
     const t = audio.currentTime;
     notes.forEach((f, i) => {
       const o = audio.createOscillator(), g = audio.createGain(), at = t + i * 0.07;
-      o.type = 'triangle'; o.frequency.value = f;
+      o.type = 'sine'; o.frequency.value = f;
       g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(0.18, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
       o.connect(g).connect(audio.destination); o.start(at); o.stop(at + 0.3);
     });
@@ -422,15 +425,15 @@ function celebrate(k, g, id) {
     burst(r.left + r.width / 2, r.top + r.height / 2);
   }
   if (k === 'daily' || k === 'once') {
-    document.querySelector(`[data-seg="${CSS.escape(id)}"]`)?.classList.add('flash');
+    document.querySelectorAll('#sword .part')[todays().filter(x => x.on).length - 1]?.classList.add('flash');
     $('count').classList.add('bump');
   }
   const ringDone = (k === 'daily' || k === 'once') && todays().every(x => x.on);
   const centre = node => { const r = node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  if (ringDone) { setTimeout(() => burst(...centre($('ring')), 40, 170), 150); chime([523, 659, 784, 1047]); toast('Every habit done today', false); }
+  if (ringDone) { setTimeout(() => burst(...centre($('sword')), 40, 170), 150); chime([294, 440, 587, 880]); toast('The blade is forged. Every habit done today', false); }
   else if (k === 'goals') { if (el) setTimeout(() => burst(...centre(el), 32, 140), 120); chime([392, 523, 659, 784, 1047]); toast('Goal reached', false); }
   else if (k === 'steps' && goalOf(g)?.steps.every(s => s.done)) { chime([523, 659, 784]); toast('Every step done. Tick the goal when it’s reached.', false); }
-  else chime([660, 990]);
+  else chime([587, 880]);
 }
 
 function toast(text, canUndo) {
