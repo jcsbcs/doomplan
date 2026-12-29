@@ -1,5 +1,6 @@
 // Keeps the app working with no connection: the files are saved on the phone the first time it opens.
-const CACHE = 'habits-v6';
+// Backups to GitHub always go to the network and are never cached.
+const CACHE = 'habits-v7';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -14,7 +15,8 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.hostname === 'api.github.com') return;
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
       const copy = res.clone();

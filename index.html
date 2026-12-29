@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Habits</title>
-<meta name="description" content="An offline tracker with numbered daily and one-time habits beside a sword that is forged piece by piece as habits are done, long-term goals with steps, and gift ideas by person.">
-<meta name="theme-color" content="#13030A">
+<meta name="description" content="An offline habit tracker in black silver and dark red: numbered daily and one-time habits shown as bullets, a sword forged as habits are done, long-term goals with steps, and gift ideas by person.">
+<meta name="theme-color" content="#0E0306">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Habits">
@@ -15,54 +15,81 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=UnifrakturMaguntia&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:wght@400;500;600&family=UnifrakturMaguntia">
 <style>
-:root{color-scheme:dark;--bg:#13030A;--ink:#EEE2CC;--mut:#EEE2CCA3;--acc:#D4AF5F;--blood:#B0142E;--glow:#B0142E99;--soft:#D4AF5F38;--line:#D4AF5F1F;--panel:#26090F;--on:#13030A;--silver:#D9DDE3;--metal:linear-gradient(145deg,#FFFFFF 0%,#C3C8D0 45%,#8E95A0 60%,#E6E9EE 100%);--gold:linear-gradient(160deg,#F3DC97 0%,#C9A24B 45%,#8C6A26 70%,#E2C474 100%);--hud:"Cinzel",Georgia,serif;--black:"UnifrakturMaguntia","Cinzel",Georgia,serif;--cut:inset(0 round 6px)}
+:root{color-scheme:dark;--bg:#0E0306;--ink:#E6E8EC;--mut:#E6E8EC9E;--silver:#C3C8D0;--red:#8E1022;--blood:#B0142E;--glow:#B0142E80;--soft:#E6E8EC2B;--line:#E6E8EC14;--panel:#1C070C;--on:#0E0306;
+  --blacksilver:linear-gradient(150deg,#F2F4F7 0%,#A3AAB5 30%,#2B2F36 58%,#6B717B 78%,#D7DBE1 100%);--redbtn:linear-gradient(180deg,#A3162B,#5E0814);
+  --hud:"Cinzel",Georgia,serif;--black:"UnifrakturMaguntia","Cinzel",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:radial-gradient(90% 45% at 50% -6%,#5C0A18 0%,transparent 70%),radial-gradient(140% 70% at 50% 110%,#2A0610 0%,transparent 60%),var(--bg);color:var(--ink);font:18px/1.4 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-main{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 120px) calc(env(safe-area-inset-left) + 20px)}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 40% at 70% 0%,#4A0610 0%,transparent 70%),radial-gradient(140% 60% at 50% 110%,#22040B 0%,transparent 60%),var(--bg);color:var(--ink);font:18px/1.4 "EB Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:0 auto;padding:8px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 20px)}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-h1,h2,h3,.label,.num,.pill,.go,.count,.pct,.price,.cal,summary,.tabs{font-family:var(--hud)}
-h1{font:44px/1.05 var(--black);margin:0;color:var(--ink);text-shadow:0 2px 18px var(--glow)}
-h2{font-size:21px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
-.label{margin:0;color:var(--acc);font-weight:600;font-size:14px;letter-spacing:.06em}
-.sub{color:var(--mut);font-size:15px;margin:4px 0 0}
+:focus-visible{outline:2px solid var(--silver);outline-offset:2px}
+h1,h2,h3,.label,.num,.pill,.go,.count,.pct,.price,.tabs,.day{font-family:var(--hud)}
+h1{font:40px/1.05 var(--black);margin:0;text-shadow:0 2px 18px var(--glow)}
+h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
+.label{margin:0;color:var(--silver);font-weight:600;font-size:13px;letter-spacing:.08em}
+.sub{color:var(--mut);font-size:16px;margin:4px 0 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0 18px}
-.day{margin:0;color:var(--acc);font:600 15px var(--hud);letter-spacing:.08em}
+.tabs{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 20px) 8px calc(env(safe-area-inset-left) + 20px);background:#0E0306E8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs>div{max-width:520px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;gap:3px;background:var(--panel);border:1px solid var(--soft);border-radius:10px}
+.seg button{border:0;background:none;color:var(--mut);height:34px;border-radius:7px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.seg [aria-current=page]{background:var(--redbtn);color:var(--ink);box-shadow:inset 0 0 0 1px #E6E8EC33}
+.gear{width:42px;height:42px;flex:none;border:1px solid var(--soft);border-radius:10px;background:var(--panel);color:var(--mut);display:grid;place-items:center}
+.gear[aria-current=page]{color:var(--ink);background:var(--redbtn)}
+.gear svg{width:20px;height:20px}
+</style>
+<nav class="tabs" aria-label="Sections"><div>
+  <div class="seg">
+    <button data-act="tab" data-v="habits">Habits</button>
+    <button data-act="tab" data-v="goals">Goals</button>
+    <button data-act="tab" data-v="gifts">Gifts</button>
+  </div>
+  <button class="gear" data-act="tab" data-v="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</div></nav>
+
+<main>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 0 14px}
+.day{margin:0;color:var(--silver);font-weight:600;font-size:14px;letter-spacing:.1em}
 .date{margin:2px 0 0;font:38px/1.05 var(--black);text-shadow:0 2px 18px var(--glow)}
 .tally{display:flex;align-items:baseline;gap:10px;margin:14px 0 0}
-.count{font-size:26px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
-.count small{font-size:18px;color:var(--mut)}
-.sword{display:block;height:270px;width:auto;overflow:visible}
-.part path,.part polygon,.part rect{fill:#EEE2CC0F;stroke:#EEE2CC4D;stroke-width:1;transition:fill .35s,stroke .35s}
-.part.on .steel{fill:url(#steel);stroke:#F4F6F9}
-.part.on .metal{fill:url(#metal);stroke:#E9ECF0}
-.part.on .wrap{fill:#3B1E26;stroke:#9AA1AC}
-.part.on .gem{fill:url(#ruby);stroke:#FF8A9A}
+.count{font-size:24px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.count small{font-size:16px;color:var(--mut)}
+.line{margin:8px 0 0;color:var(--mut);font-size:16px}
+.sword{display:block;height:300px;width:auto;overflow:visible}
+.part *{fill:#E6E8EC0C;stroke:#E6E8EC40;stroke-width:.8;transition:fill .35s,stroke .35s}
+.part .ridge{fill:none;stroke:#E6E8EC26}
+.part.on .bl{fill:url(#edgeL);stroke:#F4F6F9}
+.part.on .br{fill:url(#edgeR);stroke:#9AA1AC}
+.part.on .ridge{stroke:#1B1D22;stroke-width:1.2}
+.part.on .metal{fill:url(#blackSilver);stroke:#D7DBE1}
+.part.on .wrap{fill:#15080B;stroke:#6B717B}
+.part.on .wire{fill:none;stroke:#A3AAB5;stroke-width:1.1}
+.part.on .gem{fill:url(#ruby);stroke:#FF6F84}
+.part.on .facet{fill:#FFFFFF66;stroke:none}
 .part{transition:filter .35s}
-.part.on{filter:drop-shadow(0 0 4px #FFFFFF40)}
+.part.on{filter:drop-shadow(0 0 3px #FFFFFF38)}
 .part.flash{animation:forge .8s ease-out}
-.glint{opacity:0;transform-origin:60px 10px}
-.hero.complete .part.on{animation:thirst 2.2s ease-in-out infinite}
+.aura{fill:url(#mist);transition:opacity .6s}
+.glint{opacity:0;transform-origin:60px 8px}
+.hero.complete .aura{animation:mist 3s ease-in-out infinite}
+.hero.complete .gem{animation:ember 1.6s ease-in-out infinite}
 .hero.complete .glint{animation:glint 2.6s ease-in-out infinite}
-.hero.complete .count{color:var(--acc)}
 .count.bump{animation:bump .4s cubic-bezier(.3,1.7,.5,1)}
-@keyframes forge{0%{filter:brightness(2.6) drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 0 5px #FFFFFF55)}}
-@keyframes thirst{50%{filter:drop-shadow(0 0 12px var(--blood)) drop-shadow(0 0 4px #ff3355)}}
-@keyframes glint{0%,100%{opacity:0;transform:scale(.4)}45%{opacity:1;transform:scale(1)}}
-@keyframes dripx{0%{opacity:0;transform:translateY(-4px) scaleY(.4)}20%{opacity:1}80%{opacity:1;transform:translateY(14px) scaleY(1.1)}100%{opacity:0;transform:translateY(22px)}}
+@keyframes forge{0%{filter:brightness(2.8) drop-shadow(0 0 14px #fff)}100%{filter:drop-shadow(0 0 3px #FFFFFF38)}}
+@keyframes mist{50%{opacity:1!important}}
+@keyframes ember{50%{filter:drop-shadow(0 0 6px #FF2A48)}}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}}
 @keyframes bump{40%{transform:scale(1.2)}}
-.line{margin:10px 0 0;color:var(--mut);font-size:16px}
 </style>
 <div class="view" id="v-habits">
 <header class="hero" id="hero">
@@ -73,123 +100,94 @@ h2{font-size:21px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
     <p class="line" id="line"></p>
     <p class="line" id="streak"></p>
   </div>
-  <svg class="sword" id="sword" viewBox="0 0 120 390" role="img" aria-label="Progress"></svg>
+  <svg class="sword" id="sword" viewBox="0 0 120 400" role="img" aria-label="Progress"></svg>
 </header>
 
 <style>
-section{padding:18px 0 6px;border-top:1px solid var(--soft)}
-section::before{content:"";display:block;width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);margin:-19px auto 16px}
+section{padding:16px 0 6px;border-top:1px solid var(--soft)}
+section::before{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:-17px auto 16px}
 .head{display:flex;align-items:center;gap:10px;min-height:44px}
 .hn{margin-left:8px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
-.pill{border:1px solid var(--soft);background:var(--panel);color:var(--acc);clip-path:var(--cut);min-height:44px;padding:0 16px;font-size:15px;font-weight:600}
-.pill[aria-pressed=true]{background:var(--gold);color:var(--on)}
+.pill{border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:8px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600}
+.pill[aria-pressed=true]{background:var(--redbtn);border-color:#E6E8EC33}
 ol{list-style:none;margin:0;padding:0}
-.row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--line)}
-.tick{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:8px 0;min-height:52px;text-align:start}
+.row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:50px;border-bottom:1px solid var(--line)}
+.tick{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 0;min-height:48px;text-align:start}
 .num{width:1.5em;flex:none;color:var(--mut);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
-.ring{width:26px;height:26px;flex:none;border-radius:50%;border:2px solid #D4AF5F99;display:grid;place-items:center;transition:background .2s,border-color .2s,box-shadow .2s}
-.ring svg{width:15px;height:15px;opacity:0}
-.tick[aria-pressed=true] .ring{background:var(--metal);border-color:#EEF0F3;box-shadow:0 0 12px var(--glow),inset 0 1px 0 #fff}
+.ring{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid #C3C8D099;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.ring svg{width:14px;height:14px;opacity:0}
+.tick[aria-pressed=true] .ring{background:var(--blacksilver);border-color:#E6E8EC;box-shadow:0 0 10px #FFFFFF40}
 .tick[aria-pressed=true] .ring svg{opacity:1}
 .nm{flex:1;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
 .tick[aria-pressed=true] .nm{color:var(--mut)}
-.shot{flex:1;display:flex;align-items:stretch;height:44px;min-width:0}
-.shot .rim{width:7px;flex:none;border-radius:3px 0 0 3px;background:#EEE2CC1F;border:1px solid #EEE2CC40;border-right:0}
-.shot .case{flex:1;display:flex;align-items:center;padding:0 12px;min-width:0;background:#EEE2CC0D;border:1px solid #EEE2CC40;border-left-color:#EEE2CC26;border-radius:2px 0 0 2px}
-.shot .neck{width:10px;flex:none;margin:4px 0;background:#EEE2CC14;border:1px solid #EEE2CC40;border-left:0;border-right:0}
-.shot .tip{width:42px;flex:none;margin:4px 0;background:#EEE2CC14;border:1px solid #EEE2CC40;border-left:0;border-radius:0 100% 100% 0 / 0 50% 50% 0}
-.shot .nm{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tick[aria-pressed=true] .shot .rim{background:linear-gradient(#F4F6F9,#8E95A0 55%,#D9DDE3);border-color:#8E95A0}
-.tick[aria-pressed=true] .shot .case{background:linear-gradient(#FFFFFF 0%,#E4E7EC 18%,#A9AFB9 48%,#7E8590 58%,#C9CDD4 80%,#F4F6F9 100%);border-color:#9AA1AC}
-.tick[aria-pressed=true] .shot .neck{background:linear-gradient(#F4F6F9,#9AA1AC 55%,#E4E7EC);border-color:#9AA1AC}
-.tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#E2C474 25%,#B08A36 55%,#7A5A1E 75%,#D8B862 100%);border-color:#B08A36;box-shadow:0 0 12px #D4AF5F66}
-.tick[aria-pressed=true] .shot .nm{color:#1C1418;font-weight:700}
-.tick[aria-pressed=true] .shot{filter:drop-shadow(0 2px 6px #00000080)}
+/* each habit is a cartridge: dark until done, then chrome with a gold tip */
+.shot{width:min(100%,300px);display:flex;align-items:stretch;height:34px}
+.shot .rim{width:5px;flex:none;margin:1px 0;background:#E6E8EC1F;border-radius:1px}
+.shot .groove{width:3px;flex:none;margin:5px 0;background:#E6E8EC12}
+.shot .case{flex:1;display:flex;align-items:center;padding:0 10px;min-width:0;background:#E6E8EC10;box-shadow:inset 0 0 0 1px #E6E8EC33}
+.shot .neck{width:12px;flex:none;margin:3px 0;background:#E6E8EC14;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
+.shot .tip{width:30px;flex:none;margin:3px 0;background:#E6E8EC26;clip-path:polygon(0 0,28% 0,52% 8%,72% 20%,88% 34%,100% 50%,88% 66%,72% 80%,52% 92%,28% 100%,0 100%)}
+.shot .nm{font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick[aria-pressed=true] .shot .rim{background:linear-gradient(#F4F6F9,#6B717B 55%,#C3C8D0)}
+.tick[aria-pressed=true] .shot .groove{background:#2B2F36}
+.tick[aria-pressed=true] .shot .case{background:linear-gradient(#FFFFFF 0%,#E4E7EC 16%,#A9AFB9 46%,#6E7580 58%,#C3C8D0 82%,#F4F6F9 100%);box-shadow:none}
+.tick[aria-pressed=true] .shot .neck{background:linear-gradient(#F4F6F9,#8E95A0 55%,#E4E7EC)}
+.tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#E2C474 22%,#B08A36 52%,#6E4F16 72%,#D8B862 100%)}
+.tick[aria-pressed=true] .shot .nm{color:#15100F;font-weight:700}
+.tick[aria-pressed=true] .shot{filter:drop-shadow(0 2px 5px #000000A0)}
 .pop .shot{animation:chamber .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes chamber{0%{transform:translateX(-14px)}60%{transform:translateX(5px)}100%{transform:none}}
 .pop .ring{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 .row.pop::before,.goal.pop::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#B0142E55,transparent);animation:sweep .6s ease-out forwards;pointer-events:none}
 @keyframes pop{0%{transform:scale(.5)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
-.spark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;background:var(--c,var(--blood));box-shadow:0 0 8px var(--c,var(--blood));border-radius:50% 50% 50% 0;pointer-events:none;z-index:60;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
+.spark{position:fixed;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--c,var(--blood));box-shadow:0 0 8px var(--c,var(--blood));border-radius:50% 50% 50% 0;pointer-events:none;z-index:60;animation:spark .7s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes spark{to{transform:translate(var(--dx),var(--dy)) rotate(200deg) scale(.1);opacity:0}}
 .empty{color:var(--mut);padding:14px 0;border-bottom:1px solid var(--line)}
-.ed input{flex:1;height:46px;border:0;clip-path:var(--cut);background:var(--panel);padding:0 12px;font-size:17px}
+.ed input{flex:1;height:44px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 12px;font-size:17px}
 .ed .reprice{flex:0 0 5.5em}
 .sq{width:44px;height:44px;flex:none;border:0;background:none;color:var(--ink);display:grid;place-items:center}
 .sq svg{width:22px;height:22px}
 .sq:disabled{opacity:.3;cursor:default}
 .add{display:flex;gap:8px;padding:12px 0 8px}
-.field{flex:1;height:50px;border:0;clip-path:var(--cut);background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
+.field{flex:1;height:48px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
 .field::placeholder{color:var(--mut)}
-.field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.go{height:50px;border:0;clip-path:var(--cut);background:var(--gold);color:var(--on);padding:0 20px;font-weight:700;flex:none}
+.field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
+.go{height:48px;border:0;border-radius:8px;background:var(--redbtn);color:var(--ink);box-shadow:inset 0 0 0 1px #E6E8EC33;padding:0 20px;font-weight:700;flex:none}
 </style>
 <section aria-labelledby="h-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false">Edit</button></div>
   <ol id="list-daily"></ol>
   <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
 </section>
-
 <section aria-labelledby="h-once">
   <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false">Edit</button></div>
   <ol id="list-once"></ol>
   <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
 </section>
-
-<style>
-.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 0 6px;text-align:center}
-.cal b{font-size:13px;font-weight:500;color:var(--mut);padding-bottom:4px}
-.cal span{aspect-ratio:1;max-width:44px;width:100%;margin:0 auto;display:grid;place-items:center;border-radius:6px;font-size:15px;font-variant-numeric:tabular-nums}
-.cal .part{background:var(--soft)}
-.cal .full{background:var(--blood);color:var(--ink);font-weight:700;box-shadow:0 0 12px var(--glow);border-radius:50%}
-.cal .now{box-shadow:inset 0 0 0 2px var(--acc);font-weight:700;border-radius:50%}
-.cal .later{color:var(--mut)}
-details{padding:14px 0;border-top:1px solid var(--soft);margin-top:12px}
-summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
-details p{color:var(--mut);font-size:15px;margin:6px 0 10px}
-textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var(--panel);padding:10px;font-size:16px}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.switch{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:600}
-.switch input{width:22px;height:22px;accent-color:var(--blood)}
-</style>
-<section aria-labelledby="h-month">
-  <div class="head"><h2 id="h-month"></h2><span class="sub" id="full"></span></div>
-  <div class="cal" id="cal"></div>
-  <p class="sub">A filled day means every daily habit was done.</p>
-</section>
-
-<details>
-  <summary>Sound and backup</summary>
-  <label class="switch">Sound when checking off <input type="checkbox" id="sound"></label>
-  <p>Everything — habits, goals and gift ideas — is saved only on this phone. Copy a backup into Notes now and then; paste it here to bring it all back.</p>
-  <div class="btns"><button class="pill" data-act="copy">Copy backup</button></div>
-  <textarea id="restore" aria-label="Paste a backup" placeholder="Paste a backup here"></textarea>
-  <div class="btns"><button class="pill" data-act="restore">Restore from backup</button></div>
-</details>
 </div>
 
 <style>
-.top{padding:10px 0 20px}
+.top{padding:14px 0 18px}
 .top .head{align-items:flex-end}
 .goal{position:relative;overflow:hidden;border-bottom:1px solid var(--line);padding:4px 0 12px}
 .ghead{display:flex;align-items:center;gap:4px}
 .gt{flex:none;width:40px;justify-content:center;padding:0}
 .gopen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;min-height:52px;text-align:start;padding:0}
-.pct{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums}
+.pct{color:var(--silver);font-weight:700;font-variant-numeric:tabular-nums}
 .chev{width:18px;height:18px;flex:none;color:var(--mut);transition:transform .2s}
 .open .chev{transform:rotate(180deg)}
-.bar{height:6px;background:var(--soft);margin:0 0 6px 44px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#6E0A1C,var(--blood));box-shadow:0 0 10px var(--glow);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
-.meta{margin:0 0 0 44px;font-size:14px;color:var(--mut)}
+.bar{height:5px;background:var(--line);margin:0 0 6px 44px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5E0814,var(--blood));box-shadow:0 0 10px var(--glow);transition:width .5s cubic-bezier(.3,1.3,.5,1)}
+.meta{margin:0 0 0 44px;font-size:15px;color:var(--mut)}
 .won .gopen .nm{color:var(--mut)}
 .gbody{margin-left:44px;padding-top:8px}
-.step{min-height:48px}
-.step .tick{min-height:46px;gap:10px}
+.step{min-height:46px}
+.step .tick{min-height:44px;gap:10px}
 .step .ring{width:18px;height:18px}
-.step .ring svg{width:12px;height:12px}
-.due{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:15px;padding:6px 0}
-.due input{background:var(--panel);border:0;clip-path:var(--cut);color:var(--ink);height:44px;padding:0 10px;font-size:16px}
+.step .ring svg{width:11px;height:11px}
+.due{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mut);font-size:16px;padding:6px 0}
+.due input{background:var(--panel);border:0;border-radius:8px;box-shadow:inset 0 0 0 1px var(--soft);color:var(--ink);height:44px;padding:0 10px;font-size:16px}
 </style>
 <div class="view" id="v-goals" hidden>
   <header class="top">
@@ -205,7 +203,7 @@ textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var
 </div>
 
 <style>
-.who h3{display:flex;justify-content:space-between;gap:12px;font-size:16px;font-weight:600;color:var(--acc);margin:16px 0 2px}
+.who h3{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--silver);letter-spacing:.04em;margin:16px 0 2px}
 .who h3 span{color:var(--mut);font-variant-numeric:tabular-nums}
 .who:first-child h3{margin-top:0}
 .price{color:var(--mut);font-variant-numeric:tabular-nums;flex:none}
@@ -229,30 +227,72 @@ textarea{width:100%;min-height:90px;border:0;clip-path:var(--cut);background:var
     <p class="sub">Tick an idea once you've bought it.</p>
   </section>
 </div>
+
+<style>
+.card{padding:16px 0;border-top:1px solid var(--soft)}
+.card h2{margin-bottom:6px}
+.card p{color:var(--mut);font-size:16px;margin:6px 0 10px}
+.card label{display:block;font-size:15px;color:var(--mut);margin:10px 0 4px}
+.switch{display:flex!important;align-items:center;justify-content:space-between;min-height:48px;font-size:18px!important;color:var(--ink)!important;font-weight:600}
+.switch input{width:22px;height:22px;accent-color:var(--blood)}
+.status{font-size:16px;color:var(--ink)!important}
+.status.bad{color:#FF8A9A!important}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+textarea{width:100%;min-height:80px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:10px;font-size:16px}
+.card ol{padding-left:1.2em;list-style:decimal;color:var(--mut);font-size:16px}
+.card li{margin:4px 0}
+summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+</style>
+<div class="view" id="v-settings" hidden>
+  <header class="top"><p class="label">Settings</p><h1>Sound &amp; backup</h1></header>
+  <div class="card">
+    <label class="switch">Sound when checking off <input type="checkbox" id="sound"></label>
+  </div>
+  <div class="card">
+    <h2>Automatic backup to GitHub</h2>
+    <p>Saves everything (habits, goals and gift ideas) to a file in a <b>private</b> GitHub repository a few seconds after each change, and whenever you leave the app.</p>
+    <p class="status" id="sync-status"></p>
+    <label for="sync-repo">Private repository (owner/name)</label>
+    <input class="field" id="sync-repo" placeholder="jcsbcs/habits-backup" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <label for="sync-token">Access token</label>
+    <input class="field" id="sync-token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="btns">
+      <button class="go" data-act="sync-save">Save &amp; back up now</button>
+      <button class="pill" data-act="sync-pull" id="sync-pull">Restore from GitHub</button>
+      <button class="pill" data-act="sync-forget">Turn off</button>
+    </div>
+    <details><summary class="sub">How to set this up</summary>
+      <ol>
+        <li>On github.com, create a new repository, set it to <b>Private</b>, and tick “Add a README”.</li>
+        <li>Go to Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+        <li>Under Repository access choose “Only select repositories” and pick that private repository. Under Permissions, set Contents to “Read and write”. Pick the longest expiration offered.</li>
+        <li>Copy the token, paste it above with the repository's name, then tap Save &amp; back up now.</li>
+      </ol>
+      <p>The token stays only on this phone. The app refuses to back up to a public repository.</p>
+    </details>
+  </div>
+  <div class="card">
+    <h2>Manual backup</h2>
+    <p>Copy everything as text, or paste a copy back to restore it.</p>
+    <div class="btns"><button class="pill" data-act="copy">Copy backup</button></div>
+    <textarea id="restore" aria-label="Paste a backup" placeholder="Paste a backup here"></textarea>
+    <div class="btns"><button class="pill" data-act="restore">Restore from pasted backup</button></div>
+  </div>
+</div>
 </main>
 
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);background:#13030AF2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--soft);padding:6px calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 8px)}
-.tabs button{border:0;background:none;color:var(--mut);display:grid;justify-items:center;gap:2px;min-height:52px;font-size:13px;font-weight:600}
-.tabs svg{width:26px;height:26px}
-.tabs [aria-current=page]{color:var(--acc)}
-.tabs [aria-current=page] svg{filter:drop-shadow(0 0 6px var(--glow))}
-.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 80px);z-index:50;transform:translate(-50%,40px);opacity:0;visibility:hidden;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--gold);color:var(--on);font-weight:600;clip-path:var(--cut);padding:8px 8px 8px 16px;transition:transform .2s,opacity .2s,visibility .2s}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:50;transform:translate(-50%,40px);opacity:0;visibility:hidden;width:min(520px,calc(100% - 32px));display:flex;align-items:center;gap:12px;background:var(--redbtn);color:var(--ink);box-shadow:0 8px 30px #000,inset 0 0 0 1px #E6E8EC33;border-radius:10px;font-weight:600;padding:8px 8px 8px 16px;transition:transform .2s,opacity .2s,visibility .2s}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 .toast span{flex:1}
-.toast button{border:0;background:var(--on);color:var(--ink);clip-path:var(--cut);min-height:44px;padding:0 16px;font-weight:700}
+.toast button{border:0;background:var(--blacksilver);color:#15100F;border-radius:8px;min-height:44px;padding:0 16px;font-weight:700}
 </style>
-<nav class="tabs" aria-label="Sections">
-  <button data-act="tab" data-v="habits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.6L16 9.6"/></svg>Habits</button>
-  <button data-act="tab" data-v="goals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>Goals</button>
-  <button data-act="tab" data-v="gifts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="8" width="17" height="4"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.6-3.2-5.5-4-5.5-1.4C6.5 8 9.5 8 12 8zm0 0c1.6-3.2 5.5-4 5.5-1.4C17.5 8 14.5 8 12 8z"/></svg>Gifts</button>
-</nav>
 <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-text"></span><button data-act="undo" id="undo">Undo</button></div>
 <label id="hap" aria-hidden="true" style="position:fixed;left:-200px;top:0;opacity:0;pointer-events:none"><input type="checkbox" switch tabindex="-1"></label>
 
 <script>
 {
-const KEY = 'habits.v1';
+const KEY = 'habits.v1', SYNC_KEY = 'habits.sync';
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const keyOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -262,10 +302,10 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const plural = (n, one, many = one + 's') => n + ' ' + (n === 1 ? one : many);
 const money = n => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 const priceOf = s => { const n = parseFloat(String(s ?? '').replace(/[^0-9.]/g, '')); return isFinite(n) ? n : null; };
-const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#15100F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PATHS = { up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M6 9l6 6 6-6"/>' };
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
-const VIEWS = ['habits', 'goals', 'gifts'];
+const VIEWS = ['habits', 'goals', 'gifts', 'settings'];
 
 const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up'].map((name, i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {}, goals: [], gifts: [], sound: true };
 let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
@@ -277,7 +317,7 @@ function load() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
   S = fill(valid(S) ? S : structuredClone(SEED));
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
 
 // Habits
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
@@ -295,30 +335,45 @@ function streak() {
 }
 const goalOf = id => S.goals.find(g => g.id === id);
 const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
+const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceShown().map(h => ({ h, on: !!h.done }))]; };
 
-// The sword: pommel, grip, crossguard and blade, one piece for each habit shown today. Each habit done forges the next piece.
-const TIP = 10, SHOULDER = 46, BASE = 268;
-const halfW = y => y >= SHOULDER ? 12 : 12 * (y - TIP) / (SHOULDER - TIP);
-const BLADE = (y0, y1) => { const pts = [[60 - halfW(y1), y1], [60 + halfW(y1), y1], [60 + halfW(y0), y0], [60 - halfW(y0), y0]]; if (y0 <= TIP) pts.splice(2, 2, [60, TIP]); return `<polygon class="steel" points="${pts.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}"/>`; };
-const POMMEL = '<path class="metal" d="M50 350 H70 L67 357 H53 Z"/><path class="gem" d="M60 356 L69 367 L60 382 L51 367 Z"/>';
-const GRIP = '<rect class="wrap" x="54" y="292" width="12" height="58" rx="4"/>' + [296, 318, 341].map(y => `<rect class="metal" x="51" y="${y}" width="18" height="5" rx="2.5"/>`).join('');
-const GUARD = '<path class="metal" d="M60 296 L47 284 L45 274 Q31 276 22 268 Q13 260 15 247 Q21 259 32 261 Q42 262 49 266 L60 262 L71 266 Q78 262 88 261 Q99 259 105 247 Q107 260 98 268 Q89 276 75 274 L73 284 Z"/><path class="gem" d="M60 266 L67 277 L60 291 L53 277 Z"/>';
+// The sword, in blackened silver with rubies. One piece per habit shown today; each habit done forges the next piece, pommel first.
+const TIP = 6, SHOULDER = 50, BASE = 262, W = 12;
+const halfW = y => y >= SHOULDER ? W - (y - SHOULDER) * 0.006 : W * (y - TIP) / (SHOULDER - TIP);
+const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+function bladePiece(y0, y1) {   // y0 above y1; left and right bevels meet at a ridge, so the edge reads sharp
+  const top = y0 <= TIP;
+  const L = top ? [[60, y1], [60 - halfW(y1), y1], [60, TIP]] : [[60, y1], [60 - halfW(y1), y1], [60 - halfW(y0), y0], [60, y0]];
+  const R = top ? [[60, y1], [60 + halfW(y1), y1], [60, TIP]] : [[60, y1], [60 + halfW(y1), y1], [60 + halfW(y0), y0], [60, y0]];
+  const f0 = Math.max(y0, 96), fuller = f0 < y1 ? `<path class="ridge" d="M60 ${f0.toFixed(1)} V${y1.toFixed(1)}"/>` : '';
+  return `<polygon class="bl" points="${pts(L)}"/><polygon class="br" points="${pts(R)}"/>${fuller}`;
+}
+const mirror = right => [...right, ...right.map(([x, y]) => [120 - x, y]).reverse()];
+const GUARD_R = [[60, 256], [66, 258], [74, 254], [84, 244], [90, 230], [92, 246], [98, 248], [110, 238], [106, 254], [96, 264], [106, 270], [114, 282], [100, 278], [86, 276], [76, 284], [68, 298], [60, 304]];
+const GUARD = `<polygon class="metal" points="${pts(mirror(GUARD_R))}"/><path class="gem" d="M60 262 L69 276 L60 296 L51 276 Z"/><path class="facet" d="M60 264 L65 276 L60 278 L55 276 Z"/>`;
+const GRIP = '<rect class="wrap" x="54" y="304" width="12" height="54" rx="3"/>'
+  + Array.from({ length: 8 }, (_, i) => `<path class="wire" d="M54 ${310 + i * 6} L66 ${306 + i * 6}"/>`).join('')
+  + '<rect class="metal" x="51" y="302" width="18" height="5" rx="2"/><rect class="metal" x="51" y="355" width="18" height="5" rx="2"/>';
+const POMMEL = `<polygon class="metal" points="${pts(mirror([[60, 360], [68, 362], [76, 358], [72, 368], [66, 372], [62, 386], [60, 396]]))}"/><path class="gem" d="M60 366 L65 373 L60 382 L55 373 Z"/>`;
 function swordParts(N) {
-  const blades = n => Array.from({ length: n }, (_, i) => { const len = BASE - TIP, y1 = BASE - i * len / n - (i ? 2 : 0), y0 = BASE - (i + 1) * len / n + (i < n - 1 ? 2 : 0); return BLADE(Math.max(y0, TIP), y1); });
+  const blades = n => Array.from({ length: n }, (_, i) => { const len = BASE - TIP, y1 = BASE - i * len / n - (i ? 1.5 : 0), y0 = BASE - (i + 1) * len / n + (i < n - 1 ? 1.5 : 0); return bladePiece(Math.max(y0, TIP), y1); });
   if (N >= 4) return [POMMEL, GRIP, GUARD, ...blades(N - 3)];
   if (N === 3) return [POMMEL + GRIP, GUARD, blades(1)[0]];
   if (N === 2) return [POMMEL + GRIP + GUARD, blades(1)[0]];
   return [POMMEL + GRIP + GUARD + blades(1)[0]];
 }
-const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceShown().map(h => ({ h, on: !!h.done }))]; };
+const DEFS = '<defs>'
+  + '<linearGradient id="edgeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5A606A"/><stop offset=".35" stop-color="#F4F6F9"/><stop offset="1" stop-color="#B9BEC7"/></linearGradient>'
+  + '<linearGradient id="edgeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4F58"/><stop offset=".6" stop-color="#8E95A0"/><stop offset="1" stop-color="#2B2F36"/></linearGradient>'
+  + '<linearGradient id="blackSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F7"/><stop offset=".3" stop-color="#A3AAB5"/><stop offset=".55" stop-color="#2B2F36"/><stop offset=".8" stop-color="#6B717B"/><stop offset="1" stop-color="#D7DBE1"/></linearGradient>'
+  + '<radialGradient id="ruby" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FF7088"/><stop offset=".4" stop-color="#C0102C"/><stop offset="1" stop-color="#4A0310"/></radialGradient>'
+  + '<radialGradient id="mist" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B0142E" stop-opacity=".55"/><stop offset="1" stop-color="#B0142E" stop-opacity="0"/></radialGradient></defs>';
 function sword() {
   const all = todays(), N = all.length, n = all.filter(x => x.on).length;
-  const defs = '<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E95A0"/><stop offset=".3" stop-color="#F4F6F9"/><stop offset=".48" stop-color="#C3C8D0"/><stop offset=".52" stop-color="#6E7580"/><stop offset=".7" stop-color="#D9DDE3"/><stop offset="1" stop-color="#7E8590"/></linearGradient>'
-    + '<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6F9"/><stop offset=".5" stop-color="#9AA1AC"/><stop offset="1" stop-color="#DDE1E6"/></linearGradient>'
-    + '<radialGradient id="ruby" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FF6B80"/><stop offset=".45" stop-color="#C0102C"/><stop offset="1" stop-color="#5A0412"/></radialGradient></defs>';
-  const parts = swordParts(N).map((d, i) => `<g class="part${i < n ? ' on' : ''}">${d}</g>`).join('');   // forged in order, pommel first
-  const glint = '<g class="glint"><path d="M60 0 L62 8 L60 20 L58 8 Z M44 10 L56 8.5 L76 10 L56 11.5 Z" fill="#fff"/></g>';
-  $('sword').innerHTML = defs + parts + glint;
+  const parts = swordParts(N).map((d, i) => `<g class="part${i < n ? ' on' : ''}">${d}</g>`).join('');
+  const aura = `<ellipse class="aura" cx="60" cy="200" rx="60" ry="200" style="opacity:${N ? (n / N * 0.7).toFixed(2) : 0}"/>`;   // a blood mist that thickens as the sword is forged
+  const glint = '<g class="glint"><path d="M60 -6 L61.6 6 L60 20 L58.4 6 Z M46 8 L58 6.4 L74 8 L58 9.6 Z" fill="#fff"/></g>';
+  $('sword').innerHTML = DEFS + aura + parts + glint;
   $('sword').setAttribute('aria-label', n + ' of ' + N + ' sword pieces forged');
 }
 function hero() {
@@ -332,17 +387,17 @@ function hero() {
   $('n-once').textContent = once.length ? once.filter(h => h.done).length + '/' + once.length : '';
   const next = all.find(x => !x.on), run = streak();
   $('line').textContent = !N ? 'Add your first habit below' : next ? 'Next: ' + next.h.name : 'All done today';
-  $('streak').textContent = run > 0 ? plural(run, 'full day') + ' of daily habits in a row' : '';
+  $('streak').textContent = run > 0 ? plural(run, 'full day') + ' in a row' : '';
 }
 
 // Rows
 const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
 const num = i => `<span class="num">${i + 1}</span>`;
 const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
+const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${esc(h.name)}, ${on ? 'done' : 'not done'}">${num(i)}<span class="shot" aria-hidden="true"><span class="rim"></span><span class="groove"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span></button></li>`;
 const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
 const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
-const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${esc(h.name)}, ${on ? 'done' : 'not done'}">${num(i)}<span class="shot" aria-hidden="true"><span class="rim"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span></button></li>`;
 const empty = text => `<li class="empty">${text}</li>`;
 
 function habitRows(k) {
@@ -350,21 +405,6 @@ function habitRows(k) {
   if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
   if (editing[k]) return list.map((h, i) => editRow(k, h, i, list.length)).join('');
   return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done)).join('');
-}
-
-function calendar() {
-  const now = dateOf(today), first = new Date(now.getFullYear(), now.getMonth(), 1), d = new Date(first);
-  d.setDate(1 - first.getDay());
-  $('h-month').textContent = now.toLocaleDateString(undefined, { month: 'long' });
-  let html = Array.from({ length: 7 }, (_, i) => `<b>${esc(new Date(2023, 0, 1 + i).toLocaleDateString(undefined, { weekday: 'narrow' }))}</b>`).join(''), full = 0;
-  for (; d.getMonth() === now.getMonth() || d < first || d.getDay() !== 0; d.setDate(d.getDate() + 1)) {
-    if (d.getMonth() !== now.getMonth()) { html += '<span aria-hidden="true"></span>'; continue; }
-    const k = keyOf(d), f = k <= today && isFull(k), part = !f && (k === today ? doneIds() : S.log[k] || []).length > 0;
-    if (f) full++;
-    html += `<span class="${[f ? 'full' : part ? 'part' : '', k === today ? 'now' : '', k > today ? 'later' : ''].join(' ')}">${d.getDate()}</span>`;
-  }
-  $('cal').innerHTML = html;
-  $('full').textContent = full ? plural(full, 'full day') : '';
 }
 
 // Goals
@@ -377,11 +417,12 @@ function goalRows() {
   return L.map((g, i) => {
     const st = g.steps, d = st.filter(s => s.done).length, pct = g.done ? 100 : st.length ? Math.round(d / st.length * 100) : 0, open = opened.has(g.id);
     const meta = [st.length ? d + ' of ' + plural(st.length, 'step') : '', g.due ? 'By ' + fmtDate(g.due) : ''].filter(Boolean).join(' · ');
+    const steps = st.map(s => `<li class="row step"><button class="tick" data-act="tick" ${attrs('steps', s, g.id)} aria-pressed="${!!s.done}"><span class="ring">${CHECK}</span><span class="nm">${esc(s.name)}</span></button>${sq('del', 'steps', s, 'Remove step', false, g.id)}</li>`).join('');
     return `<li class="goal${g.done ? ' won' : ''}${open ? ' open' : ''}">
       <div class="ghead"><button class="tick gt" data-act="tick" ${attrs('goals', g)} aria-pressed="${!!g.done}" aria-label="Reached: ${esc(g.name)}"><span class="ring">${CHECK}</span></button>
       <button class="gopen" data-act="open" ${attrs('goals', g)} aria-expanded="${open}">${num(i)}<span class="nm">${esc(g.name)}</span><span class="pct">${pct}%</span>${icon('chev', 'chev')}</button></div>
       <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
-      ${open ? `<div class="gbody"><ol>${st.map(s => tickRow('steps', s, null, !!s.done, '', g.id).replace('</button></li>', '</button>' + sq('del', 'steps', s, 'Remove step', false, g.id) + '</li>').replace('class="row"', 'class="row step"')).join('')}</ol>
+      ${open ? `<div class="gbody"><ol>${steps}</ol>
         <form class="add" data-k="steps" data-g="${esc(g.id)}"><input class="field" id="add-step-${esc(g.id)}" maxlength="60" placeholder="Add a step" aria-label="New step for ${esc(g.name)}" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
         <label class="due">Target date <input type="date" class="duein" data-id="${esc(g.id)}" value="${esc(g.due || '')}"></label></div>` : ''}
     </li>`;
@@ -406,15 +447,15 @@ function render() {
   hero();
   $('list-daily').innerHTML = habitRows('daily');
   $('list-once').innerHTML = habitRows('once');
-  calendar();
   $('list-goals').innerHTML = goalRows();
   $('list-gifts').innerHTML = giftRows();
   document.querySelectorAll('[data-act=edit]').forEach(b => { b.textContent = editing[b.dataset.k] ? 'Done' : 'Edit'; b.setAttribute('aria-pressed', editing[b.dataset.k]); });
-  VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; document.querySelector(`.tabs [data-v=${v}]`).toggleAttribute('aria-current', v === view); if (v === view) document.querySelector(`.tabs [data-v=${v}]`).setAttribute('aria-current', 'page'); });
+  VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; const t = document.querySelector(`.tabs [data-v=${v}]`); v === view ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
   $('sound').checked = S.sound;
+  showSync();
 }
 
-// The satisfying part: a pop, a light sweep, sparks, a tap you can feel, and a short chime.
+// The satisfying part: the bullet snaps into place, sparks, a tap you can feel, and a low chime.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 function burst(x, y, n = 14, reach = 56) {
   if (still.matches) return;
@@ -455,9 +496,9 @@ function celebrate(k, g, id) {
     document.querySelectorAll('#sword .part')[todays().filter(x => x.on).length - 1]?.classList.add('flash');
     $('count').classList.add('bump');
   }
-  const ringDone = (k === 'daily' || k === 'once') && todays().every(x => x.on);
+  const forged = (k === 'daily' || k === 'once') && todays().every(x => x.on);
   const centre = node => { const r = node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  if (ringDone) { setTimeout(() => burst(...centre($('sword')), 40, 170), 150); chime([294, 440, 587, 880]); toast('The blade is forged. Every habit done today', false); }
+  if (forged) { setTimeout(() => burst(...centre($('sword')), 40, 170), 150); chime([294, 440, 587, 880]); toast('The blade is forged. Every habit done today', false); }
   else if (k === 'goals') { if (el) setTimeout(() => burst(...centre(el), 32, 140), 120); chime([392, 523, 659, 784, 1047]); toast('Goal reached', false); }
   else if (k === 'steps' && goalOf(g)?.steps.every(s => s.done)) { chime([523, 659, 784]); toast('Every step done. Tick the goal when it’s reached.', false); }
   else chime([587, 880]);
@@ -469,6 +510,84 @@ function toast(text, canUndo) {
   $('toast').classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').classList.remove('show'), canUndo ? 5000 : 2600);
+}
+
+// Automatic backup to a private GitHub repository. The token is kept only on this phone.
+let sync = (() => { try { return JSON.parse(localStorage.getItem(SYNC_KEY)) || {}; } catch (e) { return {}; } })(), syncTimer, syncing = false, pullArmed = false;
+const saveSync = () => { try { localStorage.setItem(SYNC_KEY, JSON.stringify(sync)); } catch (e) {} };
+const FILE = () => `https://api.github.com/repos/${sync.repo}/contents/habits-backup.json`;
+const hdr = () => ({ Authorization: 'Bearer ' + sync.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+const b64 = t => { let s = ''; new TextEncoder().encode(t).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+const unb64 = t => new TextDecoder().decode(Uint8Array.from(atob(t.replace(/\s/g, '')), c => c.charCodeAt(0)));
+const ago = t => { const m = Math.round((Date.now() - t) / 60000), f = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' }); return m < 60 ? f.format(-m, 'minute') : m < 1440 ? f.format(-Math.round(m / 60), 'hour') : f.format(-Math.round(m / 1440), 'day'); };
+const ready = () => !!(sync.repo && sync.token && sync.ok);
+function showSync(msg) {
+  const el = $('sync-status');
+  el.classList.toggle('bad', !msg && !!sync.err);
+  el.textContent = msg || (sync.err ? 'Not backed up: ' + sync.err : !ready() ? 'Off.' : sync.pending ? 'Changes waiting to back up.' : sync.at ? 'Backed up ' + ago(sync.at) + '.' : 'On. Nothing backed up yet.');
+  if (document.activeElement !== $('sync-repo')) $('sync-repo').value = sync.repo || '';
+  $('sync-token').placeholder = sync.token ? 'Saved on this phone' : 'github_pat_…';
+}
+function queueSync() {
+  if (!ready()) return;
+  sync.pending = true; saveSync();
+  clearTimeout(syncTimer); syncTimer = setTimeout(pushBackup, 6000);
+}
+async function gh(url, opts = {}) {
+  const r = await fetch(url, { cache: 'no-store', ...opts, headers: hdr() });
+  if (r.status === 401) throw new Error('GitHub refused the token. It may have expired.');
+  return r;
+}
+async function pushBackup(manual = false) {
+  if (!ready() || syncing) return;
+  if (!navigator.onLine) { showSync('Offline. It will back up when you’re online.'); return; }
+  syncing = true; showSync('Backing up…');
+  try {
+    const body = () => JSON.stringify({ message: 'Backup ' + new Date().toLocaleString(), content: b64(JSON.stringify(S, null, 1)), ...(sync.sha ? { sha: sync.sha } : {}) });
+    let r = await gh(FILE(), { method: 'PUT', body: body() });
+    if (r.status === 409 || r.status === 422) {   // our record of the file's version is stale: fetch it and try once more
+      const cur = await gh(FILE());
+      sync.sha = cur.ok ? (await cur.json()).sha : undefined;
+      r = await gh(FILE(), { method: 'PUT', body: body() });
+    }
+    if (r.status === 404 || r.status === 403) throw new Error('The token can’t write to that repository. Check its Contents permission.');
+    if (!r.ok) throw new Error('GitHub answered ' + r.status + '.');
+    sync.sha = (await r.json()).content.sha; sync.at = Date.now(); sync.pending = false; sync.err = '';
+    if (manual) toast('Backed up to GitHub', false);
+  } catch (e) { sync.err = e.message || 'Couldn’t reach GitHub.'; }
+  syncing = false; saveSync(); showSync();
+}
+async function connect() {
+  const repo = $('sync-repo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/$/, ''), token = $('sync-token').value.trim();
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) { showSync('Type the repository as owner/name, for example jcsbcs/habits-backup.'); return; }
+  if (token) sync.token = token;
+  if (!sync.token) { showSync('Paste an access token first.'); return; }
+  sync.repo = repo; sync.ok = false; sync.sha = undefined; sync.err = '';
+  showSync('Checking the repository…');
+  try {
+    const r = await gh(`https://api.github.com/repos/${repo}`);
+    if (!r.ok) throw new Error(r.status === 404 ? 'Repository not found, or the token can’t reach it.' : 'GitHub answered ' + r.status + '.');
+    if (!(await r.json()).private) throw new Error('That repository is public. Use a private one so your lists stay private.');
+    const cur = await gh(FILE());
+    if (cur.ok) sync.sha = (await cur.json()).sha;
+    sync.ok = true; $('sync-token').value = ''; saveSync();
+    await pushBackup(true);
+  } catch (e) { sync.err = e.message || 'Couldn’t reach GitHub.'; saveSync(); showSync(); }
+}
+async function pull() {
+  if (!ready()) { showSync('Set up the backup first.'); return; }
+  if (!pullArmed) { pullArmed = true; $('sync-pull').textContent = 'Tap again to replace this phone’s lists'; setTimeout(() => { pullArmed = false; $('sync-pull').textContent = 'Restore from GitHub'; }, 4000); return; }
+  pullArmed = false; $('sync-pull').textContent = 'Restore from GitHub';
+  showSync('Fetching the backup…');
+  try {
+    const r = await gh(FILE());
+    if (!r.ok) throw new Error(r.status === 404 ? 'No backup in that repository yet.' : 'GitHub answered ' + r.status + '.');
+    const j = await r.json(), x = JSON.parse(unb64(j.content));
+    if (!valid(x)) throw new Error('The file there isn’t a backup from this app.');
+    snap = JSON.stringify(S); S = fill(x); sync.sha = j.sha; sync.err = '';
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    saveSync(); render(); toast('Restored from GitHub', true);
+  } catch (e) { sync.err = e.message || 'Couldn’t reach GitHub.'; saveSync(); showSync(); }
 }
 
 function act(kind, k, g, id) {
@@ -507,6 +626,9 @@ document.addEventListener('click', e => {
   if (kind === 'tab') { view = v; history.replaceState(null, '', '#' + v); render(); scrollTo(0, 0); return; }
   if (kind === 'edit') { editing[k] = !editing[k]; render(); return; }
   if (kind === 'undo') { if (snap) { S = fill(JSON.parse(snap)); snap = null; save(); render(); } $('toast').classList.remove('show'); return; }
+  if (kind === 'sync-save') { connect(); return; }
+  if (kind === 'sync-pull') { pull(); return; }
+  if (kind === 'sync-forget') { clearTimeout(syncTimer); sync = {}; saveSync(); $('sync-repo').value = ''; $('sync-token').value = ''; showSync(); toast('Backup to GitHub is off, and the token is removed from this phone.', false); return; }
   if (kind === 'copy') {
     const text = JSON.stringify(S);
     (navigator.clipboard?.writeText(text) ?? Promise.reject()).then(() => toast('Backup copied. Paste it into Notes.', false), () => { $('restore').value = text; $('restore').select(); toast('Select the text below and copy it.', false); });
@@ -523,7 +645,8 @@ document.addEventListener('click', e => {
 
 document.addEventListener('change', e => {
   const t = e.target;
-  if (t.id === 'sound') { S.sound = t.checked; save(); if (S.sound) chime([660, 990]); return; }
+  if (t.id === 'sound') { S.sound = t.checked; save(); if (S.sound) chime([587, 880]); return; }
+  if (t.id === 'sync-repo' || t.id === 'sync-token') return;
   if (t.classList.contains('duein')) { const goal = goalOf(t.dataset.id); if (goal) { goal.due = t.value || null; save(); render(); } return; }
   const item = listOf(t.dataset.k, t.dataset.g).find(h => h.id === t.dataset.id);
   if (!item) return;
@@ -555,11 +678,16 @@ document.addEventListener('submit', e => {
 });
 
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== view) { view = v; render(); } });
+addEventListener('online', () => { if (sync.pending) pushBackup(); });
 const refresh = () => { const k = keyOf(new Date()); if (k !== today) { today = k; render(); } };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { if (sync.pending) { clearTimeout(syncTimer); pushBackup(); } }
+  else { refresh(); if (sync.pending) pushBackup(); }
+});
 setInterval(refresh, 60000);
 
 load(); render();
+if (sync.pending) pushBackup();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 </script>
