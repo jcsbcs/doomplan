@@ -38,14 +38,14 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
 <body>
 
 <style>
-.tabs{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 6px) calc(env(safe-area-inset-right) + 20px) 8px calc(env(safe-area-inset-left) + 20px);background:#0E0306E8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.tabs{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 3px) calc(env(safe-area-inset-right) + 20px) 5px calc(env(safe-area-inset-left) + 20px);background:#0E0306E8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .tabs>div{max-width:520px;margin:0 auto;display:flex;gap:8px;align-items:center}
-.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;gap:3px;background:var(--panel);border:1px solid var(--soft);border-radius:10px}
-.seg button{border:0;background:none;color:var(--mut);height:34px;border-radius:7px;font-size:14px;font-weight:600;letter-spacing:.04em}
+.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;gap:2px;background:var(--panel);border:1px solid var(--soft);border-radius:8px}
+.seg button{border:0;background:none;color:var(--mut);height:30px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:.04em}
 .seg [aria-current=page]{background:var(--redbtn);color:var(--ink);box-shadow:inset 0 0 0 1px #E6E8EC33}
-.gear{width:42px;height:42px;flex:none;border:1px solid var(--soft);border-radius:10px;background:var(--panel);color:var(--mut);display:grid;place-items:center}
+.gear{width:36px;height:36px;flex:none;border:1px solid var(--soft);border-radius:8px;background:var(--panel);color:var(--mut);display:grid;place-items:center}
 .gear[aria-current=page]{color:var(--ink);background:var(--redbtn)}
-.gear svg{width:20px;height:20px}
+.gear svg{width:18px;height:18px}
 </style>
 <nav class="tabs" aria-label="Sections"><div>
   <div class="seg">
@@ -58,14 +58,14 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
 
 <main>
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px 0 14px}
-.day{margin:0;color:var(--silver);font-weight:600;font-size:14px;letter-spacing:.1em}
-.date{margin:2px 0 0;font:38px/1.05 var(--black);text-shadow:0 2px 18px var(--glow)}
-.tally{display:flex;align-items:baseline;gap:10px;margin:14px 0 0}
-.count{font-size:24px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:2px 0 10px}
+.day{margin:0;color:var(--silver);font-weight:600;font-size:12px;letter-spacing:.12em}
+.date{margin:0;font:30px/1.05 var(--black);text-shadow:0 2px 18px var(--glow)}
+.tally{display:flex;align-items:baseline;gap:10px;margin:8px 0 0}
+.count{font-size:22px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
 .count small{font-size:16px;color:var(--mut)}
-.line{margin:8px 0 0;color:var(--mut);font-size:16px}
-.sword{display:block;height:300px;width:auto;overflow:visible}
+.line{margin:3px 0 0;color:var(--mut);font-size:15px}
+.sword{display:block;height:170px;width:auto;overflow:visible}
 .part *{fill:#E6E8EC0C;stroke:#E6E8EC40;stroke-width:.8;transition:fill .35s,stroke .35s}
 .part .ridge{fill:none;stroke:#E6E8EC26}
 .part.on .bl{fill:url(#edgeL);stroke:#F4F6F9}
@@ -104,16 +104,23 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
 </header>
 
 <style>
-section{padding:16px 0 6px;border-top:1px solid var(--soft)}
-section::before{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:-17px auto 16px}
+section{padding:12px 0 4px;border-top:1px solid var(--soft)}
+section::before{content:"";display:block;width:140px;height:1px;background:linear-gradient(90deg,transparent,var(--silver),transparent);margin:-13px auto 10px}
 .head{display:flex;align-items:center;gap:10px;min-height:44px}
 .hn{margin-left:8px;color:var(--mut);font-weight:600;font-variant-numeric:tabular-nums}
-.pill{border:1px solid var(--soft);background:transparent;color:var(--ink);border-radius:8px;min-height:40px;padding:0 14px;font-size:14px;font-weight:600}
-.pill[aria-pressed=true]{background:var(--redbtn);border-color:#E6E8EC33}
+.pill,.go{--hex:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);flex:none;border:0;padding:1px;height:36px;clip-path:var(--hex);background:linear-gradient(135deg,#F2F4F7,#6B717B 40%,#E6E8EC 65%,#8E95A0);font:600 12px var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.pill>span,.go>span{display:flex;align-items:center;justify-content:center;gap:6px;height:100%;padding:0 16px;clip-path:var(--hex);background:#14050A;transition:background .2s}
+.go>span,.pill[aria-pressed=true]>span{background:linear-gradient(180deg,#A3162B 0%,#7A0E1E 50%,#4A0610 100%)}
+.pill svg,.go svg{width:13px;height:13px;flex:none}
+.pill:active,.go:active{filter:brightness(1.3)}
 ol{list-style:none;margin:0;padding:0}
-.row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:50px;border-bottom:1px solid var(--line)}
-.tick{flex:1;display:flex;align-items:center;gap:12px;background:none;border:0;padding:6px 0;min-height:48px;text-align:start}
-.num{width:1.5em;flex:none;color:var(--mut);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.row{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line)}
+.tick{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 0;min-height:44px;text-align:start}
+.num{width:2.4em;flex:none;color:var(--mut);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;text-align:center}
+.num.royal{display:flex;flex-direction:column;align-items:center;font-size:14px;font-weight:700;letter-spacing:.04em;line-height:1;background:linear-gradient(180deg,#FFFFFF,#A3AAB5 55%,#E6E8EC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px #B0142EAA)}
+.num.royal::before{content:"";width:15px;height:8px;margin-bottom:3px;background:linear-gradient(#F2F4F7,#8E95A0);clip-path:polygon(0 100%,0 0,25% 55%,50% 0,75% 55%,100% 0,100% 100%)}
+.pop .num.royal{animation:crown .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes crown{0%{transform:scale(.4) translateY(6px);opacity:0}100%{transform:none;opacity:1}}
 .ring{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid #C3C8D099;display:grid;place-items:center;transition:background .2s,box-shadow .2s}
 .ring svg{width:14px;height:14px;opacity:0}
 .tick[aria-pressed=true] .ring{background:var(--blacksilver);border-color:#E6E8EC;box-shadow:0 0 10px #FFFFFF40}
@@ -121,18 +128,18 @@ ol{list-style:none;margin:0;padding:0}
 .nm{flex:1;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
 .tick[aria-pressed=true] .nm{color:var(--mut)}
 /* each habit is a cartridge: dark until done, then chrome with a gold tip */
-.shot{width:min(100%,300px);display:flex;align-items:stretch;height:34px}
-.shot .rim{width:5px;flex:none;margin:1px 0;background:#E6E8EC1F;border-radius:1px}
+.shot{width:min(100%,232px);display:flex;align-items:stretch;height:30px}
+.shot .rim{width:4px;flex:none;background:#E6E8EC1F}
 .shot .groove{width:3px;flex:none;margin:5px 0;background:#E6E8EC12}
-.shot .case{flex:1;display:flex;align-items:center;padding:0 10px;min-width:0;background:#E6E8EC10;box-shadow:inset 0 0 0 1px #E6E8EC33}
-.shot .neck{width:12px;flex:none;margin:3px 0;background:#E6E8EC14;clip-path:polygon(0 0,100% 12%,100% 88%,0 100%)}
-.shot .tip{width:30px;flex:none;margin:3px 0;background:#E6E8EC26;clip-path:polygon(0 0,28% 0,52% 8%,72% 20%,88% 34%,100% 50%,88% 66%,72% 80%,52% 92%,28% 100%,0 100%)}
-.shot .nm{font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot .case{flex:1;display:flex;align-items:center;padding:0 8px;min-width:0;margin:1px 0;background:#E6E8EC10;box-shadow:inset 0 0 0 1px #E6E8EC33}
+.shot .neck{width:10px;flex:none;margin:3px 0;background:#E6E8EC14;clip-path:polygon(0 0,100% 14%,100% 86%,0 100%)}
+.shot .tip{width:46px;flex:none;margin:4px 0;background:#E6E8EC26;clip-path:polygon(0 0,38% 10%,70% 30%,100% 50%,70% 70%,38% 90%,0 100%)}
+.shot .nm{font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tick[aria-pressed=true] .shot .rim{background:linear-gradient(#F4F6F9,#6B717B 55%,#C3C8D0)}
 .tick[aria-pressed=true] .shot .groove{background:#2B2F36}
 .tick[aria-pressed=true] .shot .case{background:linear-gradient(#FFFFFF 0%,#E4E7EC 16%,#A9AFB9 46%,#6E7580 58%,#C3C8D0 82%,#F4F6F9 100%);box-shadow:none}
 .tick[aria-pressed=true] .shot .neck{background:linear-gradient(#F4F6F9,#8E95A0 55%,#E4E7EC)}
-.tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#E2C474 22%,#B08A36 52%,#6E4F16 72%,#D8B862 100%)}
+.tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#F7E3A3 30%,#C9A24B 50%,#6E4F16 51%,#B08A36 80%,#D8B862 100%)}
 .tick[aria-pressed=true] .shot .nm{color:#15100F;font-weight:700}
 .tick[aria-pressed=true] .shot{filter:drop-shadow(0 2px 5px #000000A0)}
 .pop .shot{animation:chamber .45s cubic-bezier(.3,1.5,.5,1)}
@@ -150,20 +157,20 @@ ol{list-style:none;margin:0;padding:0}
 .sq svg{width:22px;height:22px}
 .sq:disabled{opacity:.3;cursor:default}
 .add{display:flex;gap:8px;padding:12px 0 8px}
-.field{flex:1;height:48px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
+.field{flex:1;height:46px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
 .field::placeholder{color:var(--mut)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
-.go{height:48px;border:0;border-radius:8px;background:var(--redbtn);color:var(--ink);box-shadow:inset 0 0 0 1px #E6E8EC33;padding:0 20px;font-weight:700;flex:none}
+.add .go,.giftform .go{height:46px}
 </style>
 <section aria-labelledby="h-daily">
-  <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false">Edit</button></div>
+  <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-daily"></ol>
-  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
 <section aria-labelledby="h-once">
-  <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false">Edit</button></div>
+  <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-once"></ol>
-  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
 </div>
 
@@ -192,12 +199,12 @@ ol{list-style:none;margin:0;padding:0}
 <div class="view" id="v-goals" hidden>
   <header class="top">
     <p class="label">Long-term</p>
-    <div class="head"><h1>Goals</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="goals" aria-pressed="false">Edit</button></div>
+    <div class="head"><h1>Goals</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="goals" aria-pressed="false"><span>Edit</span></button></div>
     <p class="sub" id="goal-sum"></p>
   </header>
   <section aria-label="Goals">
     <ol id="list-goals"></ol>
-    <form class="add" data-k="goals"><input class="field" id="add-goal" maxlength="60" placeholder="Add a goal" aria-label="New goal" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+    <form class="add" data-k="goals"><input class="field" id="add-goal" maxlength="60" placeholder="Add a goal" aria-label="New goal" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
     <p class="sub">Open a goal to break it into steps and set a target date.</p>
   </section>
 </div>
@@ -213,7 +220,7 @@ ol{list-style:none;margin:0;padding:0}
 <div class="view" id="v-gifts" hidden>
   <header class="top">
     <p class="label">Ideas</p>
-    <div class="head"><h1>Gifts</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="gifts" aria-pressed="false">Edit</button></div>
+    <div class="head"><h1>Gifts</h1><span style="flex:1"></span><button class="pill" data-act="edit" data-k="gifts" aria-pressed="false"><span>Edit</span></button></div>
     <p class="sub" id="gift-sum"></p>
   </header>
   <section aria-label="Gift ideas">
@@ -221,7 +228,7 @@ ol{list-style:none;margin:0;padding:0}
     <form class="giftform" data-k="gifts">
       <input class="field" id="gift-who" maxlength="30" placeholder="For whom" aria-label="For whom" list="people" autocomplete="off">
       <input class="field" id="gift-price" inputmode="decimal" placeholder="Price" aria-label="Price, optional" autocomplete="off">
-      <div class="wide"><input class="field" id="gift-name" maxlength="60" placeholder="Gift idea" aria-label="Gift idea" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></div>
+      <div class="wide"><input class="field" id="gift-name" maxlength="60" placeholder="Gift idea" aria-label="Gift idea" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></div>
     </form>
     <datalist id="people"></datalist>
     <p class="sub">Tick an idea once you've bought it.</p>
@@ -257,9 +264,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
     <label for="sync-token">Access token</label>
     <input class="field" id="sync-token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="btns">
-      <button class="go" data-act="sync-save">Save &amp; back up now</button>
-      <button class="pill" data-act="sync-pull" id="sync-pull">Restore from GitHub</button>
-      <button class="pill" data-act="sync-forget">Turn off</button>
+      <button class="go" data-act="sync-save"><span>Save &amp; back up now</span></button>
+      <button class="pill" data-act="sync-pull" id="sync-pull"><span>Restore from GitHub</span></button>
+      <button class="pill" data-act="sync-forget"><span>Turn off</span></button>
     </div>
     <details><summary class="sub">How to set this up</summary>
       <ol>
@@ -274,9 +281,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
   <div class="card">
     <h2>Manual backup</h2>
     <p>Copy everything as text, or paste a copy back to restore it.</p>
-    <div class="btns"><button class="pill" data-act="copy">Copy backup</button></div>
+    <div class="btns"><button class="pill" data-act="copy"><span>Copy backup</span></button></div>
     <textarea id="restore" aria-label="Paste a backup" placeholder="Paste a backup here"></textarea>
-    <div class="btns"><button class="pill" data-act="restore">Restore from pasted backup</button></div>
+    <div class="btns"><button class="pill" data-act="restore"><span>Restore from pasted backup</span></button></div>
   </div>
 </div>
 </main>
@@ -306,6 +313,10 @@ const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3
 const PATHS = { up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M6 9l6 6 6-6"/>' };
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
 const VIEWS = ['habits', 'goals', 'gifts', 'settings'];
+const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>';
+const QUILL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"><path d="M4 20l3-1L19 7l-2-2L5 17z M14 8l2 2"/></svg>';
+const DONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>';
+const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']].reduce((s, [v, l]) => { while (n >= v) { s += l; n -= v; } return s; }, '');
 
 const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up'].map((name, i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {}, goals: [], gifts: [], sound: true };
 let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
@@ -392,9 +403,9 @@ function hero() {
 
 // Rows
 const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
-const num = i => `<span class="num">${i + 1}</span>`;
+const num = (i, crowned) => crowned ? `<span class="num royal" aria-hidden="true">${roman(i + 1)}</span>` : `<span class="num">${i + 1}</span>`;
 const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
-const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${esc(h.name)}, ${on ? 'done' : 'not done'}">${num(i)}<span class="shot" aria-hidden="true"><span class="rim"></span><span class="groove"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span></button></li>`;
+const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"><span class="rim"></span><span class="groove"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span></button></li>`;
 const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
 const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
@@ -423,7 +434,7 @@ function goalRows() {
       <button class="gopen" data-act="open" ${attrs('goals', g)} aria-expanded="${open}">${num(i)}<span class="nm">${esc(g.name)}</span><span class="pct">${pct}%</span>${icon('chev', 'chev')}</button></div>
       <div class="bar" aria-hidden="true"><i style="width:${pct}%"></i></div>${meta ? `<p class="meta">${esc(meta)}</p>` : ''}
       ${open ? `<div class="gbody"><ol>${steps}</ol>
-        <form class="add" data-k="steps" data-g="${esc(g.id)}"><input class="field" id="add-step-${esc(g.id)}" maxlength="60" placeholder="Add a step" aria-label="New step for ${esc(g.name)}" enterkeyhint="done" autocomplete="off"><button class="go">Add</button></form>
+        <form class="add" data-k="steps" data-g="${esc(g.id)}"><input class="field" id="add-step-${esc(g.id)}" maxlength="60" placeholder="Add a step" aria-label="New step for ${esc(g.name)}" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
         <label class="due">Target date <input type="date" class="duein" data-id="${esc(g.id)}" value="${esc(g.due || '')}"></label></div>` : ''}
     </li>`;
   }).join('');
@@ -449,7 +460,7 @@ function render() {
   $('list-once').innerHTML = habitRows('once');
   $('list-goals').innerHTML = goalRows();
   $('list-gifts').innerHTML = giftRows();
-  document.querySelectorAll('[data-act=edit]').forEach(b => { b.textContent = editing[b.dataset.k] ? 'Done' : 'Edit'; b.setAttribute('aria-pressed', editing[b.dataset.k]); });
+  document.querySelectorAll('[data-act=edit]').forEach(b => { b.innerHTML = editing[b.dataset.k] ? `<span>${DONE}Done</span>` : `<span>${QUILL}Edit</span>`; b.setAttribute('aria-pressed', editing[b.dataset.k]); });
   VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; const t = document.querySelector(`.tabs [data-v=${v}]`); v === view ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
   $('sound').checked = S.sound;
   showSync();
@@ -576,8 +587,8 @@ async function connect() {
 }
 async function pull() {
   if (!ready()) { showSync('Set up the backup first.'); return; }
-  if (!pullArmed) { pullArmed = true; $('sync-pull').textContent = 'Tap again to replace this phone’s lists'; setTimeout(() => { pullArmed = false; $('sync-pull').textContent = 'Restore from GitHub'; }, 4000); return; }
-  pullArmed = false; $('sync-pull').textContent = 'Restore from GitHub';
+  if (!pullArmed) { pullArmed = true; $('sync-pull').firstChild.textContent = 'Tap again to replace this phone’s lists'; setTimeout(() => { pullArmed = false; $('sync-pull').firstChild.textContent = 'Restore from GitHub'; }, 4000); return; }
+  pullArmed = false; $('sync-pull').firstChild.textContent = 'Restore from GitHub';
   showSync('Fetching the backup…');
   try {
     const r = await gh(FILE());
