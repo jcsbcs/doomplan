@@ -1,5 +1,5 @@
 // Keeps the app working with no connection: the files are saved on the phone the first time it opens.
-const CACHE = 'habits-v5';
+const CACHE = 'habits-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
