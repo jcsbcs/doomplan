@@ -228,8 +228,8 @@ ol{list-style:none;margin:0;padding:0}
 .week .n.t{color:var(--ink)}
 .week .n.s{font-size:20px;color:#E6E8ECC0}
 .week .n.s small{font-size:14px;opacity:.7}
-.week .n.gold{color:transparent;background:linear-gradient(180deg,#F7E3A3 0%,#E2C474 35%,#B08A36 65%,#D8B862 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px #D4AF5F66)}
-.week .n.gold small{opacity:1}
+.week .n.gold{font-size:25px;color:transparent;background:linear-gradient(180deg,#FFF3C4 0%,#F5D77A 30%,#D9A93A 58%,#9C7420 78%,#F0CC6A 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 4px #F2C14E99) drop-shadow(0 0 12px #D4AF5F55)}
+.week .n.gold small{opacity:1;font-size:18px}
 .weekhead{display:grid;grid-template-columns:4.4em 1.8em repeat(3,minmax(0,1fr)) 24px;padding:14px 4px 4px 12px;color:var(--silver);text-align:center}
 .weekhead span{font:600 11px var(--hud);letter-spacing:.1em}
 .week .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
@@ -252,8 +252,10 @@ ol{list-style:none;margin:0;padding:0}
 .field::placeholder{color:var(--mut)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
 .add .go,.giftform .go{height:46px}
+.lists{display:flex;flex-direction:column}
+.once-first #sec-once{order:-1}
 /* side by side: daily on the left, one-time on the right; a list being edited takes the full width */
-.side .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.side .lists{display:grid;flex-direction:initial;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
 .side .lists>section.editing{grid-column:1/-1}
 .side .lists>section:not(.editing) h2{font-size:16px}
 .side .lists>section:not(.editing) .hn{margin-left:5px}
@@ -357,6 +359,10 @@ ol{list-style:none;margin:0;padding:0}
 .card label{display:block;font-size:15px;color:var(--mut);margin:10px 0 4px}
 .switch{display:flex!important;align-items:center;justify-content:space-between;min-height:48px;font-size:18px!important;color:var(--ink)!important;font-weight:600}
 .switch input{width:22px;height:22px;accent-color:var(--blood)}
+.setlabel{margin:12px 0 6px!important}
+.range{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;padding:2px;background:var(--panel);border:1px solid var(--soft);border-radius:8px}
+.range button{border:0;background:none;color:var(--mut);height:36px;border-radius:6px;font:600 13px var(--hud);letter-spacing:.04em}
+.range [aria-pressed=true]{background:var(--redbtn);color:var(--ink)}
 .status{font-size:16px;color:var(--ink)!important}
 .status.bad{color:#FF8A9A!important}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
@@ -379,6 +385,11 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
   <header class="top"><h1>Settings</h1></header>
   <div class="card">
     <label class="switch">Daily and one-time side by side <input type="checkbox" id="side"></label>
+    <p class="setlabel" id="order-label">Which list comes first (left, or on top)</p>
+    <div class="range" role="group" aria-labelledby="order-label">
+      <button data-act="listorder" data-o="daily" aria-pressed="true">Daily first</button>
+      <button data-act="listorder" data-o="once" aria-pressed="false">One-time first</button>
+    </div>
   </div>
   <div class="card">
     <h2>Tab order</h2>
@@ -624,6 +635,8 @@ function render() {
   renderTabs();
   document.body.classList.toggle('side', S.side !== false);
   $('side').checked = S.side !== false;
+  document.body.classList.toggle('once-first', S.first === 'once');
+  document.querySelectorAll('[data-act=listorder]').forEach(b => b.setAttribute('aria-pressed', (S.first === 'once') === (b.dataset.o === 'once')));
   $('sec-daily').classList.toggle('editing', editing.daily);
   $('sec-once').classList.toggle('editing', editing.once);
   VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; const t = document.querySelector(`.tabs [data-v=${v}]`); v === view ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
@@ -807,6 +820,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const { act: kind, k, g, id, v } = b.dataset;
+  if (kind === 'listorder') { S.first = b.dataset.o; save(); render(); return; }
   if (kind === 'tabmove') { const o = tabOrder(), i = o.indexOf(v), j = i + +b.dataset.dir; if (j >= 0 && j < o.length) { [o[i], o[j]] = [o[j], o[i]]; S.tabs = o; save(); render(); } return; }
   if (kind === 'tab') { if (swallowClick) return; const a = tabOrder().indexOf(view), z = tabOrder().indexOf(v); go(v, a < 0 || z < 0 ? 0 : z - a); return; }
   if (kind === 'alerts') { alertsOpen = !alertsOpen; hero(); return; }
