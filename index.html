@@ -165,6 +165,12 @@ ol{list-style:none;margin:0;padding:0}
 .urgent .shot{filter:drop-shadow(0 0 4px #B0142E);animation:urgent 1.8s ease-in-out infinite}
 .urgent .shot .case{box-shadow:inset 0 0 0 1px #FF2A48CC;background:#B0142E26}
 .urgent .shot .tip,.urgent .shot .neck{background:#B0142E80}
+/* due tomorrow: the same glow in a deeper, darker red */
+.urgent.tmrw .shot{filter:drop-shadow(0 0 3px #6E0A1C);animation-name:urgentDark}
+.urgent.tmrw .shot .case{box-shadow:inset 0 0 0 1px #9A1428CC;background:#6E0A1C2E}
+.urgent.tmrw .shot .tip,.urgent.tmrw .shot .neck{background:#6E0A1C99}
+@keyframes urgentDark{50%{filter:drop-shadow(0 0 8px #9A1428) drop-shadow(0 0 2px #9A1428)}}
+.duechip.tmrw{color:#C24257;text-shadow:0 0 6px #8E102266}
 @keyframes urgent{50%{filter:drop-shadow(0 0 10px #FF2A48) drop-shadow(0 0 3px #FF2A48)}}
 .alerts{margin:6px 0 4px;padding:0 12px;border:1px solid #B0142E;background:linear-gradient(90deg,#B0142E38,#B0142E0D);animation:alertglow 2.4s ease-in-out infinite}
 @keyframes alertglow{0%,100%{box-shadow:0 0 10px #B0142E40}50%{box-shadow:0 0 20px #FF2A4870}}
@@ -175,6 +181,7 @@ ol{list-style:none;margin:0;padding:0}
 .alertlist{border-top:1px solid #B0142E55;padding-bottom:4px;animation:fromRight .2s ease-out}
 .alertlist button+button{border-top:1px solid #B0142E33}
 .alerts .when{flex:none;width:7em;white-space:nowrap;font:700 11px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:#FF6F84}
+.alerts .when.tmrw{color:#C24257}
 .alerts .what{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hed{flex-direction:column;align-items:stretch;gap:4px;padding:8px 0}
 .hed .l1,.hed .l2{display:flex;align-items:center;gap:8px}
@@ -494,14 +501,14 @@ function hero() {
   $('alerts').querySelector('.alerthead').setAttribute('aria-expanded', alertsOpen);
   $('alertsum').textContent = groups.map(([when, hs]) => hs.length + ' ' + when.toLowerCase()).join(' · ');
   $('alertlist').hidden = !alertsOpen;
-  $('alertlist').innerHTML = groups.flatMap(([when, hs]) => hs.map(h => `<button data-act="jump" data-id="${esc(h.id)}"><span class="when">${when === 'Due today' ? 'Today' : when}</span><span class="what">${esc(h.name)}</span></button>`)).join('');
+  $('alertlist').innerHTML = groups.flatMap(([when, hs]) => hs.map(h => `<button data-act="jump" data-id="${esc(h.id)}"><span class="when${when === 'Tomorrow' ? ' tmrw' : ''}">${when === 'Due today' ? 'Today' : when}</span><span class="what">${esc(h.name)}</span></button>`)).join('');
 }
 
 // Rows
 const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
 const num = (i, crowned) => crowned ? `<span class="num royal" aria-hidden="true">${roman(i + 1)}</span>` : `<span class="num">${i + 1}</span>`;
 const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
-const bulletRow = (k, h, i, on) => `<li class="row${!on && h.due && h.due <= shift(today, 1) ? ' urgent' : ''}"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}${h.pri ? ', ' + PRIS.find(p => p[0] === h.pri)[1].toLowerCase() + ' priority' : ''}${h.due ? ', due ' + esc(shortDate(h.due)) : ''}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"${h.pri ? ` data-pri="${h.pri}"` : ''}><span class="rim"></span><span class="groove"></span><span class="band"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span>${dueChip(h, on)}</button></li>`;
+const bulletRow = (k, h, i, on) => `<li class="row${!on && h.due && h.due <= shift(today, 1) ? ' urgent' + (h.due === shift(today, 1) ? ' tmrw' : '') : ''}"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}${h.pri ? ', ' + PRIS.find(p => p[0] === h.pri)[1].toLowerCase() + ' priority' : ''}${h.due ? ', due ' + esc(shortDate(h.due)) : ''}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"${h.pri ? ` data-pri="${h.pri}"` : ''}><span class="rim"></span><span class="groove"></span><span class="band"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span>${dueChip(h, on)}</button></li>`;
 const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
 const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
@@ -513,7 +520,7 @@ const shortDate = k => dateOf(k).toLocaleDateString(undefined, { month: 'short',
 function dueChip(h, on) {
   if (!h.due) return '';
   if (on) return `<span class="duechip">${esc(shortDate(h.due))}</span>`;
-  const cls = h.due < today ? 'late' : h.due === today || h.due === shift(today, 1) ? 'soon' : '';
+  const cls = h.due < today ? 'late' : h.due === today ? 'soon' : h.due === shift(today, 1) ? 'soon tmrw' : '';
   const text = h.due < today ? 'Overdue' : h.due === today ? 'Due today' : h.due === shift(today, 1) ? 'Tomorrow' : shortDate(h.due);
   return `<span class="duechip ${cls}">${esc(text)}</span>`;
 }
