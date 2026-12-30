@@ -252,17 +252,41 @@ ol{list-style:none;margin:0;padding:0}
 .field::placeholder{color:var(--mut)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
 .add .go,.giftform .go{height:46px}
+/* side by side: daily on the left, one-time on the right; a list being edited takes the full width */
+.side .lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;align-items:start}
+.side .lists>section.editing{grid-column:1/-1}
+.side .lists>section:not(.editing) h2{font-size:16px}
+.side .lists>section:not(.editing) .hn{margin-left:5px}
+.side .lists>section:not(.editing) .head{gap:4px}
+.side .lists>section:not(.editing) .pill{height:32px}
+.side .lists>section:not(.editing) .pill>span{padding:0 10px;font-size:10px;letter-spacing:.08em}
+.side .lists>section:not(.editing) .pill svg{display:none}
+.side .lists>section:not(.editing) .tick{flex-wrap:wrap;gap:6px;row-gap:0}
+.side .lists>section:not(.editing) .num{width:1.4em;font-size:13px}
+.side .lists>section:not(.editing) .num.royal{font-size:11px}
+.side .lists>section:not(.editing) .num.royal::before{width:11px;height:6px;margin-bottom:2px}
+.side .lists>section:not(.editing) .shot{flex:1;width:auto;height:28px}
+.side .lists>section:not(.editing) .shot .tip{width:24px}
+.side .lists>section:not(.editing) .shot .neck{width:7px}
+.side .lists>section:not(.editing) .shot .nm{font-size:14px}
+.side .lists>section:not(.editing) .duechip,.side .lists>section:not(.editing) .skipchip{flex-basis:100%;margin:0 0 2px calc(1.4em + 6px);font-size:10px}
+.side .lists>section:not(.editing) .add{flex-direction:column;gap:6px}
+.side .lists>section:not(.editing) .field{height:40px;font-size:16px;padding:0 10px}
+.side .lists>section:not(.editing) .add .go{height:38px}
+.side .lists>section:not(.editing) .empty{font-size:15px}
 </style>
-<section aria-labelledby="h-daily">
+<div class="lists" id="lists">
+<section aria-labelledby="h-daily" id="sec-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-daily"></ol>
   <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
-<section aria-labelledby="h-once">
+<section aria-labelledby="h-once" id="sec-once">
   <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-once"></ol>
   <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
+</div>
 </div>
 
 <style>
@@ -353,6 +377,9 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 
 <div class="view" id="v-settings" hidden>
   <header class="top"><h1>Settings</h1></header>
+  <div class="card">
+    <label class="switch">Daily and one-time side by side <input type="checkbox" id="side"></label>
+  </div>
   <div class="card">
     <h2>Tab order</h2>
     <p>Press and hold a tab at the top and slide it, or use the arrows here.</p>
@@ -595,6 +622,10 @@ function render() {
   $('list-gifts').innerHTML = giftRows();
   document.querySelectorAll('[data-act=edit]').forEach(b => { b.innerHTML = editing[b.dataset.k] ? `<span>${DONE}Done</span>` : `<span>${QUILL}Edit</span>`; b.setAttribute('aria-pressed', editing[b.dataset.k]); });
   renderTabs();
+  document.body.classList.toggle('side', S.side !== false);
+  $('side').checked = S.side !== false;
+  $('sec-daily').classList.toggle('editing', editing.daily);
+  $('sec-once').classList.toggle('editing', editing.once);
   VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; const t = document.querySelector(`.tabs [data-v=${v}]`); v === view ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
   showSync();
   if (view === 'stats') stats();
@@ -803,6 +834,7 @@ document.addEventListener('click', e => {
 
 document.addEventListener('change', e => {
   const t = e.target;
+  if (t.id === 'side') { S.side = t.checked; save(); render(); return; }
   if (t.id === 'sync-repo' || t.id === 'sync-token') return;
   if (t.classList.contains('duehab')) { const h = listOf(t.dataset.k, t.dataset.g).find(x => x.id === t.dataset.id); if (h) { h.due = t.value || null; save(); hero(); } return; }
   if (t.classList.contains('duein')) { const goal = goalOf(t.dataset.id); if (goal) { goal.due = t.value || null; save(); render(); } return; }
