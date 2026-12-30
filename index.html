@@ -194,6 +194,9 @@ ol{list-style:none;margin:0;padding:0}
 .week .n{font:700 24px var(--hud);text-align:center}
 .week .n.t{color:var(--ink)}
 .week .n.s{font-size:20px;color:#E6E8ECC0}
+.week .n.s small{font-size:14px;opacity:.7}
+.week .n.gold{color:transparent;background:linear-gradient(180deg,#F7E3A3 0%,#E2C474 35%,#B08A36 65%,#D8B862 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 6px #D4AF5F66)}
+.week .n.gold small{opacity:1}
 .weekhead{display:grid;grid-template-columns:4.4em 1.8em repeat(3,minmax(0,1fr)) 24px;padding:14px 4px 4px 12px;color:var(--silver);text-align:center}
 .weekhead span{font:600 11px var(--hud);letter-spacing:.1em}
 .week .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
@@ -390,17 +393,17 @@ let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes
 const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
-const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.goals ??= []; x.gifts ??= []; x.goals.forEach(g => g.steps ??= []); return x; };
+const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.onceNeed ??= {}; x.goals ??= []; x.gifts ??= []; x.goals.forEach(g => g.steps ??= []); return x; };
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
   S = fill(valid(S) ? S : structuredClone(SEED));
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
+function save() { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown().length; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
 
 // Habits
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
-const stamp = () => { S.need[today] = S.daily.length; };
+const stamp = () => { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown().length; };
 function isFull(k) {
   if (k === today) return S.daily.length > 0 && doneIds().length >= S.daily.length;
   const need = S.need[k];
@@ -800,9 +803,11 @@ function stats() {
     const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).length, can = !later && once.length > 0;
     const list = open && can ? `<div class="daylist" id="day-${k}"><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol></div>` : '';
     const n = (v, cls, word) => `<span class="n ${cls}" aria-label="${later ? 'no' : v} ${word}">${later ? '–' : v}</span>`;
+    const frac = (v, of, word) => { if (later) return n(0, 's', word); if (!(of > 0)) return n(v, 's', word); const full = v >= of; return `<span class="n s${full ? ' gold' : ''}" aria-label="${v} of ${of} ${word}${full ? ', all done' : ''}">${v}<small>/${of}</small></span>`; };
+    const dNeed = k === today ? S.daily.length : S.need[k], oNeed = k === today ? onceShown().length : S.onceNeed[k];
     return `<li class="${k === today ? 'now' : later ? 'later' : ''}${open && can ? ' open' : ''}"><button class="dayrow" data-act="day" data-d="${k}" aria-expanded="${open && can}" ${can ? `aria-controls="day-${k}"` : 'disabled'}>`
       + `<span class="d">${esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span class="w" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: 'long' }))}">${esc(d.toLocaleDateString(undefined, { weekday: 'narrow' }))}</span>`
-      + n(daily + once.length, 't', 'in total') + n(daily, 's', 'daily') + n(once.length, 's', 'one-time')
+      + n(daily + once.length, 't', 'in total') + frac(daily, dNeed, 'daily') + frac(once.length, oNeed, 'one-time')
       + `${can ? icon('chev', 'chev') : '<span></span>'}</button>${list}</li>`;
   }).join('');
 }
@@ -868,7 +873,7 @@ $('seg').addEventListener('pointerup', drop);
 $('seg').addEventListener('pointercancel', drop);
 $('seg').addEventListener('contextmenu', e => e.preventDefault());
 
-load(); render();
+load(); if (S.need[today] !== S.daily.length || S.onceNeed[today] !== onceShown().length) save(); render();
 if (sync.pending) pushBackup();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
