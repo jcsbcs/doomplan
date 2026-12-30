@@ -242,6 +242,17 @@ ol{list-style:none;margin:0;padding:0}
 .daylist{padding:4px 0 14px 12px;animation:fromRight .25s ease-out}
 .daylist h3{font:600 12px var(--hud);letter-spacing:.12em;color:var(--silver);margin:10px 0 4px}
 .daylist ol{list-style:none;margin:0;padding:0}
+.weeknav{display:flex;align-items:center;gap:2px;margin:10px 0 0}
+.weeknav .lbl{font:600 14px var(--hud);letter-spacing:.04em;min-width:8.5em;text-align:center}
+.weeknav .sq svg{width:20px;height:20px}
+#fixhint{margin:8px 0 0}
+.daylist li:has(.fix)::before{display:none}
+.fix{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0;border:0;background:none;text-align:start;font-weight:600}
+.fix .mini{flex:none;width:34px;height:11px;background:#E6E8EC1F;box-shadow:inset 0 0 0 1px #E6E8EC55;clip-path:polygon(0 0,72% 0,100% 50%,72% 100%,0 100%)}
+.fix.st-done .mini{background:linear-gradient(90deg,#C3C8D0 0%,#F4F6F9 55%,#C3C8D0 70%,#D8B862 71%,#B08A36 100%);box-shadow:none}
+.fix.st-skip .mini{width:24px;background:linear-gradient(#3A3D44,#060607 55%,#24262B);box-shadow:inset -3px 0 0 #000;clip-path:none}
+.fix.st-none span:last-child{color:var(--mut)}
+.fix.st-skip span:last-child{color:#8A8E96}
 .daylist li{display:flex;align-items:center;gap:10px;min-height:36px;font-weight:600}
 .daylist li::before{content:"";flex:none;width:30px;height:9px;background:linear-gradient(90deg,#C3C8D0 0%,#F4F6F9 55%,#C3C8D0 70%,#D8B862 71%,#B08A36 100%);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
 .daylist .none{color:var(--mut);font-weight:400}
@@ -387,6 +398,14 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 <div class="view" id="v-stats" hidden>
   <header class="top total"><p class="label">Total tasks completed</p><b id="s-total">0</b></header>
+  <div class="weeknav">
+    <button class="sq prev" data-act="week" data-dir="-1" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="lbl" id="weeklabel">This week</span>
+    <button class="sq next" id="week-next" data-act="week" data-dir="1" aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>
+    <span style="flex:1"></span>
+    <button class="pill" data-act="edit" data-k="stats" aria-pressed="false"><span>Edit</span></button>
+  </div>
+  <p class="sub" id="fixhint" hidden>Tap a day, then tap a task to fix it. Daily tasks go not done, done, won’t do.</p>
   <div class="weekhead" aria-hidden="true"><span></span><span></span><span>Total</span><span>Daily</span><span>One-time</span><span></span></div>
   <ol class="week" id="week" aria-label="This week"></ol>
 </div>
@@ -473,7 +492,7 @@ const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up']
 let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
 let alertsOpen = false;
 const newPri = { daily: 'silver', once: 'silver' };
-const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
+const editing = { daily: false, once: false, goals: false, gifts: false, stats: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
 const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.skip ??= {}; x.onceNeed ??= {}; x.goals ??= []; x.gifts ??= []; x.goals.forEach(g => g.steps ??= []); return x; };
@@ -832,6 +851,9 @@ document.addEventListener('click', e => {
   if (!b) return;
   const { act: kind, k, g, id, v } = b.dataset;
   if (kind === 'newpri') { newPri[k] = b.dataset.p; b.closest('.add').querySelectorAll('[data-act=newpri]').forEach(x => x.setAttribute('aria-pressed', x === b)); b.closest('.add').querySelector('.field').focus(); return; }
+  if (kind === 'week') { weekOffset = Math.min(0, weekOffset + +b.dataset.dir); openDays.clear(); stats(); return; }
+  if (kind === 'pastd') { fixDaily(b.dataset.d, id); return; }
+  if (kind === 'pasto') { fixOnce(b.dataset.d, id); return; }
   if (kind === 'listorder') { S.first = b.dataset.o; save(); render(); return; }
   if (kind === 'tabmove') { const o = tabOrder(), i = o.indexOf(v), j = i + +b.dataset.dir; if (j >= 0 && j < o.length) { [o[i], o[j]] = [o[j], o[i]]; S.tabs = o; save(); render(); } return; }
   if (kind === 'tab') { if (swallowClick) return; const a = tabOrder().indexOf(view), z = tabOrder().indexOf(v); go(v, a < 0 || z < 0 ? 0 : z - a); return; }
@@ -915,14 +937,26 @@ function completions() {
   return by;
 }
 const openDays = new Set();
+let weekOffset = 0;
 function stats() {
-  const by = completions();
+  const by = completions(), fixing = editing.stats;
   $('s-total').textContent = Object.values(by).reduce((a, b) => a + b, 0).toLocaleString();
-  const monday = shift(today, -((dateOf(today).getDay() + 6) % 7));   // this week, Monday to Sunday
-    $('week').innerHTML = Array.from({ length: 7 }, (_, i) => {
+  const monday = shift(today, -((dateOf(today).getDay() + 6) % 7) + 7 * weekOffset);   // Monday to Sunday
+  $('weeklabel').textContent = weekOffset === 0 ? 'This week' : weekOffset === -1 ? 'Last week' : `${dateOf(monday).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} – ${dateOf(shift(monday, 6)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+  $('week-next').disabled = weekOffset >= 0;
+  $('fixhint').hidden = !fixing;
+  $('week').innerHTML = Array.from({ length: 7 }, (_, i) => {
     const k = shift(monday, i), d = dateOf(k), later = k > today, open = openDays.has(k);
-    const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).length, can = !later && once.length > 0;
-    const list = open && can ? `<div class="daylist" id="day-${k}"><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol></div>` : '';
+    const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).length, can = !later && (fixing || once.length > 0);
+    let list = '';
+    if (open && can && fixing) {   // edit mode: fix what was done on this day
+      const ds = S.log[k] || [], sk = S.skip[k] || [], others = S.once.filter(h => !h.done);
+      const row = (act, h, st) => `<li><button class="fix st-${st}" data-act="${act}" data-d="${k}" data-id="${esc(h.id)}" aria-label="${esc(h.name)}, ${st === 'done' ? 'done' : st === 'skip' ? 'won’t do' : 'not done'}. Tap to change"><span class="mini" aria-hidden="true"></span><span>${esc(h.name)}</span></button></li>`;
+      list = `<div class="daylist" id="day-${k}">`
+        + (S.daily.length ? `<h3>Daily</h3><ol>${S.daily.map(h => row('pastd', h, ds.includes(h.id) ? 'done' : sk.includes(h.id) ? 'skip' : 'none')).join('')}</ol>` : '')
+        + (once.length || others.length ? `<h3>One-time</h3><ol>${[...once.map(h => row('pasto', h, 'done')), ...others.map(h => row('pasto', h, 'none'))].join('')}</ol>` : '')
+        + '</div>';
+    } else if (open && can) list = `<div class="daylist" id="day-${k}"><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol></div>`;
     const n = (v, cls, word) => `<span class="n ${cls}" aria-label="${later ? 'no' : v} ${word}">${later ? '–' : v}</span>`;
     const frac = (v, of, word) => { if (later) return n(0, 's', word); if (!(of > 0)) return n(v, 's', word); const full = v >= of; return `<span class="n s${full ? ' gold' : ''}" aria-label="${v} of ${of} ${word}${full ? ', all done' : ''}">${v}<small>/${of}</small></span>`; };
     const dNeed = k === today ? dailyNeed() : S.need[k], oNeed = k === today ? onceShown().length : S.onceNeed[k];
@@ -931,6 +965,23 @@ function stats() {
       + n(daily + once.length, 't', 'in total') + frac(daily, dNeed, 'daily') + frac(once.length, oNeed, 'one-time')
       + `${can ? icon('chev', 'chev') : '<span></span>'}</button>${list}</li>`;
   }).join('');
+}
+// Fixing a past day: daily tasks cycle not done -> done -> won't do; one-time tasks toggle done on that day
+function fixDaily(d, id) {
+  const ds = S.log[d] || [], sk = S.skip[d] || [], wasDone = ds.includes(id), wasSkip = sk.includes(id);
+  S.log[d] = !wasDone && !wasSkip ? [...ds, id] : ds.filter(x => x !== id);
+  S.skip[d] = wasDone ? [...sk, id] : sk.filter(x => x !== id);
+  if (!S.log[d].length) delete S.log[d];
+  if (!S.skip[d].length) delete S.skip[d];
+  if (d !== today) S.need[d] = S.daily.length - (S.skip[d] || []).filter(x => S.daily.some(h => h.id === x)).length;
+  save(); render();
+}
+function fixOnce(d, id) {
+  const h = S.once.find(x => x.id === id);
+  if (!h) return;
+  h.done = h.done === d ? null : d;
+  if (d !== today) S.onceNeed[d] = Math.max(S.onceNeed[d] || 0, S.once.filter(x => x.done === d).length);
+  save(); render();
 }
 
 // Swipe left or right anywhere on the page to move between tabs
