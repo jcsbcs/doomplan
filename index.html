@@ -187,13 +187,24 @@ ol{list-style:none;margin:0;padding:0}
 .total{padding:6px 0 18px;border-bottom:1px solid var(--soft)}
 .total b{display:block;font:700 64px/1 var(--hud);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFFFFF,#A3AAB5 60%,#E6E8EC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #B0142E88)}
 .week{list-style:none;margin:8px 0 0;padding:0}
-.week li{display:grid;grid-template-columns:5.2em 2.2em 1fr;align-items:center;min-height:52px;padding-left:12px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.week>li{border-bottom:1px solid var(--line)}
+.dayrow{width:100%;display:grid;grid-template-columns:5.2em 2.2em 1fr 24px;align-items:center;min-height:52px;padding:0 4px 0 12px;border:0;background:none;text-align:start;font-variant-numeric:tabular-nums}
+.dayrow:disabled{cursor:default}
 .week .d{font:600 14px var(--hud);color:var(--mut);letter-spacing:.04em}
 .week .w{font:700 24px var(--hud);text-align:center}
 .week .n{font:700 24px var(--hud);padding-left:14px}
-.week .now{background:linear-gradient(90deg,#B0142E33,transparent 80%);box-shadow:inset 3px 0 0 var(--blood)}
+.week .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
+.week .open .chev{transform:rotate(180deg)}
+.week .now .dayrow{background:linear-gradient(90deg,#B0142E33,transparent 80%);box-shadow:inset 3px 0 0 var(--blood)}
 .week .now .d{color:var(--ink)}
 .week .later{opacity:.4}
+.daylist{padding:4px 0 14px 12px;animation:fromRight .25s ease-out}
+.daylist h3{font:600 12px var(--hud);letter-spacing:.12em;color:var(--silver);margin:10px 0 4px}
+.daylist ol{list-style:none;margin:0;padding:0}
+.daylist li{display:flex;align-items:center;gap:10px;min-height:36px;font-weight:600}
+.daylist li::before{content:"";flex:none;width:30px;height:9px;background:linear-gradient(90deg,#C3C8D0 0%,#F4F6F9 55%,#C3C8D0 70%,#D8B862 71%,#B08A36 100%);clip-path:polygon(0 0,70% 0,100% 50%,70% 100%,0 100%)}
+.daylist .none{color:var(--mut);font-weight:400}
+.daylist .none::before{display:none}
 </style>
 <section aria-labelledby="h-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
@@ -361,7 +372,7 @@ let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes
 const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
-const fill = x => { x.once ??= []; x.log ??= {}; x.need ??= {}; x.goals ??= []; x.gifts ??= []; x.sound ??= true; x.goals.forEach(g => g.steps ??= []); return x; };
+const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.goals ??= []; x.gifts ??= []; x.sound ??= true; x.goals.forEach(g => g.steps ??= []); return x; };
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
   S = fill(valid(S) ? S : structuredClone(SEED));
@@ -674,6 +685,7 @@ function act(kind, k, g, id) {
     [arr[a], arr[b]] = [arr[b], arr[a]];
   }
   if (kind === 'del' && item) {
+    if (k === 'daily') S.gone[item.id] = item.name;
     snap = JSON.stringify(S);
     arr.splice(arr.indexOf(item), 1);
     if (k === 'daily') { S.log[today] = doneIds(); stamp(); }
@@ -689,6 +701,7 @@ document.addEventListener('click', e => {
   if (!b) return;
   const { act: kind, k, g, id, v } = b.dataset;
   if (kind === 'tab') { const a = SWIPE.indexOf(view), z = SWIPE.indexOf(v); go(v, a < 0 || z < 0 ? 0 : z - a); return; }
+  if (kind === 'day') { const d = b.dataset.d; openDays.has(d) ? openDays.delete(d) : openDays.add(d); stats(); return; }
   if (kind === 'pri') { const h = listOf(k, g).find(x => x.id === id); if (h) { h.pri = h.pri === b.dataset.p ? undefined : b.dataset.p; save(); render(); } return; }
   if (kind === 'edit') { editing[k] = !editing[k]; render(); return; }
   if (kind === 'undo') { if (snap) { S = fill(JSON.parse(snap)); snap = null; save(); render(); } $('toast').classList.remove('show'); return; }
@@ -760,13 +773,22 @@ function completions() {
   for (const h of S.once) if (h.done) by[h.done] = (by[h.done] || 0) + 1;
   return by;
 }
+const openDays = new Set();
 function stats() {
   const by = completions();
   $('s-total').textContent = Object.values(by).reduce((a, b) => a + b, 0).toLocaleString();
   const monday = shift(today, -((dateOf(today).getDay() + 6) % 7));   // this week, Monday to Sunday
+  const names = id => S.daily.find(h => h.id === id)?.name ?? S.gone[id] ?? 'A removed habit';
   $('week').innerHTML = Array.from({ length: 7 }, (_, i) => {
-    const k = shift(monday, i), d = dateOf(k), later = k > today;
-    return `<li class="${k === today ? 'now' : later ? 'later' : ''}"><span class="d">${esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span class="w" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: 'long' }))}">${esc(d.toLocaleDateString(undefined, { weekday: 'narrow' }))}</span><span class="n">${later ? '–' : by[k] || 0}</span></li>`;
+    const k = shift(monday, i), d = dateOf(k), later = k > today, open = openDays.has(k);
+    const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).map(names);
+    const list = open ? `<div class="daylist" id="day-${k}">`
+      + (once.length ? `<h3>One-time</h3><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol>` : '')
+      + (daily.length ? `<h3>Daily</h3><ol>${daily.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '')
+      + (once.length || daily.length ? '' : '<ol><li class="none">Nothing completed this day.</li></ol>') + '</div>' : '';
+    return `<li class="${k === today ? 'now' : later ? 'later' : ''}${open ? ' open' : ''}"><button class="dayrow" data-act="day" data-d="${k}" aria-expanded="${open}" aria-controls="day-${k}" ${later ? 'disabled' : ''}>`
+      + `<span class="d">${esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span class="w" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: 'long' }))}">${esc(d.toLocaleDateString(undefined, { weekday: 'narrow' }))}</span>`
+      + `<span class="n">${later ? '–' : by[k] || 0}</span>${later ? '' : icon('chev', 'chev')}</button>${list}</li>`;
   }).join('');
 }
 
