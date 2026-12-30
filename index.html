@@ -40,7 +40,7 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
 <style>
 .tabs{position:sticky;top:0;z-index:40;padding:calc(env(safe-area-inset-top) + 3px) calc(env(safe-area-inset-right) + 20px) 5px calc(env(safe-area-inset-left) + 20px);background:#0E0306E8;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .tabs>div{max-width:520px;margin:0 auto;display:flex;gap:8px;align-items:center}
-.seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;gap:2px;background:var(--panel);border:1px solid var(--soft);border-radius:8px}
+.seg{flex:1;display:grid;grid-template-columns:repeat(4,1fr);padding:2px;gap:2px;background:var(--panel);border:1px solid var(--soft);border-radius:8px}
 .seg button{border:0;background:none;color:var(--mut);height:30px;border-radius:6px;font-size:13px;font-weight:600;letter-spacing:.04em}
 .seg [aria-current=page]{background:var(--redbtn);color:var(--ink);box-shadow:inset 0 0 0 1px #E6E8EC33}
 .gear{width:36px;height:36px;flex:none;border:1px solid var(--soft);border-radius:8px;background:var(--panel);color:var(--mut);display:grid;place-items:center}
@@ -52,6 +52,7 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
     <button data-act="tab" data-v="habits">Habits</button>
     <button data-act="tab" data-v="goals">Goals</button>
     <button data-act="tab" data-v="gifts">Gifts</button>
+    <button data-act="tab" data-v="progress">Progress</button>
   </div>
   <button class="gear" data-act="tab" data-v="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
 </div></nav>
@@ -153,6 +154,51 @@ ol{list-style:none;margin:0;padding:0}
 .empty{color:var(--mut);padding:14px 0;border-bottom:1px solid var(--line)}
 .ed input{flex:1;height:44px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 12px;font-size:17px}
 .ed .reprice{flex:0 0 5.5em}
+/* priority band on the casing, and an optional due date beside the bullet */
+.shot .band{width:6px;flex:none;margin:1px 0;display:none}
+.shot[data-pri] .band{display:block}
+.shot[data-pri=red] .band{background:linear-gradient(#E0304A,#8E1022)}
+.shot[data-pri=black] .band{background:#050203;box-shadow:inset 0 0 0 1px #C3C8D0AA}
+.shot[data-pri=silver] .band{background:linear-gradient(#FFFFFF,#8E95A0 55%,#E6E8EC)}
+.duechip{flex:none;margin-left:auto;font:600 12px var(--hud);letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+.duechip.soon{color:var(--ink)}
+.duechip.late{color:#FF6F84}
+.hed{flex-direction:column;align-items:stretch;gap:4px;padding:8px 0}
+.hed .l1,.hed .l2{display:flex;align-items:center;gap:8px}
+.hed .l2{gap:0}
+.hed .l2 .sq{width:40px}
+.hed .l2 .duehab{flex:1;min-width:0;margin-left:6px}
+.gems{display:flex;align-items:center;gap:2px}
+.gembtn{width:36px;height:40px;border:0;background:none;display:grid;place-items:center;padding:0}
+.gembtn i{width:15px;height:15px;transform:rotate(45deg);transition:transform .15s,box-shadow .15s}
+.gembtn[data-p=red] i{background:linear-gradient(135deg,#FF7088,#B0142E 50%,#4A0310)}
+.gembtn[data-p=black] i{background:linear-gradient(135deg,#3A3E45,#050203 60%);box-shadow:0 0 0 1px #C3C8D0AA}
+.gembtn[data-p=silver] i{background:linear-gradient(135deg,#FFFFFF,#8E95A0 55%,#E6E8EC)}
+.gembtn[aria-pressed=true] i{transform:rotate(45deg) scale(1.25);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.gembtn[aria-pressed=false] i{opacity:.45}
+.duehab{height:40px;border:0;border-radius:6px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);color:var(--ink);padding:0 8px;font-size:16px}
+.duelabel{font-size:14px;color:var(--mut)}
+/* swiping between tabs */
+.view.from-right{animation:fromRight .28s cubic-bezier(.2,.8,.3,1)}
+.view.from-left{animation:fromLeft .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes fromRight{from{transform:translateX(40px);opacity:0}}
+@keyframes fromLeft{from{transform:translateX(-40px);opacity:0}}
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-top:1px solid var(--soft);border-bottom:1px solid var(--soft)}
+.stat{background:var(--bg);padding:14px 4px 14px 0}
+.stat b{display:block;font:700 34px/1 var(--hud);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:6px;font-size:15px;color:var(--mut)}
+.stat.big{grid-column:1/-1}
+.stat.big b{font-size:52px;background:linear-gradient(180deg,#FFFFFF,#A3AAB5 60%,#E6E8EC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px #B0142E88)}
+.range{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;padding:2px;margin:16px 0 8px;background:var(--panel);border:1px solid var(--soft);border-radius:8px}
+.range button{border:0;background:none;color:var(--mut);height:32px;border-radius:6px;font:600 13px var(--hud);letter-spacing:.04em}
+.range [aria-pressed=true]{background:var(--redbtn);color:var(--ink)}
+.chart{display:block;width:100%;height:200px;overflow:visible}
+.chart text{font:600 11px var(--hud);fill:#E6E8EC99}
+.chart .now{fill:var(--ink);font-size:13px}
+.bars{display:block;width:100%;height:70px;margin-top:4px}
+.bars text{font:600 11px var(--hud);fill:#E6E8EC99}
+
 .sq{width:44px;height:44px;flex:none;border:0;background:none;color:var(--ink);display:grid;place-items:center}
 .sq svg{width:22px;height:22px}
 .sq:disabled{opacity:.3;cursor:default}
@@ -250,6 +296,26 @@ textarea{width:100%;min-height:80px;border:0;border-radius:8px;background:var(--
 .card li{margin:4px 0}
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
+<div class="view" id="v-progress" hidden>
+  <header class="top"><p class="label">Overall</p><h1>Progress</h1></header>
+  <div class="stats">
+    <div class="stat big"><b id="p-total">0</b><span>Habits completed in all</span></div>
+    <div class="stat"><b id="p-habits">0</b><span id="p-habits-sub">Habits</span></div>
+    <div class="stat"><b id="p-week">0</b><span>Completed in the last 7 days</span></div>
+    <div class="stat"><b id="p-streak">0</b><span>Current streak of full days</span></div>
+    <div class="stat"><b id="p-best">0</b><span>Best streak of full days</span></div>
+  </div>
+  <div class="range" role="group" aria-label="Time range">
+    <button data-act="range" data-r="7" aria-pressed="false">7 days</button>
+    <button data-act="range" data-r="30" aria-pressed="true">30 days</button>
+    <button data-act="range" data-r="all" aria-pressed="false">All time</button>
+  </div>
+  <p class="label" style="margin-top:6px">Total completed over time</p>
+  <svg class="chart" id="chart" role="img" aria-label="Total completed over time"></svg>
+  <p class="label" style="margin-top:14px" id="bars-label">Completed each day</p>
+  <svg class="bars" id="bars" role="img" aria-label="Completed each day"></svg>
+</div>
+
 <div class="view" id="v-settings" hidden>
   <header class="top"><p class="label">Settings</p><h1>Sound &amp; backup</h1></header>
   <div class="card">
@@ -312,7 +378,7 @@ const priceOf = s => { const n = parseFloat(String(s ?? '').replace(/[^0-9.]/g, 
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#15100F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const PATHS = { up: '<path d="M12 19V5M6 11l6-6 6 6"/>', down: '<path d="M12 5v14M6 13l6 6 6-6"/>', del: '<path d="M6 6l12 12M18 6L6 18"/>', chev: '<path d="M6 9l6 6 6-6"/>' };
 const icon = (n, cls = '') => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${PATHS[n]}</svg>`;
-const VIEWS = ['habits', 'goals', 'gifts', 'settings'];
+const VIEWS = ['habits', 'goals', 'gifts', 'progress', 'settings'];
 const PLUS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>';
 const QUILL = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter"><path d="M4 20l3-1L19 7l-2-2L5 17z M14 8l2 2"/></svg>';
 const DONE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 12l5 5L20 6"/></svg>';
@@ -405,16 +471,31 @@ function hero() {
 const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
 const num = (i, crowned) => crowned ? `<span class="num royal" aria-hidden="true">${roman(i + 1)}</span>` : `<span class="num">${i + 1}</span>`;
 const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
-const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"><span class="rim"></span><span class="groove"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span></button></li>`;
+const bulletRow = (k, h, i, on) => `<li class="row"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}${h.pri ? ', ' + PRIS.find(p => p[0] === h.pri)[1].toLowerCase() + ' priority' : ''}${h.due ? ', due ' + esc(shortDate(h.due)) : ''}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"${h.pri ? ` data-pri="${h.pri}"` : ''}><span class="rim"></span><span class="groove"></span><span class="band"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span>${dueChip(h, on)}</button></li>`;
 const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
 const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
 const empty = text => `<li class="empty">${text}</li>`;
 
+// Priority and due dates for habits
+const PRIS = [['red', 'High'], ['black', 'Medium'], ['silver', 'Low']];
+const shortDate = k => dateOf(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+function dueChip(h, on) {
+  if (!h.due) return '';
+  if (on) return `<span class="duechip">${esc(shortDate(h.due))}</span>`;
+  const cls = h.due < today ? 'late' : h.due === today || h.due === shift(today, 1) ? 'soon' : '';
+  const text = h.due < today ? 'Overdue' : h.due === today ? 'Due today' : h.due === shift(today, 1) ? 'Tomorrow' : shortDate(h.due);
+  return `<span class="duechip ${cls}">${esc(text)}</span>`;
+}
+const habitEditRow = (k, h, i, len) => `<li class="row ed hed"><div class="l1">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of habit ${i + 1}">${sq('del', k, h, 'Remove', false)}</div>`
+  + `<div class="l2">${sq('up', k, h, 'Move up', i === 0)}${sq('down', k, h, 'Move down', i === len - 1)}`
+  + `<span class="gems" role="group" aria-label="Priority of ${esc(h.name)}">${PRIS.map(([p, word]) => `<button class="gembtn" data-act="pri" data-p="${p}" ${attrs(k, h)} aria-pressed="${h.pri === p}" aria-label="${word} priority (${p})"><i></i></button>`).join('')}</span>`
+  + `<input type="date" class="duehab" ${attrs(k, h)} value="${esc(h.due || '')}" aria-label="Due date for ${esc(h.name)}, optional"></div></li>`;
+
 function habitRows(k) {
   const list = k === 'daily' ? S.daily : onceShown(), done = doneIds();
   if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
-  if (editing[k]) return list.map((h, i) => editRow(k, h, i, list.length)).join('');
+  if (editing[k]) return list.map((h, i) => habitEditRow(k, h, i, list.length)).join('');
   return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done)).join('');
 }
 
@@ -464,6 +545,7 @@ function render() {
   VIEWS.forEach(v => { $('v-' + v).hidden = v !== view; const t = document.querySelector(`.tabs [data-v=${v}]`); v === view ? t.setAttribute('aria-current', 'page') : t.removeAttribute('aria-current'); });
   $('sound').checked = S.sound;
   showSync();
+  if (view === 'progress') progress();
 }
 
 // The satisfying part: the bullet snaps into place, sparks, a tap you can feel, and a low chime.
@@ -634,7 +716,9 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const { act: kind, k, g, id, v } = b.dataset;
-  if (kind === 'tab') { view = v; history.replaceState(null, '', '#' + v); render(); scrollTo(0, 0); return; }
+  if (kind === 'tab') { const a = SWIPE.indexOf(view), z = SWIPE.indexOf(v); go(v, a < 0 || z < 0 ? 0 : z - a); return; }
+  if (kind === 'range') { range = b.dataset.r; progress(); return; }
+  if (kind === 'pri') { const h = listOf(k, g).find(x => x.id === id); if (h) { h.pri = h.pri === b.dataset.p ? undefined : b.dataset.p; save(); render(); } return; }
   if (kind === 'edit') { editing[k] = !editing[k]; render(); return; }
   if (kind === 'undo') { if (snap) { S = fill(JSON.parse(snap)); snap = null; save(); render(); } $('toast').classList.remove('show'); return; }
   if (kind === 'sync-save') { connect(); return; }
@@ -658,6 +742,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.id === 'sound') { S.sound = t.checked; save(); if (S.sound) chime([587, 880]); return; }
   if (t.id === 'sync-repo' || t.id === 'sync-token') return;
+  if (t.classList.contains('duehab')) { const h = listOf(t.dataset.k, t.dataset.g).find(x => x.id === t.dataset.id); if (h) { h.due = t.value || null; save(); hero(); } return; }
   if (t.classList.contains('duein')) { const goal = goalOf(t.dataset.id); if (goal) { goal.due = t.value || null; save(); render(); } return; }
   const item = listOf(t.dataset.k, t.dataset.g).find(h => h.id === t.dataset.id);
   if (!item) return;
@@ -696,6 +781,89 @@ document.addEventListener('visibilitychange', () => {
   else { refresh(); if (sync.pending) pushBackup(); }
 });
 setInterval(refresh, 60000);
+
+// Progress: every completion, by day
+function completions() {
+  const by = {};
+  for (const [k, ids] of Object.entries(S.log)) if (ids.length) by[k] = (by[k] || 0) + ids.length;
+  for (const h of S.once) if (h.done) by[h.done] = (by[h.done] || 0) + 1;
+  return by;
+}
+let range = '30';
+function bestStreak() {
+  const days = Object.keys(S.need).sort();
+  if (!days.length) return 0;
+  let best = 0, run = 0;
+  for (let k = days[0]; k <= today; k = shift(k, 1)) { if (isFull(k)) { run++; best = Math.max(best, run); } else run = 0; }
+  return best;
+}
+function progress() {
+  const by = completions(), days = Object.keys(by).sort(), total = Object.values(by).reduce((a, b) => a + b, 0);
+  const daily = S.daily.length, once = onceShown().filter(h => !h.done).length;
+  $('p-total').textContent = total.toLocaleString();
+  $('p-habits').textContent = daily + once;
+  $('p-habits-sub').textContent = `Habits now: ${daily} daily, ${once} one-time open`;
+  $('p-week').textContent = Array.from({ length: 7 }, (_, i) => by[shift(today, -i)] || 0).reduce((a, b) => a + b, 0);
+  $('p-streak').textContent = streak();
+  $('p-best').textContent = bestStreak();
+  document.querySelectorAll('[data-act=range]').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === range));
+  const first = range === 'all' ? (days[0] && days[0] < shift(today, -6) ? days[0] : shift(today, -6)) : shift(today, 1 - +range);
+  const span = []; for (let k = first; k <= today; k = shift(k, 1)) span.push(k);
+  let run = days.filter(k => k < first).reduce((a, k) => a + by[k], 0);
+  const cum = span.map(k => (run += by[k] || 0));
+  drawLine(cum, span, total);
+  drawBars(span, by);
+}
+function drawLine(cum, span, total) {
+  const svg = $('chart'), w = svg.clientWidth || 340, h = 200, L = 4, R = 40, T = 18, B = 22;
+  const lo = Math.min(...cum), hi = Math.max(...cum, lo + 1), x = i => L + i * (w - L - R) / Math.max(span.length - 1, 1), y = v => T + (h - T - B) * (1 - (v - lo) / (hi - lo));
+  const line = cum.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+  const end = cum.length - 1;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('aria-label', `Total completed went from ${cum[0]} to ${cum[end]} between ${shortDate(span[0])} and today`);
+  svg.innerHTML = `<defs><linearGradient id="fillR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B0142E" stop-opacity=".55"/><stop offset="1" stop-color="#B0142E" stop-opacity="0"/></linearGradient>
+    <linearGradient id="lineS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E95A0"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs>`
+    + [0, .5, 1].map(f => `<line x1="${L}" x2="${w - R}" y1="${(T + (h - T - B) * f).toFixed(1)}" y2="${(T + (h - T - B) * f).toFixed(1)}" stroke="#E6E8EC14"/>`).join('')
+    + `<path d="${line} L${x(end).toFixed(1)} ${h - B} L${x(0).toFixed(1)} ${h - B} Z" fill="url(#fillR)"/>`
+    + `<path d="${line}" fill="none" stroke="url(#lineS)" stroke-width="2.5" stroke-linejoin="miter"/>`
+    + `<rect x="${(x(end) - 4).toFixed(1)}" y="${(y(cum[end]) - 4).toFixed(1)}" width="8" height="8" transform="rotate(45 ${x(end).toFixed(1)} ${y(cum[end]).toFixed(1)})" fill="#fff"/>`
+    + `<text class="now" x="${(x(end) + 8).toFixed(1)}" y="${(y(cum[end]) + 4).toFixed(1)}">${cum[end]}</text>`
+    + `<text x="${L}" y="${h - 4}">${esc(shortDate(span[0]))}</text><text x="${w - R}" y="${h - 4}" text-anchor="end">Today</text>`
+    + (cum[0] !== cum[end] ? `<text x="${L}" y="${(y(cum[0]) - 6).toFixed(1)}">${cum[0]}</text>` : '');
+}
+function drawBars(span, by) {
+  const weekly = span.length > 62, svg = $('bars');
+  let cols = span.map(k => [k, by[k] || 0]);
+  if (weekly) { cols = []; for (let i = 0; i < span.length; i += 7) cols.push([span[i], span.slice(i, i + 7).reduce((a, k) => a + (by[k] || 0), 0)]); }
+  $('bars-label').textContent = weekly ? 'Completed each week' : 'Completed each day';
+  const w = svg.clientWidth || 340, h = 70, R = 40, max = Math.max(1, ...cols.map(c => c[1])), bw = (w - R) / cols.length;
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.setAttribute('aria-label', `Most in one ${weekly ? 'week' : 'day'}: ${max}`);
+  svg.innerHTML = cols.map(([k, v], i) => { const bh = v ? Math.max(2, (h - 14) * v / max) : 1; return `<rect x="${(i * bw + bw * .15).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw * .7).toFixed(1)}" height="${bh.toFixed(1)}" fill="${k === today || (weekly && i === cols.length - 1) ? '#E6E8EC' : '#B0142E'}"/>`; }).join('')
+    + `<text x="${w}" y="10" text-anchor="end">${max}</text><text x="${w}" y="${h}" text-anchor="end">0</text>`;
+}
+new ResizeObserver(() => { if (view === 'progress') progress(); }).observe($('chart'));
+
+// Swipe left or right anywhere on the page to move between tabs
+const SWIPE = ['habits', 'goals', 'gifts', 'progress'];
+let touch = null;
+function go(v, dir) {
+  if (v === view) return;
+  view = v; history.replaceState(null, '', '#' + v); render(); scrollTo(0, 0);
+  const el = $('v-' + v); el.classList.remove('from-left', 'from-right'); void el.offsetWidth; if (dir) el.classList.add(dir > 0 ? 'from-right' : 'from-left');
+}
+document.addEventListener('touchstart', e => {
+  const t = e.touches[0];
+  touch = e.touches.length === 1 && !e.target.closest('input, textarea, select, .chart, .bars') ? { x: t.clientX, y: t.clientY, at: Date.now() } : null;
+}, { passive: true });
+document.addEventListener('touchend', e => {
+  if (!touch) return;
+  const t = e.changedTouches[0], dx = t.clientX - touch.x, dy = t.clientY - touch.y, quick = Date.now() - touch.at < 700;
+  touch = null;
+  if (!quick || Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+  const i = SWIPE.indexOf(view), j = i < 0 ? 0 : i + (dx < 0 ? 1 : -1);
+  if (j >= 0 && j < SWIPE.length) go(SWIPE[j], dx < 0 ? 1 : -1);
+}, { passive: true });
 
 load(); render();
 if (sync.pending) pushBackup();
