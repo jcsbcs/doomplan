@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Habits</title>
-<meta name="description" content="An offline habit tracker in black silver and dark red: numbered daily and one-time habits shown as bullets, a sword forged as habits are done, long-term goals with steps, and gift ideas by person.">
+<title>Tasks</title>
+<meta name="description" content="An offline task tracker in black silver and dark red: numbered daily and one-time tasks shown as bullets, a sword forged as tasks are done, long-term goals with steps, and gift ideas by person.">
 <meta name="theme-color" content="#0E0306">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Habits">
+<meta name="apple-mobile-web-app-title" content="Doom">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -97,7 +97,7 @@ h2{font-size:20px;font-weight:700;margin:0;flex:1;letter-spacing:.03em}
   <div>
     <p class="day" id="day"></p>
     <p class="date" id="date"></p>
-    <div class="tally"><span class="label">Habits done</span><span class="count" id="count"></span></div>
+    <div class="tally"><span class="label">Tasks done</span><span class="count" id="count"></span></div>
     <p class="line" id="streak"></p>
   </div>
   <svg class="sword" id="sword" viewBox="0 0 120 400" role="img" aria-label="Progress"></svg>
@@ -127,7 +127,7 @@ ol{list-style:none;margin:0;padding:0}
 .tick[aria-pressed=true] .ring svg{opacity:1}
 .nm{flex:1;font-weight:600;overflow-wrap:anywhere;transition:color .2s}
 .tick[aria-pressed=true] .nm{color:var(--mut)}
-/* each habit is a cartridge: dark until done, then chrome with a gold tip */
+/* each task is a cartridge: dark until done, then chrome with a gold tip */
 .shot{width:min(100%,232px);display:flex;align-items:stretch;height:30px}
 .shot .rim{width:4px;flex:none;background:#E6E8EC1F}
 .shot .groove{width:3px;flex:none;margin:5px 0;background:#E6E8EC12}
@@ -173,7 +173,7 @@ ol{list-style:none;margin:0;padding:0}
 .shot[data-pri=silver] .band{background:linear-gradient(#FFFFFF,#8E95A0 55%,#E6E8EC)}
 .duechip{flex:none;margin-left:auto;font:600 12px var(--hud);letter-spacing:.06em;color:var(--mut);white-space:nowrap}
 .duechip.soon,.duechip.late{color:#FF6F84;text-shadow:0 0 8px #FF2A4899}
-/* habits due today, tomorrow or overdue glow red */
+/* tasks due today, tomorrow or overdue glow red */
 .urgent .shot{filter:drop-shadow(0 0 4px #B0142E);animation:urgent 1.8s ease-in-out infinite}
 .urgent .shot .case{box-shadow:inset 0 0 0 1px #FF2A48CC;background:#B0142E26}
 .urgent .shot .tip,.urgent .shot .neck{background:#B0142E80}
@@ -256,12 +256,12 @@ ol{list-style:none;margin:0;padding:0}
 <section aria-labelledby="h-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-daily"></ol>
-  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily habit" aria-label="New daily habit" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
+  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
 <section aria-labelledby="h-once">
   <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-once"></ol>
-  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time habit" aria-label="New one-time habit" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
+  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
 </section>
 </div>
 
@@ -346,7 +346,7 @@ textarea{width:100%;min-height:80px;border:0;border-radius:8px;background:var(--
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 <div class="view" id="v-stats" hidden>
-  <header class="top total"><p class="label">Total habits completed</p><b id="s-total">0</b></header>
+  <header class="top total"><p class="label">Total tasks completed</p><b id="s-total">0</b></header>
   <div class="weekhead" aria-hidden="true"><span></span><span></span><span>Total</span><span>Daily</span><span>One-time</span><span></span></div>
   <ol class="week" id="week" aria-label="This week"></ol>
 </div>
@@ -360,7 +360,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
   </div>
   <div class="card">
     <h2>Automatic backup to GitHub</h2>
-    <p>Saves everything (habits, goals and gift ideas) to a file in a <b>private</b> GitHub repository a few seconds after each change, and whenever you leave the app.</p>
+    <p>Saves everything (tasks, goals and gift ideas) to a file in a <b>private</b> GitHub repository a few seconds after each change, and whenever you leave the app.</p>
     <p class="status" id="sync-status"></p>
     <label for="sync-repo">Private repository (owner/name)</label>
     <input class="field" id="sync-repo" placeholder="jcsbcs/habits-backup" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -434,13 +434,13 @@ function load() {
 }
 function save() { S.need[today] = dailyNeed(); S.onceNeed[today] = onceShown().length; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
 
-// Habits
+// Tasks
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
 const skipIds = () => (S.skip[today] || []).filter(id => S.daily.some(h => h.id === id));
 const dailyNeed = () => S.daily.length - skipIds().length;
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
 const RANK = { red: 0, black: 1, silver: 2 };
-// One-time habits in order: those with a due date first, soonest at the top; then by priority (red, black, silver, none); otherwise in the order added.
+// One-time tasks in order: those with a due date first, soonest at the top; then by priority (red, black, silver, none); otherwise in the order added.
 const onceSorted = () => onceShown().sort((a, b) => (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due && a.due !== b.due ? (a.due < b.due ? -1 : 1) : 0) || (RANK[a.pri] ?? 3) - (RANK[b.pri] ?? 3));
 const stamp = () => { S.need[today] = dailyNeed(); S.onceNeed[today] = onceShown().length; };
 function isFull(k) {
@@ -457,7 +457,7 @@ const goalOf = id => S.goals.find(g => g.id === id);
 const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
 const todays = () => { const done = doneIds(), skip = skipIds(); return [...S.daily.filter(h => !skip.includes(h.id)).map(h => ({ h, on: done.includes(h.id) })), ...onceSorted().map(h => ({ h, on: !!h.done }))]; };
 
-// The sword, in blackened silver with rubies. One piece per habit shown today; each habit done forges the next piece, pommel first.
+// The sword, in blackened silver with rubies. One piece per task shown today; each task done forges the next piece, pommel first.
 const TIP = 6, SHOULDER = 50, BASE = 262, W = 12;
 const halfW = y => y >= SHOULDER ? W - (y - SHOULDER) * 0.006 : W * (y - TIP) / (SHOULDER - TIP);
 const pts = a => a.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
@@ -528,7 +528,7 @@ const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
 const empty = text => `<li class="empty">${text}</li>`;
 
-// Priority and due dates for habits
+// Priority and due dates for tasks
 const PRIS = [['red', 'High'], ['black', 'Medium'], ['silver', 'Low']];
 const shortDate = k => dateOf(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 function dueChip(h, on) {
@@ -538,14 +538,14 @@ function dueChip(h, on) {
   const text = h.due < today ? 'Overdue' : h.due === today ? 'Due today' : h.due === shift(today, 1) ? 'Tomorrow' : shortDate(h.due);
   return `<span class="duechip ${cls}">${esc(text)}</span>`;
 }
-const habitEditRow = (k, h, i, len) => `<li class="row ed hed"><div class="l1">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of habit ${i + 1}">${sq('del', k, h, 'Remove', false)}</div>`
+const habitEditRow = (k, h, i, len) => `<li class="row ed hed"><div class="l1">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of task ${i + 1}">${sq('del', k, h, 'Remove', false)}</div>`
   + `<div class="l2">${k === 'once' ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)}`
   + `<span class="gems" role="group" aria-label="Priority of ${esc(h.name)}">${PRIS.map(([p, word]) => `<button class="gembtn" data-act="pri" data-p="${p}" ${attrs(k, h)} aria-pressed="${h.pri === p}" aria-label="${word} priority (${p})"><i></i></button>`).join('')}</span>`
   + `<input type="date" class="duehab" ${attrs(k, h)} value="${esc(h.due || '')}" aria-label="Due date for ${esc(h.name)}, optional"></div></li>`;
 
 function habitRows(k) {
   const list = k === 'daily' ? S.daily : onceSorted(), done = doneIds();
-  if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
+  if (!list.length) return empty(k === 'daily' ? 'No daily tasks yet. Add one below.' : 'Nothing one-time yet. Add one below.');
   if (editing[k]) return list.map((h, i) => habitEditRow(k, h, i, list.length)).join('');
   const skip = skipIds();
   return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done, k === 'daily' && skip.includes(h.id))).join('');
@@ -642,7 +642,7 @@ function celebrate(k, g, id) {
   }
   const forged = (k === 'daily' || k === 'once') && todays().every(x => x.on);
   const centre = node => { const r = node.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
-  if (forged) { setTimeout(() => burst(...centre($('sword')), 40, 170), 150); chime([294, 440, 587, 880]); toast('The blade is forged. Every habit done today', false); }
+  if (forged) { setTimeout(() => burst(...centre($('sword')), 40, 170), 150); chime([294, 440, 587, 880]); toast('The blade is forged. Every task done today', false); }
   else if (k === 'goals') { if (el) setTimeout(() => burst(...centre(el), 32, 140), 120); chime([392, 523, 659, 784, 1047]); toast('Goal reached', false); }
   else if (k === 'steps' && goalOf(g)?.steps.every(s => s.done)) { chime([523, 659, 784]); toast('Every step done. Tick the goal when it’s reached.', false); }
   else chime([587, 880]);
@@ -891,7 +891,7 @@ document.addEventListener('touchend', e => {
 }, { passive: true });
 
 // Moving tabs: press and hold a tab, then slide it left or right. The order is saved, and swiping follows it.
-const TAB_NAMES = { habits: 'Habits', stats: 'Stats', goals: 'Goals', gifts: 'Gifts' };
+const TAB_NAMES = { habits: 'Tasks', stats: 'Stats', goals: 'Goals', gifts: 'Gifts' };
 const tabOrder = () => { const o = (S.tabs || []).filter(v => TAB_NAMES[v]); return [...o, ...Object.keys(TAB_NAMES).filter(v => !o.includes(v))]; };
 function renderTabs() {
   $('seg').innerHTML = tabOrder().map(v => `<button data-act="tab" data-v="${v}">${TAB_NAMES[v]}</button>`).join('');
