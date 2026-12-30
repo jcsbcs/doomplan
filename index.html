@@ -178,11 +178,11 @@ ol{list-style:none;margin:0;padding:0}
 .urgent .shot .case{box-shadow:inset 0 0 0 1px #FF2A48CC;background:#B0142E26}
 .urgent .shot .tip,.urgent .shot .neck{background:#B0142E80}
 /* due tomorrow: the same glow in a deeper, darker red */
-.urgent.tmrw .shot{filter:drop-shadow(0 0 3px #6E0A1C);animation-name:urgentDark}
-.urgent.tmrw .shot .case{box-shadow:inset 0 0 0 1px #9A1428CC;background:#6E0A1C2E}
-.urgent.tmrw .shot .tip,.urgent.tmrw .shot .neck{background:#6E0A1C99}
-@keyframes urgentDark{50%{filter:drop-shadow(0 0 8px #9A1428) drop-shadow(0 0 2px #9A1428)}}
-.duechip.tmrw{color:#C24257;text-shadow:0 0 6px #8E102266}
+.urgent.tmrw .shot{filter:drop-shadow(0 0 2px #5A0814);animation-name:urgentDark}
+.urgent.tmrw .shot .case{box-shadow:inset 0 0 0 1px #801226B3;background:#5A081430}
+.urgent.tmrw .shot .tip,.urgent.tmrw .shot .neck{background:#5A0814A6}
+@keyframes urgentDark{50%{filter:drop-shadow(0 0 5px #801226) drop-shadow(0 0 1px #801226)}}
+.duechip.tmrw{color:#A93A4D;text-shadow:0 0 4px #6E0A1C55}
 @keyframes urgent{50%{filter:drop-shadow(0 0 10px #FF2A48) drop-shadow(0 0 3px #FF2A48)}}
 .alerts{margin:6px 0 4px;padding:0 12px;border:1px solid #B0142E;background:linear-gradient(90deg,#B0142E38,#B0142E0D);animation:alertglow 2.4s ease-in-out infinite}
 @keyframes alertglow{0%,100%{box-shadow:0 0 10px #B0142E40}50%{box-shadow:0 0 20px #FF2A4870}}
@@ -193,7 +193,7 @@ ol{list-style:none;margin:0;padding:0}
 .alertlist{border-top:1px solid #B0142E55;padding-bottom:4px;animation:fromRight .2s ease-out}
 .alertlist button+button{border-top:1px solid #B0142E33}
 .alerts .when{flex:none;width:7em;white-space:nowrap;font:700 11px var(--hud);letter-spacing:.1em;text-transform:uppercase;color:#FF6F84}
-.alerts .when.tmrw{color:#C24257}
+.alerts .when.tmrw{color:#A93A4D}
 .alerts .what{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hed{flex-direction:column;align-items:stretch;gap:4px;padding:8px 0}
 .hed .l1,.hed .l2{display:flex;align-items:center;gap:8px}
