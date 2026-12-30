@@ -188,11 +188,15 @@ ol{list-style:none;margin:0;padding:0}
 .total b{display:block;font:700 64px/1 var(--hud);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFFFFF,#A3AAB5 60%,#E6E8EC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #B0142E88)}
 .week{list-style:none;margin:8px 0 0;padding:0}
 .week>li{border-bottom:1px solid var(--line)}
-.dayrow{width:100%;display:grid;grid-template-columns:5.2em 2.2em 1fr 24px;align-items:center;min-height:52px;padding:0 4px 0 12px;border:0;background:none;text-align:start;font-variant-numeric:tabular-nums}
+.dayrow{width:100%;display:grid;grid-template-columns:4.4em 1.8em repeat(3,minmax(0,1fr)) 24px;align-items:center;min-height:52px;padding:0 4px 0 12px;border:0;background:none;text-align:start;font-variant-numeric:tabular-nums}
 .dayrow:disabled{cursor:default}
 .week .d{font:600 14px var(--hud);color:var(--mut);letter-spacing:.04em}
 .week .w{font:700 24px var(--hud);text-align:center}
-.week .n{font:700 24px var(--hud);padding-left:14px}
+.week .n{font:700 24px var(--hud);text-align:center}
+.week .n.t{color:var(--ink)}
+.week .n.s{font-size:20px;color:#E6E8ECC0}
+.weekhead{display:grid;grid-template-columns:4.4em 1.8em repeat(3,minmax(0,1fr)) 24px;padding:14px 4px 4px 12px;color:var(--silver);text-align:center}
+.weekhead span{font:600 11px var(--hud);letter-spacing:.1em}
 .week .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}
 .week .open .chev{transform:rotate(180deg)}
 .week .now .dayrow{background:linear-gradient(90deg,#B0142E33,transparent 80%);box-shadow:inset 3px 0 0 var(--blood)}
@@ -296,6 +300,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 <div class="view" id="v-stats" hidden>
   <header class="top total"><p class="label">Total habits completed</p><b id="s-total">0</b></header>
+  <div class="weekhead" aria-hidden="true"><span></span><span></span><span>Total</span><span>Daily</span><span>One-time</span><span></span></div>
   <ol class="week" id="week" aria-label="This week"></ol>
 </div>
 
@@ -778,17 +783,15 @@ function stats() {
   const by = completions();
   $('s-total').textContent = Object.values(by).reduce((a, b) => a + b, 0).toLocaleString();
   const monday = shift(today, -((dateOf(today).getDay() + 6) % 7));   // this week, Monday to Sunday
-  const names = id => S.daily.find(h => h.id === id)?.name ?? S.gone[id] ?? 'A removed habit';
-  $('week').innerHTML = Array.from({ length: 7 }, (_, i) => {
+    $('week').innerHTML = Array.from({ length: 7 }, (_, i) => {
     const k = shift(monday, i), d = dateOf(k), later = k > today, open = openDays.has(k);
-    const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).map(names);
-    const list = open ? `<div class="daylist" id="day-${k}">`
-      + (once.length ? `<h3>One-time</h3><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol>` : '')
-      + (daily.length ? `<h3>Daily</h3><ol>${daily.map(n => `<li>${esc(n)}</li>`).join('')}</ol>` : '')
-      + (once.length || daily.length ? '' : '<ol><li class="none">Nothing completed this day.</li></ol>') + '</div>' : '';
-    return `<li class="${k === today ? 'now' : later ? 'later' : ''}${open ? ' open' : ''}"><button class="dayrow" data-act="day" data-d="${k}" aria-expanded="${open}" aria-controls="day-${k}" ${later ? 'disabled' : ''}>`
+    const once = S.once.filter(h => h.done === k), daily = (S.log[k] || []).length, can = !later && once.length > 0;
+    const list = open && can ? `<div class="daylist" id="day-${k}"><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol></div>` : '';
+    const n = (v, cls, word) => `<span class="n ${cls}" aria-label="${later ? 'no' : v} ${word}">${later ? '–' : v}</span>`;
+    return `<li class="${k === today ? 'now' : later ? 'later' : ''}${open && can ? ' open' : ''}"><button class="dayrow" data-act="day" data-d="${k}" aria-expanded="${open && can}" ${can ? `aria-controls="day-${k}"` : 'disabled'}>`
       + `<span class="d">${esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span class="w" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: 'long' }))}">${esc(d.toLocaleDateString(undefined, { weekday: 'narrow' }))}</span>`
-      + `<span class="n">${later ? '–' : by[k] || 0}</span>${later ? '' : icon('chev', 'chev')}</button>${list}</li>`;
+      + n(daily + once.length, 't', 'in total') + n(daily, 's', 'daily') + n(once.length, 's', 'one-time')
+      + `${can ? icon('chev', 'chev') : '<span></span>'}</button>${list}</li>`;
   }).join('');
 }
 
