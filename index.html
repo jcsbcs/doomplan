@@ -142,6 +142,18 @@ ol{list-style:none;margin:0;padding:0}
 .tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#F7E3A3 30%,#C9A24B 50%,#6E4F16 51%,#B08A36 80%,#D8B862 100%)}
 .tick[aria-pressed=true] .shot .nm{color:#15100F;font-weight:700}
 .tick[aria-pressed=true] .shot{filter:drop-shadow(0 2px 5px #000000A0)}
+/* won't do: the bullet sheathed in a stealth black casing; it counts toward nothing */
+.tick.skip .shot{filter:drop-shadow(0 2px 4px #000000C0)}
+.tick.skip .shot .rim{background:linear-gradient(#3A3D44,#0B0B0D 55%,#26282D)}
+.tick.skip .shot .groove{background:#000}
+.tick.skip .shot .case{background:linear-gradient(#2E3036 0%,#15161A 30%,#060607 55%,#111215 80%,#24262B 100%);box-shadow:inset 0 0 0 1px #3A3D44}
+.tick.skip .shot .neck{background:linear-gradient(#2E3036,#060607 55%,#1C1D21)}
+.tick.skip .shot .tip{background:linear-gradient(#3A3D44 0%,#15161A 40%,#000 55%,#1C1D21 100%)}
+.tick.skip .shot .nm{color:#8A8E96;font-weight:600}
+.tick.skip .num{color:#5A5E66}
+.skipchip{flex:none;margin-left:auto;font:600 12px var(--hud);letter-spacing:.06em;color:#8A8E96;white-space:nowrap}
+.pop .tick.skip .shot,.tick.skip.pop .shot{animation:sheath .4s ease-out}
+@keyframes sheath{0%{transform:translateX(10px);opacity:.5}100%{transform:none;opacity:1}}
 .pop .shot{animation:chamber .45s cubic-bezier(.3,1.5,.5,1)}
 @keyframes chamber{0%{transform:translateX(-14px)}60%{transform:translateX(5px)}100%{transform:none}}
 .pop .ring{animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
@@ -415,22 +427,24 @@ let alertsOpen = false;
 const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
-const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.onceNeed ??= {}; x.goals ??= []; x.gifts ??= []; x.goals.forEach(g => g.steps ??= []); return x; };
+const fill = x => { x.gone ??= {}; x.once ??= []; x.log ??= {}; x.need ??= {}; x.skip ??= {}; x.onceNeed ??= {}; x.goals ??= []; x.gifts ??= []; x.goals.forEach(g => g.steps ??= []); return x; };
 function load() {
   try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
   S = fill(valid(S) ? S : structuredClone(SEED));
 }
-function save() { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown().length; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
+function save() { S.need[today] = dailyNeed(); S.onceNeed[today] = onceShown().length; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} queueSync(); }
 
 // Habits
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
+const skipIds = () => (S.skip[today] || []).filter(id => S.daily.some(h => h.id === id));
+const dailyNeed = () => S.daily.length - skipIds().length;
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
 const RANK = { red: 0, black: 1, silver: 2 };
 // One-time habits in order: those with a due date first, soonest at the top; then by priority (red, black, silver, none); otherwise in the order added.
 const onceSorted = () => onceShown().sort((a, b) => (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due && a.due !== b.due ? (a.due < b.due ? -1 : 1) : 0) || (RANK[a.pri] ?? 3) - (RANK[b.pri] ?? 3));
-const stamp = () => { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown().length; };
+const stamp = () => { S.need[today] = dailyNeed(); S.onceNeed[today] = onceShown().length; };
 function isFull(k) {
-  if (k === today) return S.daily.length > 0 && doneIds().length >= S.daily.length;
+  if (k === today) return dailyNeed() > 0 && doneIds().length >= dailyNeed();
   const need = S.need[k];
   return need > 0 && (S.log[k] || []).length >= need;
 }
@@ -441,7 +455,7 @@ function streak() {
 }
 const goalOf = id => S.goals.find(g => g.id === id);
 const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
-const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceSorted().map(h => ({ h, on: !!h.done }))]; };
+const todays = () => { const done = doneIds(), skip = skipIds(); return [...S.daily.filter(h => !skip.includes(h.id)).map(h => ({ h, on: done.includes(h.id) })), ...onceSorted().map(h => ({ h, on: !!h.done }))]; };
 
 // The sword, in blackened silver with rubies. One piece per habit shown today; each habit done forges the next piece, pommel first.
 const TIP = 6, SHOULDER = 50, BASE = 262, W = 12;
@@ -489,7 +503,7 @@ function hero() {
   $('date').textContent = dateOf(today).toLocaleDateString(undefined, { month: 'long', day: 'numeric' });
   $('count').innerHTML = `${n}<small>/${N}</small>`;
   $('hero').classList.toggle('complete', N > 0 && n === N);
-  $('n-daily').textContent = S.daily.length ? done.length + '/' + S.daily.length : '';
+  $('n-daily').textContent = dailyNeed() ? done.length + '/' + dailyNeed() : '';
   $('n-once').textContent = once.length ? once.filter(h => h.done).length + '/' + once.length : '';
   const next = all.find(x => !x.on), run = streak();
   $('streak').textContent = run > 0 ? plural(run, 'full day') + ' in a row' : '';
@@ -508,7 +522,7 @@ function hero() {
 const attrs = (k, h, g = '') => `data-k="${k}" data-g="${esc(g)}" data-id="${esc(h.id)}"`;
 const num = (i, crowned) => crowned ? `<span class="num royal" aria-hidden="true">${roman(i + 1)}</span>` : `<span class="num">${i + 1}</span>`;
 const tickRow = (k, h, i, on, extra = '', g = '', cls = 'row') => `<li class="${cls}"><button class="tick" data-act="tick" ${attrs(k, h, g)} aria-pressed="${on}">${i == null ? '' : num(i)}<span class="ring">${CHECK}</span><span class="nm">${esc(h.name)}</span>${extra}</button></li>`;
-const bulletRow = (k, h, i, on) => `<li class="row${!on && h.due && h.due <= shift(today, 1) ? ' urgent' + (h.due === shift(today, 1) ? ' tmrw' : '') : ''}"><button class="tick" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}${h.pri ? ', ' + PRIS.find(p => p[0] === h.pri)[1].toLowerCase() + ' priority' : ''}${h.due ? ', due ' + esc(shortDate(h.due)) : ''}, ${on ? 'done' : 'not done'}">${num(i, on)}<span class="shot" aria-hidden="true"${h.pri ? ` data-pri="${h.pri}"` : ''}><span class="rim"></span><span class="groove"></span><span class="band"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span>${dueChip(h, on)}</button></li>`;
+const bulletRow = (k, h, i, on, skip = false) => `<li class="row${!on && !skip && h.due && h.due <= shift(today, 1) ? ' urgent' + (h.due === shift(today, 1) ? ' tmrw' : '') : ''}"><button class="tick${skip ? ' skip' : ''}" data-act="tick" ${attrs(k, h)} aria-pressed="${on}" aria-label="${i + 1}. ${esc(h.name)}${h.pri ? ', ' + PRIS.find(p => p[0] === h.pri)[1].toLowerCase() + ' priority' : ''}${h.due ? ', due ' + esc(shortDate(h.due)) : ''}, ${on ? 'done' : skip ? 'won’t do' : 'not done'}${k === 'daily' ? '. Tap to change' : ''}">${num(i, on)}<span class="shot" aria-hidden="true"${h.pri ? ` data-pri="${h.pri}"` : ''}><span class="rim"></span><span class="groove"></span><span class="band"></span><span class="case"><span class="nm">${esc(h.name)}</span></span><span class="neck"></span><span class="tip"></span></span>${skip ? '<span class="skipchip">Won’t do</span>' : dueChip(h, on)}</button></li>`;
 const sq = (a, k, h, label, dis, g = '') => `<button class="sq" data-act="${a}" ${attrs(k, h, g)} aria-label="${label}: ${esc(h.name)}" ${dis ? 'disabled' : ''}>${icon(a)}</button>`;
 const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of item ${i + 1}">${more}`
   + (more ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)) + sq('del', k, h, 'Remove', false) + '</li>';
@@ -533,7 +547,8 @@ function habitRows(k) {
   const list = k === 'daily' ? S.daily : onceSorted(), done = doneIds();
   if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
   if (editing[k]) return list.map((h, i) => habitEditRow(k, h, i, list.length)).join('');
-  return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done)).join('');
+  const skip = skipIds();
+  return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done, k === 'daily' && skip.includes(h.id))).join('');
 }
 
 // Goals
@@ -723,7 +738,15 @@ function act(kind, k, g, id) {
   const arr = listOf(k, g), item = arr.find(h => h.id === id);
   if (kind === 'tick' && item) {
     let on;
-    if (k === 'daily') { const ids = doneIds(); on = !ids.includes(id); S.log[today] = on ? [...ids, id] : ids.filter(x => x !== id); stamp(); }
+    if (k === 'daily') {
+      const ids = doneIds(), skips = skipIds(), wasDone = ids.includes(id), wasSkip = skips.includes(id);
+      on = !wasDone && !wasSkip;
+      S.log[today] = on ? [...ids, id] : ids.filter(x => x !== id);
+      S.skip[today] = wasDone ? [...skips, id] : skips.filter(x => x !== id);
+      if (!S.skip[today].length) delete S.skip[today];
+      stamp();
+      if (wasDone) { save(); render(); haptic(); document.querySelector(`[data-act=tick][data-k="daily"][data-id="${CSS.escape(id)}"]`)?.closest('li').classList.add('pop'); return; }
+    }
     else if (k === 'once') { on = !item.done; item.done = on ? today : null; }
     else if (k === 'gifts') { on = !item.got; item.got = on; }
     else { on = !item.done; item.done = on; }
@@ -839,7 +862,7 @@ function stats() {
     const list = open && can ? `<div class="daylist" id="day-${k}"><ol>${once.map(h => `<li>${esc(h.name)}</li>`).join('')}</ol></div>` : '';
     const n = (v, cls, word) => `<span class="n ${cls}" aria-label="${later ? 'no' : v} ${word}">${later ? '–' : v}</span>`;
     const frac = (v, of, word) => { if (later) return n(0, 's', word); if (!(of > 0)) return n(v, 's', word); const full = v >= of; return `<span class="n s${full ? ' gold' : ''}" aria-label="${v} of ${of} ${word}${full ? ', all done' : ''}">${v}<small>/${of}</small></span>`; };
-    const dNeed = k === today ? S.daily.length : S.need[k], oNeed = k === today ? onceShown().length : S.onceNeed[k];
+    const dNeed = k === today ? dailyNeed() : S.need[k], oNeed = k === today ? onceShown().length : S.onceNeed[k];
     return `<li class="${k === today ? 'now' : later ? 'later' : ''}${open && can ? ' open' : ''}"><button class="dayrow" data-act="day" data-d="${k}" aria-expanded="${open && can}" ${can ? `aria-controls="day-${k}"` : 'disabled'}>`
       + `<span class="d">${esc(d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }))}</span><span class="w" aria-label="${esc(d.toLocaleDateString(undefined, { weekday: 'long' }))}">${esc(d.toLocaleDateString(undefined, { weekday: 'narrow' }))}</span>`
       + n(daily + once.length, 't', 'in total') + frac(daily, dNeed, 'daily') + frac(once.length, oNeed, 'one-time')
@@ -908,7 +931,7 @@ $('seg').addEventListener('pointerup', drop);
 $('seg').addEventListener('pointercancel', drop);
 $('seg').addEventListener('contextmenu', e => e.preventDefault());
 
-load(); if (S.need[today] !== S.daily.length || S.onceNeed[today] !== onceShown().length) save(); render();
+load(); if (S.need[today] !== dailyNeed() || S.onceNeed[today] !== onceShown().length) save(); render();
 if (sync.pending) pushBackup();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 }
