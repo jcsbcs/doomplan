@@ -219,6 +219,9 @@ ol{list-style:none;margin:0;padding:0}
 @keyframes fromLeft{from{transform:translateX(-40px);opacity:0}}
 /* stats: the total, then this week day by day */
 .total{padding:6px 0 18px;border-bottom:1px solid var(--soft)}
+.subtotals{display:flex;gap:28px;margin-top:10px}
+.subtotals span{display:flex;align-items:baseline;gap:8px;font:600 12px var(--hud);letter-spacing:.1em;color:var(--silver)}
+.total .subtotals b{display:inline;font-size:26px;letter-spacing:0;filter:none}
 .total b{display:block;font:700 64px/1 var(--hud);font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#FFFFFF,#A3AAB5 60%,#E6E8EC);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #B0142E88)}
 .week{list-style:none;margin:8px 0 0;padding:0}
 .week>li{border-bottom:1px solid var(--line)}
@@ -302,12 +305,12 @@ ol{list-style:none;margin:0;padding:0}
 <section aria-labelledby="h-daily" id="sec-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-daily"></ol>
-  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new daily task"><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="black" aria-pressed="false" aria-label="Medium priority (black)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="silver" aria-pressed="true" aria-label="Low priority (silver)"><i></i></button></span><input type="date" class="duehab newdue" id="due-daily" aria-label="Due date for the new daily task, optional"></div></form>
+  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new daily task"><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="silver" aria-pressed="false" aria-label="Medium priority (silver)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="black" aria-pressed="true" aria-label="Low priority (black)"><i></i></button></span><input type="date" class="duehab newdue" id="due-daily" aria-label="Due date for the new daily task, optional"></div></form>
 </section>
 <section aria-labelledby="h-once" id="sec-once">
   <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-once"></ol>
-  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new one-time task"><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="black" aria-pressed="false" aria-label="Medium priority (black)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="silver" aria-pressed="true" aria-label="Low priority (silver)"><i></i></button></span><input type="date" class="duehab newdue" id="due-once" aria-label="Due date for the new one-time task, optional"></div></form>
+  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new one-time task"><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="silver" aria-pressed="false" aria-label="Medium priority (silver)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="black" aria-pressed="true" aria-label="Low priority (black)"><i></i></button></span><input type="date" class="duehab newdue" id="due-once" aria-label="Due date for the new one-time task, optional"></div></form>
 </section>
 </div>
 </div>
@@ -397,7 +400,7 @@ textarea{width:100%;min-height:80px;border:0;border-radius:8px;background:var(--
 summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
 </style>
 <div class="view" id="v-stats" hidden>
-  <header class="top total"><p class="label">Total tasks completed</p><b id="s-total">0</b></header>
+  <header class="top total"><p class="label">Total tasks completed</p><b id="s-total">0</b><div class="subtotals"><span><b id="s-daily">0</b>Daily</span><span><b id="s-once">0</b>One-time</span></div></header>
   <div class="weeknav">
     <button class="sq prev" data-act="week" data-dir="-1" aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
     <span class="lbl" id="weeklabel">This week</span>
@@ -491,7 +494,7 @@ const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC
 const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up'].map((name, i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {}, goals: [], gifts: [] };
 let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
 let alertsOpen = false;
-const newPri = { daily: 'silver', once: 'silver' };
+const newPri = { daily: 'black', once: 'black' };
 const editing = { daily: false, once: false, goals: false, gifts: false, stats: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
@@ -507,7 +510,7 @@ const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id =
 const skipIds = () => (S.skip[today] || []).filter(id => S.daily.some(h => h.id === id));
 const dailyNeed = () => S.daily.length - skipIds().length;
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
-const RANK = { red: 0, black: 1, silver: 2 };
+const RANK = { red: 0, silver: 1, black: 2 };
 // One-time tasks in order: those with a due date first, soonest at the top; then by priority (red, black, silver, none); otherwise in the order added.
 const onceSorted = () => onceShown().sort((a, b) => (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due && a.due !== b.due ? (a.due < b.due ? -1 : 1) : 0) || (RANK[a.pri] ?? 3) - (RANK[b.pri] ?? 3));
 const stamp = () => { S.need[today] = dailyNeed(); S.onceNeed[today] = onceShown().length; };
@@ -597,7 +600,7 @@ const editRow = (k, h, i, len, more = '') => `<li class="row ed">${num(i)}<input
 const empty = text => `<li class="empty">${text}</li>`;
 
 // Priority and due dates for tasks
-const PRIS = [['red', 'High'], ['black', 'Medium'], ['silver', 'Low']];
+const PRIS = [['red', 'High'], ['silver', 'Medium'], ['black', 'Low']];
 const shortDate = k => dateOf(k).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 function dueChip(h, on) {
   if (!h.due) return '';
@@ -914,8 +917,8 @@ document.addEventListener('submit', e => {
   else if (k === 'once' || k === 'daily') {
     const due = $('due-' + k).value || null, task = { id: uid(), name, pri: newPri[k], ...(due ? { due } : {}) };
     if (k === 'once') S.once.push({ ...task, done: null }); else { S.daily.push(task); stamp(); }
-    newPri[k] = 'silver'; $('due-' + k).value = '';
-    f.querySelectorAll('[data-act=newpri]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === 'silver'));
+    newPri[k] = 'black'; $('due-' + k).value = '';
+    f.querySelectorAll('[data-act=newpri]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === 'black'));
   }
   input.value = ''; f.classList.remove('typing'); save(); render(); $(id)?.focus();
 });
@@ -941,6 +944,8 @@ let weekOffset = 0;
 function stats() {
   const by = completions(), fixing = editing.stats;
   $('s-total').textContent = Object.values(by).reduce((a, b) => a + b, 0).toLocaleString();
+  $('s-daily').textContent = Object.values(S.log).reduce((a, ids) => a + ids.length, 0).toLocaleString();
+  $('s-once').textContent = S.once.filter(h => h.done).length.toLocaleString();
   const monday = shift(today, -((dateOf(today).getDay() + 6) % 7) + 7 * weekOffset);   // Monday to Sunday
   $('weeklabel').textContent = weekOffset === 0 ? 'This week' : weekOffset === -1 ? 'Last week' : `${dateOf(monday).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} – ${dateOf(shift(monday, 6)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
   $('week-next').disabled = weekOffset >= 0;
