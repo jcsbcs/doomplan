@@ -403,6 +403,9 @@ function save() { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown(
 // Habits
 const doneIds = () => (S.log[today] || []).filter(id => S.daily.some(h => h.id === id));
 const onceShown = () => S.once.filter(h => !h.done || h.done >= today);   // a ticked one leaves the next day
+const RANK = { red: 0, black: 1, silver: 2 };
+// One-time habits in order: those with a due date first, soonest at the top; then by priority (red, black, silver, none); otherwise in the order added.
+const onceSorted = () => onceShown().sort((a, b) => (a.due ? 0 : 1) - (b.due ? 0 : 1) || (a.due && b.due && a.due !== b.due ? (a.due < b.due ? -1 : 1) : 0) || (RANK[a.pri] ?? 3) - (RANK[b.pri] ?? 3));
 const stamp = () => { S.need[today] = S.daily.length; S.onceNeed[today] = onceShown().length; };
 function isFull(k) {
   if (k === today) return S.daily.length > 0 && doneIds().length >= S.daily.length;
@@ -416,7 +419,7 @@ function streak() {
 }
 const goalOf = id => S.goals.find(g => g.id === id);
 const listOf = (k, g) => ({ daily: S.daily, once: S.once, goals: S.goals, gifts: S.gifts })[k] ?? goalOf(g)?.steps ?? [];
-const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceShown().map(h => ({ h, on: !!h.done }))]; };
+const todays = () => { const done = doneIds(); return [...S.daily.map(h => ({ h, on: done.includes(h.id) })), ...onceSorted().map(h => ({ h, on: !!h.done }))]; };
 
 // The sword, in blackened silver with rubies. One piece per habit shown today; each habit done forges the next piece, pommel first.
 const TIP = 6, SHOULDER = 50, BASE = 262, W = 12;
@@ -492,12 +495,12 @@ function dueChip(h, on) {
   return `<span class="duechip ${cls}">${esc(text)}</span>`;
 }
 const habitEditRow = (k, h, i, len) => `<li class="row ed hed"><div class="l1">${num(i)}<input class="rename" ${attrs(k, h)} value="${esc(h.name)}" maxlength="60" aria-label="Name of habit ${i + 1}">${sq('del', k, h, 'Remove', false)}</div>`
-  + `<div class="l2">${sq('up', k, h, 'Move up', i === 0)}${sq('down', k, h, 'Move down', i === len - 1)}`
+  + `<div class="l2">${k === 'once' ? '' : sq('up', k, h, 'Move up', i === 0) + sq('down', k, h, 'Move down', i === len - 1)}`
   + `<span class="gems" role="group" aria-label="Priority of ${esc(h.name)}">${PRIS.map(([p, word]) => `<button class="gembtn" data-act="pri" data-p="${p}" ${attrs(k, h)} aria-pressed="${h.pri === p}" aria-label="${word} priority (${p})"><i></i></button>`).join('')}</span>`
   + `<input type="date" class="duehab" ${attrs(k, h)} value="${esc(h.due || '')}" aria-label="Due date for ${esc(h.name)}, optional"></div></li>`;
 
 function habitRows(k) {
-  const list = k === 'daily' ? S.daily : onceShown(), done = doneIds();
+  const list = k === 'daily' ? S.daily : onceSorted(), done = doneIds();
   if (!list.length) return empty(k === 'daily' ? 'No daily habits yet. Add one below.' : 'Nothing one-time yet. Add one below.');
   if (editing[k]) return list.map((h, i) => habitEditRow(k, h, i, list.length)).join('');
   return list.map((h, i) => bulletRow(k, h, i, k === 'daily' ? done.includes(h.id) : !!h.done)).join('');
