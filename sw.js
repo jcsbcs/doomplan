@@ -1,6 +1,6 @@
 // Keeps the app working with no connection: the files are saved on the phone the first time it opens.
 // Backups to GitHub always go to the network and are never cached.
-const CACHE = 'habits-v24';
+const CACHE = 'habits-v25';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

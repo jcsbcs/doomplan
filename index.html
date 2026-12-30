@@ -249,7 +249,11 @@ ol{list-style:none;margin:0;padding:0}
 .sq{width:44px;height:44px;flex:none;border:0;background:none;color:var(--ink);display:grid;place-items:center}
 .sq svg{width:22px;height:22px}
 .sq:disabled{opacity:.3;cursor:default}
-.add{display:flex;gap:8px;padding:12px 0 8px}
+.add{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0 8px}
+.add>.field{flex:1 1 0}
+.addopts{display:none;flex-basis:100%;order:3;align-items:center;gap:6px}
+.add:focus-within .addopts,.add.typing .addopts{display:flex}
+.addopts .newdue{flex:1;min-width:0;height:40px}
 .field{flex:1;height:46px;border:0;border-radius:8px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--soft);padding:0 14px;font-size:17px;width:100%}
 .field::placeholder{color:var(--mut)}
 .field:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--silver)}
@@ -274,7 +278,11 @@ ol{list-style:none;margin:0;padding:0}
 .side .lists>section:not(.editing) .shot .neck{width:7px}
 .side .lists>section:not(.editing) .shot .nm{font-size:14px}
 .side .lists>section:not(.editing) .duechip,.side .lists>section:not(.editing) .skipchip{flex-basis:100%;margin:0 0 2px calc(1.4em + 6px);font-size:10px}
-.side .lists>section:not(.editing) .add{flex-direction:column;gap:6px}
+.side .lists>section:not(.editing) .add{flex-direction:column;flex-wrap:nowrap;gap:6px}
+.side .lists>section:not(.editing) .add .go{order:4}
+.side .lists>section:not(.editing) .add>.field{flex:none}
+.side .lists>section:not(.editing) .addopts{flex-wrap:wrap}
+.side .lists>section:not(.editing) .addopts .newdue{flex-basis:100%}
 .side .lists>section:not(.editing) .field{height:40px;font-size:16px;padding:0 10px}
 .side .lists>section:not(.editing) .add .go{height:38px}
 .side .lists>section:not(.editing) .empty{font-size:15px}
@@ -283,12 +291,12 @@ ol{list-style:none;margin:0;padding:0}
 <section aria-labelledby="h-daily" id="sec-daily">
   <div class="head"><h2 id="h-daily">Daily<span class="hn" id="n-daily"></span></h2><button class="pill" data-act="edit" data-k="daily" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-daily"></ol>
-  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
+  <form class="add" data-k="daily"><input class="field" id="add-daily" maxlength="60" placeholder="Add a daily task" aria-label="New daily task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new daily task"><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="black" aria-pressed="false" aria-label="Medium priority (black)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="daily" data-p="silver" aria-pressed="true" aria-label="Low priority (silver)"><i></i></button></span><input type="date" class="duehab newdue" id="due-daily" aria-label="Due date for the new daily task, optional"></div></form>
 </section>
 <section aria-labelledby="h-once" id="sec-once">
   <div class="head"><h2 id="h-once">One-time<span class="hn" id="n-once"></span></h2><button class="pill" data-act="edit" data-k="once" aria-pressed="false"><span>Edit</span></button></div>
   <ol id="list-once"></ol>
-  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button></form>
+  <form class="add" data-k="once"><input class="field" id="add-once" maxlength="60" placeholder="Add a one-time task" aria-label="New one-time task" enterkeyhint="done" autocomplete="off"><button class="go"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 4v16M4 12h16"/></svg>Add</span></button><div class="addopts"><span class="gems" role="group" aria-label="Priority for the new one-time task"><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="red" aria-pressed="false" aria-label="High priority (red)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="black" aria-pressed="false" aria-label="Medium priority (black)"><i></i></button><button type="button" class="gembtn" data-act="newpri" data-k="once" data-p="silver" aria-pressed="true" aria-label="Low priority (silver)"><i></i></button></span><input type="date" class="duehab newdue" id="due-once" aria-label="Due date for the new one-time task, optional"></div></form>
 </section>
 </div>
 </div>
@@ -464,6 +472,7 @@ const roman = n => [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC
 const SEED = { daily: ['Drink water', 'Move 20 min', 'Read 10 pages', 'Tidy up'].map((name, i) => ({ id: 'd' + i, name })), once: [], log: {}, need: {}, goals: [], gifts: [] };
 let S, today = keyOf(new Date()), snap = null, toastTimer, view = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'habits';
 let alertsOpen = false;
+const newPri = { daily: 'silver', once: 'silver' };
 const editing = { daily: false, once: false, goals: false, gifts: false }, opened = new Set();
 
 const valid = x => x && Array.isArray(x.daily);
@@ -822,6 +831,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const { act: kind, k, g, id, v } = b.dataset;
+  if (kind === 'newpri') { newPri[k] = b.dataset.p; b.closest('.add').querySelectorAll('[data-act=newpri]').forEach(x => x.setAttribute('aria-pressed', x === b)); b.closest('.add').querySelector('.field').focus(); return; }
   if (kind === 'listorder') { S.first = b.dataset.o; save(); render(); return; }
   if (kind === 'tabmove') { const o = tabOrder(), i = o.indexOf(v), j = i + +b.dataset.dir; if (j >= 0 && j < o.length) { [o[i], o[j]] = [o[j], o[i]]; S.tabs = o; save(); render(); } return; }
   if (kind === 'tab') { if (swallowClick) return; const a = tabOrder().indexOf(view), z = tabOrder().indexOf(v); go(v, a < 0 || z < 0 ? 0 : z - a); return; }
@@ -863,6 +873,7 @@ document.addEventListener('change', e => {
   item.name = name; save(); hero();
 });
 
+document.addEventListener('input', e => { const f = e.target.closest('.add[data-k=daily], .add[data-k=once]'); if (f && e.target.classList.contains('field')) f.classList.toggle('typing', !!e.target.value); });
 document.addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, k = f.dataset.k, g = f.dataset.g;
@@ -878,9 +889,13 @@ document.addEventListener('submit', e => {
   if (!name) { input.focus(); return; }
   if (k === 'goals') S.goals.push({ id: uid(), name, due: null, steps: [], done: false });
   else if (k === 'steps') goalOf(g)?.steps.push({ id: uid(), name, done: false });
-  else if (k === 'once') S.once.push({ id: uid(), name, done: null });
-  else { S.daily.push({ id: uid(), name }); stamp(); }
-  input.value = ''; save(); render(); $(id)?.focus();
+  else if (k === 'once' || k === 'daily') {
+    const due = $('due-' + k).value || null, task = { id: uid(), name, pri: newPri[k], ...(due ? { due } : {}) };
+    if (k === 'once') S.once.push({ ...task, done: null }); else { S.daily.push(task); stamp(); }
+    newPri[k] = 'silver'; $('due-' + k).value = '';
+    f.querySelectorAll('[data-act=newpri]').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === 'silver'));
+  }
+  input.value = ''; f.classList.remove('typing'); save(); render(); $(id)?.focus();
 });
 
 addEventListener('hashchange', () => { const v = location.hash.slice(1); if (VIEWS.includes(v) && v !== view) { view = v; render(); } });
