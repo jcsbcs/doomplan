@@ -142,13 +142,15 @@ ol{list-style:none;margin:0;padding:0}
 .tick[aria-pressed=true] .shot .tip{background:linear-gradient(#F7E3A3 0%,#F7E3A3 30%,#C9A24B 50%,#6E4F16 51%,#B08A36 80%,#D8B862 100%)}
 .tick[aria-pressed=true] .shot .nm{color:#15100F;font-weight:700}
 .tick[aria-pressed=true] .shot{filter:drop-shadow(0 2px 5px #000000A0)}
-/* won't do: the bullet sheathed in a stealth black casing; it counts toward nothing */
+/* won't do: an empty, spent casing in stealth black, with no tip and an open mouth; it counts toward nothing */
 .tick.skip .shot{filter:drop-shadow(0 2px 4px #000000C0)}
-.tick.skip .shot .rim{background:linear-gradient(#3A3D44,#0B0B0D 55%,#26282D)}
-.tick.skip .shot .groove{background:#000}
-.tick.skip .shot .case{background:linear-gradient(#2E3036 0%,#15161A 30%,#060607 55%,#111215 80%,#24262B 100%);box-shadow:inset 0 0 0 1px #3A3D44}
-.tick.skip .shot .neck{background:linear-gradient(#2E3036,#060607 55%,#1C1D21)}
-.tick.skip .shot .tip{background:linear-gradient(#3A3D44 0%,#15161A 40%,#000 55%,#1C1D21 100%)}
+.tick.skip .shot .neck,.tick.skip .shot .tip{display:none}
+.tick.skip .shot{width:min(76%,176px)}
+.side .lists>section:not(.editing) .tick.skip .shot{flex:0 1 74%;width:auto}
+.tick.skip .shot .rim{width:6px;margin:0;background:linear-gradient(#5A5E66,#0B0B0D 55%,#2E3036)}
+.tick.skip .shot .groove{width:4px;margin:6px 0;background:#000}
+.tick.skip .shot .case{position:relative;margin:2px 0;background:linear-gradient(#3A3D44 0%,#1A1B1F 22%,#060607 52%,#141518 78%,#34373E 100%);box-shadow:none;padding-right:16px}
+.tick.skip .shot .case::after{content:"";position:absolute;right:0;top:0;bottom:0;width:9px;background:radial-gradient(ellipse 60% 50% at 70% 50%,#000 55%,#1E2026 75%,#5A5E66 100%);border-left:1px solid #5A5E6688}
 .tick.skip .shot .nm{color:#8A8E96;font-weight:600}
 .tick.skip .num{color:#5A5E66}
 .skipchip{flex:none;margin-left:auto;font:600 12px var(--hud);letter-spacing:.06em;color:#8A8E96;white-space:nowrap}
